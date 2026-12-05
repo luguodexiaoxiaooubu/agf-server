@@ -1,0 +1,44 @@
+# Compiled binaries and build artifacts
+/build/
+/server.exe
+/server.exe.*
+/agf-server
+/agf-server.exe
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Runtime databases and mutable player save data
+/data/*.db
+/data/*.db-shm
+/data/*.db-wal
+/data/agf_save*
+/data/autobattle_*.json
+/data/offline_pass_cycle.json
+/data/offline_pass_cycle.json.bak
+
+# External game config tables and generated runtime tables (BYOD)
+/data/config/*.json
+!/data/config/function_open_override.json
+/data/config/generated/
+/data/config/lua/
+
+# Logs and temporary files
+/logs/
+*.log
+*.log.prev
+*.tmp
+.DS_Store
+
+# Local backups, scratch dirs and runtime GM state/secrets
+*.bak*
+/backup/
+/scratch/
+/work/
+/data/gm/
+/rta_frp.env
+/server.env

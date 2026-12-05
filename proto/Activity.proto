@@ -1,0 +1,631 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "Msg.proto";
+import "Pass.proto";
+import "PlayerAndMall.proto";
+import "PveAndTask.proto";
+
+enum Element {
+    Element_FIRE = 1;
+    Element_WIND = 2;
+    Element_ICE = 3;
+    Element_THUNDER = 4;
+}
+
+message SigeMessage {
+    required int32 id = 1;
+    repeated int32 get = 2;
+    repeated int32 can = 3;
+    required int32 sort = 4;
+    required int32 type = 5;
+    required int32 startTime = 6;
+    required int32 endTime = 7;
+}
+
+message Notice {
+    required string title = 1;
+    required string description = 2;
+    required int32 startTime = 3;
+    required int32 endTime = 4;
+    required string bg = 5;
+    required int32 type = 6;
+    required int32 model = 7;
+    required string sidebar = 8;
+    required bool isNew = 9;
+    repeated int32 schedule = 10;
+    required int32 sort = 11;
+    required int32 id = 12;
+}
+
+message Notice_S2C_Push {
+    repeated Notice notice = 1;
+}
+
+message Sign {
+    required int32 id = 1;
+    required int32 day = 2;
+}
+
+message Sign_S2C {
+    required int32 errorCode = 1;
+    optional int32 day = 2;
+    optional int32 id = 3;
+}
+
+message Sign_S2C_Push {
+    repeated SigeMessage message = 1;
+    optional int32 refreshTime = 2;
+}
+
+message Sign_Reward_Push {
+    required int32 day = 1;
+    required int32 id = 2;
+    repeated REWARD rewards = 3;
+}
+
+// PBActivitySection disambiguates Go symbol ActivitySection (wire format identical)
+message PBActivitySection {
+    required int32 id = 1;
+    required int32 state = 2;
+    optional int32 bossHp = 3;
+    repeated int32 tasks = 4;
+    repeated StarInfo stars = 5;
+    optional int32 times = 6;
+    optional int32 buyTimes = 7;
+}
+
+// PBActivitySectionGroup disambiguates Go symbol ActivitySectionGroup (wire format identical)
+message PBActivitySectionGroup {
+    required int32 id = 1;
+    repeated PBActivitySection activitySection = 2;
+    required int32 lastSectionId = 3;
+    repeated ChestInfo chests = 4;
+}
+
+// PBActivityChapter disambiguates Go symbol ActivityChapter (wire format identical)
+message PBActivityChapter {
+    required int32 id = 1;
+    repeated PBActivitySectionGroup section = 2;
+    required int32 lastSectionGroupId = 3;
+    required int32 type = 4;
+    required int32 state = 5;
+}
+
+message RandomGroupBean {
+    required int32 id = 1;
+    required int32 turn = 2;
+    required bool refresh = 3;
+    repeated RandPoolBean randPoolBeanMap = 4;
+}
+
+message BuyRandGoods {
+    required int32 thisTurn = 1;
+    required int32 num = 2;
+    required int32 groupId = 3;
+}
+
+message GetRandomGroupBean {
+    required int32 groupId = 1;
+}
+
+message GetRandomGroupBean_S2C {
+    required int32 errorCode = 1;
+    optional RandomGroupBean randGroup = 2;
+}
+
+message RandPoolBean {
+    required int32 id = 1;
+    required int32 rewardPool = 2;
+    required int32 itemType = 3;
+    required int32 dropItemId = 4;
+    required int32 dropPoolValue = 5;
+}
+
+message GetRandPoolBean {
+    required int32 id = 1;
+}
+
+message GetRandPoolBean_S2C {
+    required int32 errorCode = 1;
+    optional RandomGroupBean randGroup = 2;
+    repeated REWARD rewards = 3;
+}
+
+// PBActivityGroup disambiguates Go symbol ActivityGroup (wire format identical)
+message PBActivityGroup {
+    required int32 id = 1;
+    repeated PBActivityChapter chapter = 2;
+    repeated TaskInfo activityDailyTask = 3;
+    repeated TaskInfo activityAchievement = 4;
+    optional MsgStore eventStore = 5;
+    optional RandomGroupBean groupBean = 6;
+    optional JigsawInfo jigsawInfo = 7;
+    optional LevelGameInfo levelGame = 8;
+    optional Sandbox sandbox = 9;
+    repeated PointRank pointRank = 10;
+    optional bool globalBossRedPoint = 11;
+    optional bool globalBossRewardRedPoint = 12;
+}
+
+message StoreList {
+    required int32 storeId = 1;
+    required int32 groupId = 2;
+}
+
+message StoreList_S2C {
+    required int32 errorCode = 1;
+    optional MsgStore store = 2;
+}
+
+// PBActivityStoreList disambiguates Go symbol ActivityStoreList (wire format identical)
+message PBActivityStoreList {
+    repeated int32 groupId = 1;
+}
+
+message ActivityStoreList_S2C {
+    required int32 errorCode = 1;
+    repeated MsgStore store = 2;
+}
+
+// PBBuyActGoods disambiguates Go symbol BuyActGoods (wire format identical)
+message PBBuyActGoods {
+    required int32 storeId = 1;
+    required int32 position = 2;
+    required int32 num = 3;
+    required int32 goodId = 4;
+    required int32 groupId = 5;
+}
+
+message BuyActGoods_S2C {
+    required int32 errorCode = 1;
+    optional int32 storeId = 2;
+    optional MsgGoods goods = 3;
+    optional int32 num = 4;
+    repeated REWARD rewards = 5;
+}
+
+message GetActivity {
+    required int32 id = 1;
+}
+
+message GetActivity_S2C {
+    required int32 errorCode = 1;
+    optional PBActivityGroup activity = 2;
+}
+
+message GetActivityTaskReward {
+    required int32 timeEventId = 1;
+    repeated int32 taskId = 2;
+}
+
+message GetActivityTaskReward_S2C {
+    required int32 errorCode = 1;
+    repeated TaskInfo task = 2;
+    repeated TaskInfo newTask = 3;
+    repeated REWARD rewards = 4;
+}
+
+message ActivityGroup_S2C_Push {
+    required int32 id = 1;
+    repeated PBActivityChapter chapter = 2;
+}
+
+message SignRewardList {
+    required int32 id = 1;
+}
+
+message SignRewardList_S2C {
+    required int32 errorCode = 1;
+    repeated SignReward reward = 2;
+}
+
+message SignReward {
+    required int32 id = 1;
+    required int32 signId = 2;
+    optional string note = 3;
+    optional string description = 4;
+    repeated REWARD rewards = 5;
+}
+
+// PBActivityConfig disambiguates Go symbol ActivityConfig (wire format identical)
+message PBActivityConfig {
+    required int32 id = 1;
+    required string name = 2;
+    required int32 isOpen = 3;
+    required int32 openTime = 4;
+    required int32 overTime = 5;
+    required int32 activityType = 6;
+    optional string title = 7;
+    optional int32 sort = 8;
+    optional int32 templateId = 9;
+    repeated SignReward signReward = 10;
+    optional int32 tp1 = 11;
+    optional int32 tp2 = 12;
+    optional int32 tp3 = 13;
+    repeated PassConfig passConfig = 14;
+    optional string bg1 = 15;
+    optional string bg2 = 16;
+    optional string bg3 = 17;
+    optional string bg4 = 18;
+    optional int32 tp4 = 19;
+}
+
+message ActivityConfigs_S2C {
+    required int32 errorCode = 1;
+    repeated PBActivityConfig activityConfig = 2;
+}
+
+message MonthCardPush {
+    required int32 id = 1;
+    required int32 day = 2;
+    optional int32 nextGetTime = 3;
+    optional bool needOpen = 4;
+    optional bool firstBuy = 5;
+    repeated REWARD reward = 6;
+}
+
+message MonthCardReward {
+    required int32 id = 1;
+}
+
+message MonthCardReward_S2C {
+    required int32 errorCode = 1;
+    required int32 id = 2;
+}
+
+// PBDailyPackReward disambiguates Go symbol DailyPackReward (wire format identical)
+message PBDailyPackReward {
+    optional bool needOpen = 1;
+    required int32 id = 2;
+    repeated REWARD rewards = 3;
+    optional int32 nextGetTime = 4;
+    optional int32 GetTime = 5;
+    required int32 endTime = 6;
+    optional int32 overDays = 7;
+}
+
+// PBDailyPackPush disambiguates Go symbol DailyPackPush (wire format identical)
+message PBDailyPackPush {
+    repeated PBDailyPackReward dailyPackReward = 1;
+}
+
+message Jigsaw {
+    optional int32 id = 1;
+    optional int32 index = 2;
+    optional int32 status = 3;
+}
+
+message JigsawInfo {
+    optional int32 point = 1;
+    optional int32 needPointForNextPiece = 2;
+    repeated Jigsaw jigsaws = 3;
+    optional bool redPoint = 4;
+}
+
+message FinishJigsaw {
+    optional int32 id = 1;
+}
+
+message FinishJigsaw_S2C {
+    optional int32 errorCode = 1;
+    optional int32 id = 2;
+    optional JigsawInfo jigsawInfo = 3;
+    repeated REWARD rewards = 4;
+}
+
+message FinishBigJigsaw {
+    optional int32 id = 1;
+}
+
+message FinishBigJigsaw_S2C {
+    optional int32 errorCode = 1;
+    optional int32 id = 2;
+    optional JigsawInfo jigsawInfo = 3;
+    repeated REWARD rewards = 4;
+}
+
+message JigsawRedPoint {
+}
+
+message JigsawRedPoint_S2C {
+    optional int32 errorCode = 1;
+}
+
+message LevelGameInfo {
+    repeated Level unlock = 1;
+    optional int32 maxScore = 2;
+}
+
+message Level {
+    optional int32 id = 1;
+    optional bool complete = 2;
+}
+
+message FinishLevelGameSection {
+    optional int32 sectionId = 1;
+    optional int32 score = 2;
+    optional int32 activityId = 3;
+    optional bool complete = 4;
+}
+
+message FinishLevelGameSection_S2C {
+    optional int32 errorCode = 1;
+    optional LevelGameInfo levelGameInfo = 2;
+}
+
+message Clue {
+    optional int32 id = 1;
+}
+
+message SandboxBase {
+    optional int32 id = 1;
+    optional Clue clue = 2;
+}
+
+message Sandbox {
+    optional int32 id = 1;
+    repeated SandboxBase bases = 2;
+    repeated int32 endingIds = 3;
+    repeated Clue clues = 4;
+}
+
+message Reasoning {
+    optional int32 id = 1;
+    optional int32 type = 2;
+    repeated SandboxBase bases = 3;
+}
+
+message Reasoning_S2C {
+    optional int32 errorCode = 1;
+    optional int32 endId = 2;
+    optional Sandbox sandbox = 3;
+}
+
+message GetActivityList {
+    repeated int32 activityId = 1;
+}
+
+message GetActivityList_S2C {
+    optional int32 errorCode = 1;
+    repeated PBActivityGroup activity = 2;
+}
+
+message AlchemyItem {
+    optional int32 id = 1;
+    optional int32 count = 2;
+    optional int32 quality = 3;
+}
+
+message AlchemyRepository {
+    repeated AlchemyItem items = 1;
+}
+
+message AlchemyExploreTask {
+    optional int32 id = 1;
+    optional uint32 endTime = 2;
+}
+
+message AlchemyExploreArea {
+    optional int32 id = 1;
+    optional int32 state = 2;
+}
+
+message AlchemyExploreMap {
+    repeated AlchemyExploreArea areas = 1;
+    optional AlchemyExploreTask task = 2;
+}
+
+message AlchemyData {
+    optional int32 id = 1;
+    optional AlchemyRepository repository = 2;
+    optional AlchemyExploreMap exploreMap = 3;
+    repeated int32 finishTask = 4;
+    repeated int32 unfinishedTask = 5;
+    repeated int32 formulas = 6;
+}
+
+message AlchemyPush {
+    optional AlchemyData alchemyInfo = 1;
+}
+
+message AlchemyExplore {
+    optional int32 alchemyId = 1;
+    optional int32 areaId = 2;
+    optional int32 taskId = 3;
+}
+
+message AlchemyExplore_S2C {
+    optional int32 errorCode = 1;
+    optional AlchemyExploreTask task = 2;
+}
+
+message AlchemyExploreCancel {
+    optional int32 alchemyId = 1;
+}
+
+message AlchemyExploreCancel_S2C {
+    optional int32 errorCode = 1;
+}
+
+message AlchemyExploreFinish {
+    optional int32 alchemyId = 1;
+}
+
+message AlchemyExploreFinish_S2C {
+    optional int32 errorCode = 1;
+    repeated AlchemyItem rewardItem = 2;
+    optional int32 taskId = 3;
+}
+
+message AlchemyTaskFinish {
+    optional int32 taskId = 1;
+    optional int32 alchemyId = 2;
+}
+
+message AlchemyTaskFinish_S2C {
+    optional int32 errorCode = 1;
+    optional int32 taskId = 2;
+    repeated AlchemyItem rewardItem = 3;
+    repeated int32 finishTask = 4;
+    repeated int32 unfinishedTask = 5;
+    repeated AlchemyExploreArea areas = 6;
+    repeated AlchemyItem balance = 7;
+}
+
+message PushGift {
+    required int32 id = 1;
+    required int32 refreshTime = 2;
+}
+
+message PushPackPush {
+    repeated PushGift pushGiftList = 1;
+}
+
+message RechargeXls {
+    required int32 id = 1;
+    required int32 falseCost = 3;
+    required string itemdes = 5;
+    required string goodsId = 6;
+    required string goodsName = 7;
+}
+
+message BeginPack {
+    repeated int32 packIdList = 1;
+}
+
+message BeginPack_s2c {
+    required int32 errorCode = 1;
+    repeated PushGift pushGiftList = 2;
+    repeated MsgStore store = 3;
+    repeated RechargeXls item = 4;
+}
+
+message ReturnSignInfo {
+    required int32 signId = 1;
+    required int32 groupId = 2;
+    required int32 status = 3;
+}
+
+message ReturnTaskGroup {
+    required int32 groupId = 1;
+    repeated TaskInfo tasks = 2;
+    repeated TaskInfo scoreTasks = 3;
+    required int32 groupScore = 4;
+}
+
+message ReturnEventMain_S2C_Push {
+    required int32 id = 1;
+    optional int32 rewardGet = 2;
+    repeated ReturnSignInfo signInfo = 3;
+    optional ReturnTaskGroup taskGroup = 4;
+    optional MsgStore store = 5;
+    optional int32 endTime = 6;
+    optional int32 refreshTime = 7;
+    optional int32 firstIn = 8;
+}
+
+message ReturnReward {
+    required int32 id = 1;
+}
+
+message ReturnReward_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD rewards = 2;
+    optional int32 rewardGet = 3;
+}
+
+message ReturnSignReward {
+    required int32 id = 1;
+    required int32 signId = 2;
+}
+
+message ReturnSignReward_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD rewards = 2;
+    repeated ReturnSignInfo signInfo = 3;
+}
+
+message clearPushPack_S2C_Push {
+    repeated int32 ids = 1;
+}
+
+message ManyPackBean {
+    required int32 id = 1;
+    required int32 day = 2;
+    required int32 nextGetTime = 3;
+    repeated REWARD reward = 4;
+}
+
+message ManyPack_S2C_Push {
+    repeated ManyPackBean pack = 1;
+}
+
+message PointRank {
+    required int32 id = 1;
+    required bool isGet = 2;
+}
+
+message GetPointRankReward {
+    required int32 id = 1;
+    required int32 groupId = 2;
+}
+
+message GetPointRankReward_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD rewards = 2;
+}
+
+message EventScore_S2C_Push {
+    required int32 id = 1;
+    required int32 count = 2;
+}
+
+message RewardTreeNode_S2C_Push {
+    repeated int32 nodeList = 1;
+    optional int32 lastNodeId = 2;
+    optional int32 promotionId = 3;
+}
+
+message GetTreeNodeReward {
+    required int32 nodeId = 1;
+    required int32 promotionId = 2;
+}
+
+message GetTreeNodeReward_S2C {
+    required int32 errorCode = 1;
+    optional int32 nodeId = 2;
+    optional int32 promotionId = 3;
+    optional int32 lastNodeId = 4;
+    repeated REWARD rewards = 5;
+}
+
+// PBBuyTicketBossTimes disambiguates Go symbol BuyTicketBossTimes (wire format identical)
+message PBBuyTicketBossTimes {
+    required int32 buyCount = 1;
+    required int32 type1 = 2;
+    required int32 type2 = 3;
+    required int32 type3 = 4;
+    required int32 sectionId = 5;
+}
+
+message BuyTicketBossTimes_S2C {
+    required int32 errorCode = 1;
+    optional int32 type1 = 2;
+    optional int32 type2 = 3;
+    optional int32 type3 = 4;
+    optional int32 sectionId = 5;
+    optional int32 battleTimes = 6;
+    optional int32 buyTimes = 7;
+}
+
+message CheckActivityReplay {
+}
+
+message CheckActivityReplay_S2C {
+    required int32 errorCode = 1;
+    required bool can = 2;
+    repeated int32 redPointIds = 3;
+    repeated int32 completeIds = 4;
+}

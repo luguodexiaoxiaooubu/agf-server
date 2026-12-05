@@ -1,0 +1,75 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+enum GuildBattleStatusEnum {
+    GuildBattleStatusEnum_NotStart = -1;
+    GuildBattleStatusEnum_WarmUp = 1;
+    GuildBattleStatusEnum_Ready = 2;
+    GuildBattleStatusEnum_Battle = 3;
+}
+
+message GuildBattleInfo {
+    required int32 id = 1;
+    required string name = 2;
+    required int32 badge = 3;
+    required int32 border = 4;
+    required int32 level = 5;
+    required int32 score = 6;
+    required int32 faction = 7;
+    required string policy = 8;
+}
+
+message GuildBattleSeasonInfo {
+    required int32 seasonId = 1;
+    optional string seasonName = 2;
+    required int32 startTime = 3;
+    required int32 endTime = 4;
+    optional GuildBattleSeasonInfo lastSeasonInfo = 5;
+}
+
+message GuildBattleMeetInfo {
+    required string meetId = 1;
+    optional string meetName = 2;
+    required int32 startReadyTime = 3;
+    required int32 endReadyTime = 4;
+    required int32 startBattleTime = 5;
+    required int32 endBattleTime = 6;
+    optional GuildBattleMeetInfo lastMeetInfo = 7;
+}
+
+message GuildBattleSeasonHonorInfo {
+    required int32 seasonId = 1;
+    optional int32 rank = 2;
+    required int32 score = 3;
+    required int32 guildId = 4;
+    required string area = 5;
+    required string name = 6;
+    required int32 badge = 7;
+    required int32 border = 8;
+}
+
+message GuildBattleSeasonHonor {
+    required int32 seasonId = 1;
+    required GuildBattleSeasonHonorInfo info = 2;
+}
+
+message GuildBattleGetInfo {
+}
+
+message GuildBattleGetInfo_S2C {
+    required int32 errorCode = 1;
+    required GuildBattleStatusEnum status = 2;
+    optional GuildBattleInfo info = 3;
+    optional GuildBattleInfo enemyInfo = 4;
+    optional GuildBattleSeasonInfo seasonInfo = 5;
+    optional GuildBattleMeetInfo meetInfo = 6;
+}
+
+message GuildBattleGetSeasonHonor {
+}
+
+message GuildBattleGetSeasonHonor_S2C {
+    required int32 errorCode = 1;
+    repeated GuildBattleSeasonHonor seasonHonor = 2;
+}

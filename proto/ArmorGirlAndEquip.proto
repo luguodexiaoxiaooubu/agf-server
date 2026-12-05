@@ -1,0 +1,670 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "Msg.proto";
+import "PlayerAndMall.proto";
+
+message FormationReplace {
+    repeated SquadFormation squadFormation = 1;
+}
+
+message FormationReplace_S2C {
+    required int32 errorCode = 1;
+    repeated SquadFormation squadFormation = 2;
+}
+
+message FormationName {
+    required int32 squadId = 1;
+    required string squadName = 2;
+}
+
+message FormationName_S2C {
+    required int32 errorCode = 1;
+    optional SquadFormation squadFormation = 2;
+}
+
+message FormationDefault {
+    required int32 squadId = 1;
+}
+
+message FormationDefault_S2C {
+    required int32 errorCode = 1;
+}
+
+// ArmorGirlUpLevel is defined in PlayerAndMall.proto
+
+// ArmorGirlUpLevel_s2c is defined in PlayerAndMall.proto
+
+message ArmorGirlUpStar {
+    required int32 sourceId = 1;
+    repeated int32 usedId = 2;
+}
+
+message ArmorGirlUpStar_s2c {
+    required int32 errorCode = 1;
+    optional ArmorGirlInfo info = 2;
+    repeated int32 usedId = 3;
+}
+
+message ArmorGirlLockOrUnlock {
+    repeated int32 sourceId = 1;
+    optional bool lock = 2;
+}
+
+message ArmorGirlLockOrUnlock_s2c {
+    optional int32 errorCode = 1;
+    repeated int32 sourceId = 2;
+    optional bool isLock = 3;
+}
+
+message ArmorGirlUpSkill {
+    required int32 id = 1;
+    required int32 skillId = 2;
+}
+
+message ArmorGirlUpSkill_s2c {
+    required int32 errorCode = 1;
+    optional int32 id = 2;
+    optional ArmorGirlSkill skill = 3;
+}
+
+message ArmorGirlWearAndTearEquip {
+    required int32 id = 1;
+    repeated int32 equips = 2;
+}
+
+message ArmorGirlWearAndTearEquip_s2c {
+    required int32 errorCode = 1;
+    repeated ArmorGirlInfo info = 2;
+    repeated Equip equips = 3;
+}
+
+// ArmorGirlEquipIntensify is defined in PlayerAndMall.proto
+
+// ArmorGirlEquipIntensify_s2c is defined in PlayerAndMall.proto
+
+message ArmorGirlEquipRecast {
+    required int32 equip = 1;
+}
+
+message ArmorGirlEquipRecast_s2c {
+    required int32 errorCode = 1;
+    optional Equip equip = 2;
+}
+
+message ArmorGirlEquipSale {
+    repeated int32 equip = 1;
+}
+
+message ArmorGirlEquipSale_s2c {
+    required int32 errorCode = 1;
+    repeated REWARD reward = 2;
+    repeated int32 equip = 3;
+}
+
+message ArmorGirlEquipMake {
+    required int32 makeId = 1;
+}
+
+message ArmorGirlEquipMake_S2C {
+    required int32 errorCode = 1;
+    optional Equip equip = 2;
+}
+
+message EquipLock {
+    required int32 equip = 1;
+    required int32 lock = 2;
+}
+
+message EquipCompose {
+    required int32 equipMaster = 1;
+    required int32 equipSlave = 2;
+    required int32 type = 3;
+    optional bool inherit = 4;
+}
+
+message EquipCompose_S2C {
+    required int32 errorCode = 1;
+    optional Equip equip = 2;
+}
+
+message ArmorGirlEquipLock {
+    repeated EquipLock equip = 1;
+}
+
+message ArmorGirlEquipLock_s2c {
+    required int32 errorCode = 1;
+    repeated Equip equip = 2;
+}
+
+message ArmorGirlAwake {
+    required int32 id = 1;
+}
+
+message ArmorGirlAwake_s2c {
+    required int32 errorCode = 1;
+    optional ArmorGirlInfo info = 2;
+    required int32 id = 3;
+}
+
+message ArmorGirlRank {
+    required int32 id = 1;
+    repeated int32 rankList = 2;
+}
+
+message ArmorGirlRank_S2C {
+    required int32 errorCode = 1;
+    optional ArmorGirlInfo info = 2;
+    repeated int32 rankList = 3;
+}
+
+message ArmorGirlSale {
+    repeated int32 saleArmorGirl = 1;
+}
+
+message ArmorGirlSale_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD reward = 2;
+    repeated int32 saleArmorGirl = 3;
+}
+
+message ArmorGirlHeart_S2C_Push {
+    repeated ArmorGirlHeart armorGirlHeart = 1;
+    repeated ArmorGirlHeart supportGirlHeart = 2;
+}
+
+message ArmorGirlCommentGet {
+    required int32 id = 1;
+    required int32 index = 2;
+}
+
+message ArmorGirlCommentGet_S2C {
+    required int32 errorCode = 1;
+    repeated ArmorGirlComment armorGirlComment = 2;
+    required int32 can = 3;
+    required int32 size = 4;
+}
+
+message ArmorGirlCommentAdd {
+    required int32 id = 1;
+    required string comment = 2;
+}
+
+message ArmorGirlCommentAdd_S2C {
+    required int32 errorCode = 1;
+    repeated ArmorGirlComment armorGirlComment = 2;
+    required int32 size = 3;
+}
+
+message ArmorGirlCommentZan {
+    required int32 id = 1;
+    required string commentId = 2;
+    required bool add = 3;
+}
+
+message ArmorGirlCommentZan_S2C {
+    required int32 errorCode = 1;
+    required ArmorGirlComment armorGirlComment = 2;
+}
+
+message ArmorGirlZanAdd {
+    required int32 id = 1;
+    required bool add = 2;
+}
+
+message ArmorGirlZanAdd_S2C {
+    required int32 errorCode = 1;
+    required ArmorGirlZan armorGirlZan = 2;
+}
+
+message ArmorGirlZanGet {
+}
+
+message ArmorGirlZanGet_S2C {
+    required int32 errorCode = 1;
+    repeated ArmorGirlZan armorGirlZan = 2;
+}
+
+message ArmorGirlChangeFashion {
+    optional int32 armorGirlId = 1;
+    optional int32 fashionId = 2;
+}
+
+message ArmorGirlChangeFashion_S2C {
+    required int32 errorCode = 1;
+    optional ArmorGirlInfo armorGirl = 2;
+}
+
+message SupportArmorGirlChangeFashion {
+    optional int32 supportArmorGirlId = 1;
+    optional int32 fashionId = 2;
+}
+
+message SupportArmorGirlChangeFashion_S2C {
+    required int32 errorCode = 1;
+    optional SupportGirl supportArmorGirl = 2;
+}
+
+message FashionChangePush {
+    repeated ArmorGirlInfo armorGirls = 1;
+}
+
+message ArmorGirlSkillIntensifyReturn {
+    optional int32 armorGirlId = 1;
+    optional int32 skillId = 2;
+}
+
+message ArmorGirlSkillIntensifyReturn_S2C {
+    required int32 errorCode = 1;
+    optional ArmorGirlInfo armorGirl = 2;
+    repeated REWARD reward = 3;
+    repeated REWARD cost = 4;
+    optional ArmorGirlRepository armorGirlRepository = 5;
+}
+
+message ArmorGirlRankReturn {
+    optional int32 armorGirlId = 1;
+    optional int32 confirm = 2;
+}
+
+message ArmorGirlRankReturn_S2C {
+    required int32 errorCode = 1;
+    optional ArmorGirlInfo armorGirl = 2;
+    repeated PBRankReturnArmorGirl returnedArmorGirls = 3;
+}
+
+// PBRankReturnArmorGirl disambiguates Go symbol RankReturnArmorGirl (wire format identical)
+message PBRankReturnArmorGirl {
+    optional int32 type = 1;
+    optional int32 armorGirlTableId = 2;
+    optional ArmorGirlInfo armorGirlInfo = 3;
+}
+
+message ArmorGirlReturn {
+    optional int32 armorGirlId = 1;
+    optional int32 confirm = 2;
+}
+
+message ArmorGirlReturn_S2C {
+    required int32 errorCode = 1;
+    repeated ArmorGirlInfo returnedArmorGirls = 2;
+    repeated REWARD rewards = 3;
+    optional int32 confirm = 4;
+}
+
+message GetReturnableArmorGirl {
+}
+
+message GetReturnableArmorGirl_S2C {
+    required int32 errorCode = 1;
+    repeated ArmorGirlReturnInfo returnInfo = 2;
+}
+
+message ArmorGirlReturnInfo {
+    required int32 startTime = 1;
+    required int32 endTime = 2;
+    required int32 agTableId = 3;
+    required int32 level = 4;
+}
+
+message AddArmorGirlHeart {
+    required int32 id = 1;
+    required int32 num = 2;
+    required int32 armorGirlId = 3;
+    required int32 type = 4;
+}
+
+message AddArmorGirlHeart_S2C {
+    required int32 errorCode = 1;
+    optional ArmorGirlInfo info = 2;
+    optional REWARD item = 3;
+    optional int32 levelUp = 4;
+    optional SupportGirl support = 5;
+    optional int32 type = 6;
+}
+
+message GetTechTree {
+}
+
+message GetTechTree_S2C {
+    required int32 errorCode = 1;
+    required TechTreeInfo techTreeInfo = 2;
+}
+
+message TechTreeGetReward {
+    required int32 id = 1;
+    required int32 techTreeRewardId = 2;
+}
+
+message TechTreeGetReward_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD rewards = 2;
+}
+
+message ChangeDIYGroup {
+    optional DIYGroup diyGroup = 1;
+}
+
+message ChangeDIYGroup_S2C {
+    optional int32 errorCode = 1;
+    optional DIYGroup diyGroup = 2;
+}
+
+message SupportArmorGirl_S2C_Push {
+    repeated SupportGirl support = 1;
+}
+
+message ArmorGirlUpStarRequest {
+    optional int32 sourceId = 1;
+    repeated int32 usedId = 2;
+}
+
+message ArmorGirlUpStarResponse {
+    optional ArmorGirlInfo info = 2;
+    repeated int32 usedId = 3;
+}
+
+message ArmorGirlUpStarBatch {
+    repeated ArmorGirlUpStarRequest requests = 1;
+}
+
+message ArmorGirlUpStarBatch_S2C {
+    optional int32 errorCode = 1;
+    repeated ArmorGirlUpStarResponse response = 2;
+}
+
+message HandBookShowBean {
+    required int32 tableId = 1;
+    required bool isShow = 2;
+    required int32 showTime = 3;
+}
+
+message HandBookShowPush {
+    repeated HandBookShowBean handBookShowBean = 1;
+}
+
+// PBEquipPreinstall disambiguates Go symbol EquipPreinstall (wire format identical)
+message PBEquipPreinstall {
+    required int32 id = 1;
+    repeated int32 equips = 2;
+    required string name = 3;
+    required int32 top = 4;
+    required int32 time = 5;
+}
+
+message EquipPreinstall_S2C_Push {
+    repeated PBEquipPreinstall equipPreinstalls = 1;
+    required int32 size = 2;
+}
+
+message AddEquipPreinstall {
+    required PBEquipPreinstall equipPreinstall = 1;
+}
+
+message AddEquipPreinstall_S2C {
+    required int32 errorCode = 1;
+    optional PBEquipPreinstall equipPreinstall = 2;
+}
+
+message RemoveEquipPreinstall {
+    required int32 id = 1;
+}
+
+message RemoveEquipPreinstall_S2C {
+    required int32 errorCode = 1;
+    optional int32 id = 2;
+}
+
+message MarkEquip {
+    repeated int32 equipId = 1;
+    repeated int32 equipMark = 2;
+}
+
+message MarkEquip_S2C {
+    required int32 errorCode = 1;
+    repeated Equip equip = 2;
+}
+
+message ArmorGirlWeapon {
+    optional int32 id = 1;
+    optional int32 weaponId = 2;
+    optional int32 levelId = 3;
+    optional int32 levelUnlockId = 4;
+}
+
+message ArmorGirlWeaponPush {
+    repeated ArmorGirlWeapon armorGirlWeapon = 1;
+}
+
+message ArmorGirlWeaponLevelUp {
+    optional int32 id = 1;
+}
+
+message ArmorGirlWeaponLevelUp_S2C {
+    optional int32 errorCode = 1;
+    optional ArmorGirlWeapon armorGirlWeapon = 2;
+    optional ArmorGirlInfo armorGirl = 3;
+}
+
+message ArmorGirlWeaponLevelUnlockUp {
+    optional int32 id = 1;
+}
+
+message ArmorGirlWeaponLevelUnlockUp_S2C {
+    optional int32 errorCode = 1;
+    optional ArmorGirlWeapon armorGirlWeapon = 2;
+}
+
+message EquipCasting {
+    required int32 equipId = 1;
+}
+
+message EquipCasting_S2C {
+    required int32 errorCode = 1;
+}
+
+message EquipRemould {
+    required int32 equipId = 1;
+    repeated int32 propId = 2;
+}
+
+message EquipRemould_S2C {
+    required int32 errorCode = 1;
+    optional int32 equipId = 2;
+    repeated PropVal extraAttrs = 3;
+    optional int32 energy = 4;
+}
+
+message EquipRemould_S2C_Push {
+    required int32 equipId = 2;
+    repeated PropVal extraAttrs = 3;
+}
+
+message EquipRemouldChoice {
+    required int32 equipId = 1;
+    required int32 keepOrApply = 2;
+}
+
+message EquipRemouldChoice_S2C {
+    required int32 errorCode = 1;
+    optional Equip equip = 2;
+    optional int32 keepOrApply = 3;
+}
+
+message EquipRemouldFullEnergy {
+    required int32 equipId = 1;
+    required int32 propId = 2;
+}
+
+message EquipRemouldFullEnergy_S2C {
+    required int32 errorCode = 1;
+    optional int32 equipId = 2;
+    repeated PropVal extraAttrs = 3;
+    optional Equip equip = 4;
+    optional int32 energy = 5;
+}
+
+message EquipAwake {
+    required int32 equipId = 1;
+    required int32 element = 2;
+    required int32 career = 3;
+    required int32 awakeAttr = 4;
+}
+
+message EquipAwake_S2C {
+    required int32 errorCode = 1;
+    optional Equip equip = 2;
+    optional Equip old = 3;
+}
+
+message ChangeElementAndCareer {
+    required int32 equipId = 1;
+    required int32 element = 2;
+    required int32 career = 3;
+}
+
+message ChangeElementAndCareer_S2C {
+    required int32 errorCode = 1;
+    optional Equip equip = 2;
+    optional Equip old = 3;
+}
+
+message ChangeAwakeAttr {
+    required int32 equipId = 1;
+    required int32 awakeAttr = 2;
+}
+
+message ChangeAwakeAttr_S2C {
+    required int32 errorCode = 1;
+    optional Equip equip = 2;
+    optional Equip old = 3;
+}
+
+message ResolveInfo {
+    required int32 id = 1;
+    required int32 count = 2;
+}
+
+message ItemResolve {
+    repeated ResolveInfo resolveInfo = 1;
+}
+
+message ItemResolve_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD rewards = 2;
+}
+
+message AllSuperCatBall_S2C_Push {
+    repeated SuperCatBall superCatBalls = 1;
+    required int32 size = 2;
+}
+
+message SuperCatBallUpLevel {
+    required int32 id = 1;
+    repeated int32 usedId = 2;
+}
+
+message SuperCatBallUpLevel_S2C {
+    required int32 errorCode = 1;
+    optional SuperCatBall old = 2;
+}
+
+message SuperCatBallUpStar {
+    required int32 id = 1;
+    repeated int32 usedId = 2;
+}
+
+message SuperCatBallUpStar_S2C {
+    required int32 errorCode = 1;
+    repeated int32 usedId = 2;
+}
+
+message ArmorGirlWearAndTearCatBall {
+    required int32 armorGirlId = 1;
+    required int32 superCatBallId = 2;
+}
+
+message ArmorGirlWearAndTearCatBall_S2C {
+    required int32 errorCode = 1;
+}
+
+message SuperCatBallDecompose {
+    repeated int32 id = 1;
+}
+
+message SuperCatBallDecompose_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD rewards = 2;
+    repeated int32 usedId = 3;
+}
+
+message SuperCatBallLock {
+    required int32 id = 1;
+}
+
+message SuperCatBallLock_S2C {
+    required int32 errorCode = 1;
+}
+
+message SuperCatBallMark {
+    required int32 id = 1;
+}
+
+message SuperCatBallMark_S2C {
+    required int32 errorCode = 1;
+}
+
+message SuperCatBallHangarExpansion {
+    required int32 times = 1;
+}
+
+message SuperCatBallHangarExpansion_S2C {
+    required int32 errorCode = 1;
+    optional int32 size = 2;
+}
+
+message UnlcokFavor {
+    required int32 id = 1;
+}
+
+message UnlcokFavor_S2C {
+    required int32 errorCode = 1;
+    optional ArmorGirlInfo armorGirl = 2;
+}
+
+message FavorRemould {
+    required int32 id = 1;
+    required int32 type = 2;
+}
+
+message FavorRemould_S2C {
+    required int32 errorCode = 1;
+    optional int32 id = 2;
+    optional int32 type = 3;
+    repeated FavorProp favorProp = 4;
+}
+
+message FavorRemouldSelect {
+    required int32 id = 1;
+    required int32 index = 2;
+}
+
+message FavorRemouldSelect_S2C {
+    required int32 errorCode = 1;
+    optional int32 index = 2;
+    optional ArmorGirlInfo armorGirl = 3;
+}
+
+message LockFavorRemould {
+    required int32 id = 1;
+    required int32 tableId = 2;
+    required bool isLock = 3;
+}
+
+message LockFavorRemould_S2C {
+    required int32 errorCode = 1;
+    optional int32 id = 2;
+    optional int32 tableId = 3;
+    optional bool isLock = 4;
+}

@@ -1,0 +1,281 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "Msg.proto";
+import "PlayerAndMall.proto";
+
+message RTAPlayer {
+    required string server = 1;
+    required string name = 2;
+    required string guildName = 3;
+    required int32 head = 4;
+    required int32 icon = 5;
+    required int32 uid = 6;
+    required int32 rank = 7;
+    required int32 score = 8;
+    repeated int32 recentBan = 9;
+    optional int32 placementNum = 10;
+    optional int32 placementAll = 11;
+}
+
+message GetRTAServerInfo {
+}
+
+message GetRTAServerInfo_S2C {
+    required int32 errorCode = 1;
+    optional string host = 2;
+    optional int32 port = 3;
+    optional int32 seasonId = 4;
+    optional int32 rank = 5;
+    optional int32 score = 6;
+    optional bool isUnlock = 9;
+}
+
+message RTALogin {
+    required int32 uid = 1;
+    required string server = 2;
+}
+
+message RTALogin_S2C {
+    required int32 errorCode = 1;
+    optional bool inRoom = 2;
+}
+
+message RTALogout {
+}
+
+message RTALogout_S2C {
+    required int32 errorCode = 1;
+}
+
+message RTAMain {
+}
+
+message RTAMain_S2C {
+    required int32 errorCode = 1;
+    optional int32 repeatedWinNum = 2;
+    optional int32 winNum = 3;
+    optional int32 loseNum = 4;
+    repeated int32 banList = 5;
+    optional int32 rank = 6;
+    optional int32 score = 7;
+    optional int32 placementNum = 8;
+    optional int32 placementAll = 9;
+    optional int32 drawNum = 10;
+    optional bool inRoom = 11;
+    optional int32 lastBattleTime = 12;
+}
+
+message RTAMatch {
+}
+
+message RTACancelMatch {
+}
+
+message RTACancelMatch_S2C {
+    required int32 errorCode = 1;
+}
+
+message RTAMatch_S2C {
+    required int32 errorCode = 1;
+    optional int64 enterQueueTime = 2;
+}
+
+message RTAMatch_S2C_Push {
+    required int32 errorCode = 1;
+    required RTAPlayer self = 2;
+    required RTAPlayer opponent = 3;
+    required string server = 4;
+    required int32 uid = 5;
+    required int64 roomId = 6;
+}
+
+message RTAEnterRoom {
+    required int64 roomId = 1;
+}
+
+message RTAEnterRoom_S2C {
+    required int32 errorCode = 1;
+}
+
+message PickAGInfo {
+    required int32 id = 1;
+    required int32 tableId = 2;
+    required int32 level = 3;
+    required int32 star = 4;
+    required int32 tech = 5;
+    required int32 exclWeapon = 6;
+    required int32 rank = 7;
+    optional bool isBan = 8;
+    optional int32 fashionId = 9;
+}
+
+message AgFormation {
+    required int32 position = 1;
+    required ArmorGirlInfo agInfo = 2;
+}
+
+message RoomPlayerInfo {
+    required RTAPlayer player = 1;
+    repeated int32 banList = 3;
+    repeated PickAGInfo pickList = 4;
+    repeated AgFormation battleList = 5;
+    required bool isFirstPick = 6;
+    required bool isDone = 7;
+}
+
+message RTABattleRoom {
+    required int64 roomId = 1;
+    required int32 status = 2;
+    repeated int32 banList = 3;
+    repeated RoomPlayerInfo roomPlayerInfo = 4;
+    required int32 timeout = 5;
+}
+
+message RTARoom_S2C_Push {
+    required RTABattleRoom room = 1;
+}
+
+message RTAPreBan {
+    required int64 roomId = 1;
+    repeated int32 banIds = 2;
+}
+
+message RTAPreBan_S2C {
+    required int32 errorCode = 1;
+}
+
+message RTAPick {
+    required int64 roomId = 1;
+    repeated PickAGInfo agInfo = 2;
+}
+
+message RTAPick_S2C {
+    required int32 errorCode = 1;
+}
+
+message RTABan {
+    required int64 roomId = 1;
+    required int32 agId = 2;
+}
+
+message RTABan_S2C {
+    required int32 errorCode = 1;
+}
+
+message RTAChangePosition {
+    required int64 roomId = 1;
+    repeated int32 agId = 2;
+}
+
+message RTAChangePosition_S2C {
+    required int32 errorCode = 1;
+}
+
+message PlayerLogInfo {
+    required string server = 1;
+    required string name = 2;
+    required string guildName = 3;
+    required int32 head = 4;
+    required int32 icon = 5;
+    required int32 uid = 6;
+    required int32 rank = 7;
+    required int32 score = 8;
+    optional int32 placementNum = 9;
+}
+
+message RTABattleLog {
+    required PlayerLogInfo enemyInfo = 1;
+    required int32 isWin = 2;
+    required bool isFirstPick = 3;
+    repeated PickAGInfo myTeam = 4;
+    repeated PickAGInfo enemyTeam = 5;
+    repeated int32 myBan = 6;
+    repeated int32 enemyBan = 7;
+    required int32 battleTime = 8;
+    required int32 score = 9;
+    required int32 placementNum = 10;
+}
+
+message GetBattleLog {
+}
+
+message GetBattleLog_S2C {
+    required int32 errorCode = 1;
+    repeated RTABattleLog battleLog = 2;
+}
+
+message GetRTARankList {
+}
+
+message GetRTARankList_S2C {
+    required int32 errorCode = 1;
+    repeated PlayerLogInfo rankList = 2;
+}
+
+message HallOfFame {
+    required int32 seasonId = 1;
+    repeated PlayerLogInfo playerInfo = 2;
+}
+
+message GetHallOfFame {
+}
+
+message GetHallOfFame_S2C {
+    required int32 errorCode = 1;
+    repeated HallOfFame hof = 2;
+}
+
+message RTASettlePush {
+    optional int32 score = 1;
+    optional int32 win = 2;
+    optional int32 placementNum = 3;
+    optional int32 placementAll = 4;
+    optional int32 repeatedWinNum = 5;
+    optional int32 winNum = 6;
+    optional int32 loseNum = 7;
+    repeated DemageInfo demageInfo = 8;
+    optional int32 rank = 9;
+    optional int32 allScore = 10;
+    optional int32 drawNum = 11;
+    optional bool isSurrender = 12;
+    optional int32 lastBattleTime = 13;
+}
+
+message RTAExpression {
+    required string name = 1;
+}
+
+message RTAExpression_S2C {
+    required string name = 1;
+    required string side = 2;
+}
+
+message Reconnect {
+}
+
+message Reconnect_S2C {
+    required int32 status = 1;
+    required int32 time = 2;
+}
+
+message Preliminary {
+    required PickAGInfo agInfo = 1;
+}
+
+message Preliminary_S2C_Push {
+    required int32 position = 1;
+    required PickAGInfo agInfo = 2;
+}
+
+message RTAClose_Push {
+    required int32 errorCode = 1;
+}
+
+message RTATask {
+}
+
+message RTATask_S2C {
+    required int32 errorCode = 1;
+}

@@ -1,0 +1,287 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "PlayerAndMall.proto";
+import "PveAndTask.proto";
+
+message EventPassEntity {
+}
+
+message TaskGroupEntity {
+    required int32 id = 1;
+    required int32 weekNum = 2;
+    required int32 refreshType = 3;
+    required int32 limitType = 4;
+    required int32 limitParam = 5;
+    repeated TaskInfo tasks = 6;
+}
+
+// PBPassEnterEntity disambiguates Go symbol PassEnterEntity (wire format identical)
+message PBPassEnterEntity {
+    required int32 id = 1;
+    optional int32 commonId = 2;
+    optional int32 payId = 3;
+    repeated int32 receiveLevel = 4;
+    repeated int32 highPassLevel = 5;
+    repeated PBPassLevelReward receiveLevelReward = 6;
+    repeated PBPassLevelReward highLevelReward = 7;
+}
+
+message BuyPass {
+    required int32 passId = 1;
+}
+
+message BuyPass_S2C {
+    required int32 errorCode = 1;
+    optional int32 payId = 2;
+}
+
+message ReceiveLevelReward {
+    required int32 passId = 1;
+    required int32 levelId = 2;
+}
+
+message ReceiveLevelReward_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD rewards = 2;
+    optional int32 levelId = 3;
+}
+
+message BatchReceive {
+    repeated int32 ordinaryList = 1;
+    repeated int32 highList = 2;
+}
+
+message BatchReceive_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD rewards = 2;
+    repeated int32 levelId = 3;
+}
+
+message NowEventPass {
+    required int32 groupId = 1;
+}
+
+message NowEventPass_S2C {
+    required int32 errorCode = 1;
+    optional PBPassEnterEntity passEnterEntity = 2;
+}
+
+message BuyLevel {
+    required int32 addLevel = 1;
+}
+
+message BuyLevel_S2C {
+    required int32 errorCode = 1;
+    required int32 exp = 2;
+}
+
+message PassLevelList {
+    required int32 passId = 1;
+}
+
+message PassLevelList_S2C {
+    required int32 errorCode = 1;
+    repeated PBPassLevelReward passLevelReward = 2;
+}
+
+// PBPassLevelReward disambiguates Go symbol PassLevelReward (wire format identical)
+message PBPassLevelReward {
+    required int32 id = 1;
+    required string passLevel = 2;
+    required int32 belongPass = 3;
+    required int32 requireExp = 4;
+    required int32 wetherBest = 5;
+    repeated REWARD rewards = 6;
+    required int32 levelNum = 7;
+}
+
+message PassConfig {
+    required int32 id = 1;
+    required string passTitle = 2;
+    required int32 passType = 3;
+    required string passIcon = 4;
+    required int32 purchaseCost = 5;
+    required int32 extraMoney = 6;
+    required int32 expPromote = 7;
+    required int32 achieveLevels = 8;
+    repeated REWARD purchaseReward = 9;
+    repeated PBPassLevelReward passLevelReward = 10;
+    optional string purchaseRewardTitle = 11;
+}
+
+message SetItem {
+    required int32 pos = 1;
+    required int32 rewardId = 2;
+}
+
+message SetGoods {
+    required int32 id = 1;
+    repeated SetItem item = 2;
+}
+
+message SetGoods_S2C {
+    required int32 errorCode = 1;
+}
+
+message GetGoods {
+    repeated int32 rewardPoolId = 1;
+}
+
+message GetItem {
+    required int32 id = 1;
+    required int32 num = 2;
+    required int32 rewardId = 3;
+}
+
+message GetRewardPool {
+    required int32 rewardPoolId = 1;
+    repeated GetItem item = 2;
+}
+
+message GetGoods_S2C {
+    required int32 errorCode = 1;
+    repeated GetRewardPool getRewardPool = 2;
+}
+
+// PBBattlePassTaskInfo disambiguates Go symbol BattlePassTaskInfo (wire format identical)
+message PBBattlePassTaskInfo {
+    required int32 taskId = 1;
+    required int32 curSchedule = 2;
+    required int32 maxSchedule = 3;
+    required int32 state = 4;
+    required int32 time = 5;
+    required int32 type = 6;
+    optional int32 openTime = 7;
+}
+
+message GetBattlePassTaskReward {
+    repeated int32 taskId = 1;
+}
+
+message GetBattlePassTaskReward_S2C {
+    required int32 errorCode = 1;
+    repeated PBBattlePassTaskInfo taskInfo = 2;
+    repeated REWARD rewards = 3;
+}
+
+// PBBattlePassTaskPush disambiguates Go symbol BattlePassTaskPush (wire format identical)
+message PBBattlePassTaskPush {
+    repeated PBBattlePassTaskInfo taskInfo = 1;
+}
+
+// PBNewPassEnterEntity disambiguates Go symbol NewPassEnterEntity (wire format identical)
+message PBNewPassEnterEntity {
+    required int32 groupId = 1;
+    optional int32 commonId = 2;
+    optional int32 highId = 3;
+    optional int32 superId = 4;
+    repeated int32 receiveLevel = 5;
+    repeated int32 highPassLevel = 6;
+    repeated int32 superfinePassLevel = 7;
+    repeated PBPassLevelReward receiveLevelReward = 8;
+    repeated PBPassLevelReward highLevelReward = 9;
+    repeated PBPassLevelReward superfineLevelReward = 10;
+    repeated PBBattlePassTaskInfo taskList = 11;
+}
+
+message GetNowEventPass {
+    required int32 groupId = 1;
+}
+
+message GetNowEventPass_S2C {
+    required int32 errorCode = 1;
+    optional PBNewPassEnterEntity passEnterEntity = 2;
+}
+
+message BuyPassNew {
+    required int32 passId = 1;
+    required int32 groupId = 2;
+}
+
+message BuyPassNew_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD rewardList = 2;
+    optional int32 highId = 3;
+    optional int32 superId = 4;
+}
+
+message BuyLevelNew {
+    required int32 levelNum = 1;
+    required int32 groupId = 2;
+}
+
+message BuyLevelNew_S2C {
+    required int32 errorCode = 1;
+    required int32 exp = 2;
+}
+
+message NewBatchReceive {
+    required int32 groupId = 1;
+    repeated int32 ordinaryList = 2;
+    repeated int32 highList = 3;
+    repeated int32 superfineList = 4;
+}
+
+message NewBatchReceive_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD rewards = 2;
+    repeated int32 levelId = 3;
+}
+
+message GetLevelListRewards {
+    required int32 groupId = 1;
+    required int32 passId = 2;
+}
+
+message GetLevelListRewards_S2C {
+    required int32 errorCode = 1;
+    repeated PBPassLevelReward levelListRewards = 2;
+}
+
+// PBPassNewConfig disambiguates Go symbol PassNewConfig (wire format identical)
+message PBPassNewConfig {
+    required int32 id = 1;
+    optional string passTitle = 2;
+    optional string passIcon = 3;
+    optional int32 purchaseCost = 4;
+    optional int32 extraMoney = 5;
+    optional int32 passType = 6;
+}
+
+message GetPassNewGroupConfig {
+}
+
+message GetPassNewGroupConfig_S2C {
+    optional int32 groupId = 1;
+    optional string adBg = 2;
+    optional string passBg = 3;
+    optional string passBanner = 4;
+    optional int32 achieveLevels = 5;
+    optional int32 superReward1 = 6;
+    optional int32 superRewardAmount1 = 7;
+    optional int32 superReward2 = 8;
+    optional int32 superRewardAmount2 = 9;
+    optional int32 superReward3 = 10;
+    optional int32 superRewardAmount3 = 11;
+    optional string passRewardBg = 12;
+    optional int32 openTime = 13;
+    optional int32 endTime = 14;
+    repeated PBPassNewConfig passNewConfigs = 15;
+    optional int32 levelCost = 16;
+    required int32 errorCode = 17;
+    optional int32 passTask = 18;
+    optional int32 passbuyStore = 19;
+    repeated int32 passStore = 20;
+    optional int32 expId = 21;
+    optional string superRewardi18n = 22;
+    optional string bpShopTopPanel = 23;
+    optional string bpShopTopBg = 24;
+}
+
+// PBBattlePassPush disambiguates Go symbol BattlePassPush (wire format identical)
+message PBBattlePassPush {
+    required PBNewPassEnterEntity mainInfo = 1;
+    required GetPassNewGroupConfig_S2C config = 2;
+}

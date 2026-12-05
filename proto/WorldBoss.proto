@@ -1,0 +1,164 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "PlayerAndMall.proto";
+
+message RankInfo {
+    required int32 rank = 1;
+    optional int32 uid = 2;
+    required int32 score = 3;
+    required ChatInfo playerInfo = 4;
+}
+
+message WorldBossAGInfo {
+    required int32 tableId = 1;
+    required int32 level = 2;
+    required int32 star = 3;
+    required int32 tech = 4;
+    required int32 power = 5;
+    optional int32 fashionId = 6;
+    required int32 position = 7;
+}
+
+message WorldBossLog {
+    required int32 bossId = 1;
+    required int32 hurt = 2;
+    required int32 score = 3;
+    repeated WorldBossAGInfo team = 4;
+    required int32 time = 5;
+}
+
+message WeekMaxHitInfo {
+    optional int32 score = 1;
+    optional int32 hurt = 2;
+    optional int32 addition = 3;
+    repeated WorldBossAGInfo maxHitTeam = 4;
+}
+
+message WorldBossMainInfo {
+    optional int32 bossId = 1;
+    optional int32 seasonId = 2;
+    optional int32 ownMaxScore = 3;
+    optional int32 ownWeekSocre = 4;
+    optional int32 ownSeasonSocre = 5;
+    optional int32 ownRank = 6;
+    optional int32 battleCount = 7;
+    repeated RankInfo topRankList = 8;
+    repeated ArmorGirlFormation lastTeam = 9;
+    optional int32 exp = 10;
+    optional WeekMaxHitInfo maxInfo = 11;
+}
+
+message WorldBossMain {
+}
+
+message WorldBossMain_S2C {
+    required int32 errorCode = 1;
+    optional WorldBossMainInfo mainInfo = 2;
+}
+
+message WorldBossRankList {
+}
+
+message WorldBossRankList_S2C {
+    required int32 errorCode = 1;
+    repeated RankInfo maxHitList = 2;
+    repeated RankInfo weekList = 3;
+    repeated RankInfo seasonList = 4;
+    optional int32 ownMaxScore = 5;
+    optional int32 ownWeekSocre = 6;
+    optional int32 ownSeasonSocre = 7;
+    optional int32 ownMaxRank = 8;
+    optional int32 ownWeekRank = 9;
+    optional int32 ownSeasonRank = 10;
+}
+
+message HistoryRankList {
+    required int32 type = 1;
+    required int32 index = 2;
+}
+
+message HistoryRankList_S2C {
+    required int32 errorCode = 1;
+    repeated RankInfo rankList = 2;
+    optional int32 ownScore = 3;
+    optional int32 ownRank = 4;
+    required int32 type = 5;
+    required int32 index = 6;
+}
+
+message GetRankTeamInfo {
+    required int32 uid = 1;
+    required int32 index = 2;
+}
+
+message GetRankTeamInfo_S2C {
+    required int32 errorCode = 1;
+    repeated WorldBossAGInfo team = 2;
+}
+
+message WorldBossChoiceSection {
+    required int32 bossId = 1;
+    repeated ArmorGirlFormation armorGirlSet = 2;
+    optional int32 isRetry = 3;
+}
+
+message BattleLog {
+}
+
+message BattleLog_S2C {
+    required int32 errorCode = 1;
+    repeated WorldBossLog worldBossLogList = 2;
+}
+
+message linkView {
+}
+
+message linkView_S2C {
+    required int32 errorCode = 1;
+    optional int32 icon = 2;
+    optional int32 head = 3;
+    repeated int32 firstList = 4;
+    optional string name = 5;
+    optional string failName = 6;
+}
+
+message WorldBossSettleAccounts {
+    optional bool isQuit = 1;
+}
+
+message WorldBossSettleAccounts_S2C {
+    required int32 errorCode = 1;
+    optional bool isNew = 2;
+    optional int32 score = 3;
+    optional int32 hurt = 4;
+    optional int32 addition = 5;
+    repeated REWARD reward = 6;
+    optional bool isQuit = 7;
+    optional WorldBossMainInfo mainInfo = 8;
+    optional int32 exp = 9;
+}
+
+message SweepRewardGroup {
+    repeated REWARD reward = 1;
+}
+
+message WorldBossSweep {
+    required int32 sweepCount = 1;
+}
+
+message WorldBossSweep_S2C {
+    required int32 errorCode = 1;
+    repeated SweepRewardGroup rewardGroup = 2;
+    optional WorldBossMainInfo mainInfo = 3;
+    optional int32 exp = 4;
+}
+
+message WorldBossSeasonSettle_S2C_Push {
+    required int32 startSeason = 1;
+    required int32 lastSeason = 2;
+    required int32 lastRank = 3;
+    required int32 lastSeasonScore = 4;
+    repeated REWARD rewards = 5;
+}

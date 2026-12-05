@@ -1,0 +1,243 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "Msg.proto";
+import "PlayerAndMall.proto";
+
+message Npc {
+    required int32 id = 1;
+    required int32 refreshTime = 2;
+    required EnemyAg ag = 3;
+}
+
+message EnemyAgInfo {
+    required int32 tableId = 1;
+    required int32 level = 2;
+    required int32 star = 3;
+    required int32 combat = 4;
+    required int32 awakeLevel = 5;
+    required int32 rank = 6;
+    required int32 showId = 7;
+}
+
+message EnemyAgFormation {
+    required int32 position = 1;
+    required EnemyAgInfo info = 2;
+}
+
+message EnemyAg {
+    required int32 level = 1;
+    required string name = 2;
+    required int32 score = 3;
+    required string sociatyName = 4;
+    required int32 defend = 5;
+    repeated EnemyAgFormation armorGirlSet = 6;
+    required int32 icon = 7;
+    required int32 head = 8;
+    required int32 repeats = 9;
+    required int32 status = 10;
+    required int32 uid = 11;
+}
+
+// PvpOfflineHistory disambiguates Go symbol OfflineHistory (wire format identical)
+message PvpOfflineHistory {
+    required string name = 1;
+    required int32 score = 2;
+    required int32 honour = 3;
+    required bool status = 4;
+}
+
+message PvPMain {
+    required int32 no = 1;
+}
+
+message PvPMain_S2C {
+    required int32 errorCode = 1;
+    required int32 season = 2;
+    required int32 group = 3;
+    required int32 lastTime = 4;
+    required int32 score = 5;
+    required int32 ranking = 6;
+    required int32 wins = 7;
+    required int32 attack = 8;
+    required int32 defend = 9;
+    repeated EnemyAg list = 10;
+    required int32 refreshTime = 11;
+    required int32 refreshTimes = 12;
+    repeated Npc npcList = 13;
+    repeated ArmorGirlFormation armorGirlSet = 14;
+    required int32 challengeTimes = 15;
+    required int32 attackSquadId = 16;
+    required int32 no = 17;
+    required bool auto = 18;
+    repeated PvpOfflineHistory history = 19;
+    required int32 challengeBuyTimes = 20;
+    required int32 repeatTimes = 21;
+    required int32 seasonScore = 22;
+}
+
+message PvPRefresh {
+    required int32 type = 1;
+    required int32 no = 2;
+}
+
+message PvPRefresh_S2C {
+    required int32 errorCode = 1;
+    repeated EnemyAg list = 2;
+    optional int32 refreshTime = 3;
+    optional int32 refreshTimes = 4;
+    optional int32 wins = 5;
+}
+
+message SetDefendArmorGirlFormation {
+    required int32 no = 1;
+    repeated ArmorGirlFormation armorGirlSet = 2;
+}
+
+message SetDefendArmorGirlFormation_S2C {
+    required int32 errorCode = 1;
+    repeated ArmorGirlFormation armorGirlSet = 2;
+}
+
+message SetAttackArmorGirlFormation {
+    required int32 no = 1;
+    required int32 squadId = 2;
+}
+
+message SetAttackArmorGirlFormation_S2C {
+    required int32 errorCode = 1;
+    required int32 squadId = 2;
+}
+
+message PvPSettleAccounts {
+    required int32 no = 1;
+}
+
+message PvPSettleAccounts_S2C {
+    required int32 errorCode = 1;
+    optional int32 score = 2;
+    optional int32 honour = 3;
+    repeated DemageInfo demageInfo = 4;
+    optional bool isWin = 5;
+    optional bool isHuman = 6;
+    optional int32 diamond = 7;
+}
+
+message RankMessage {
+    required int32 level = 1;
+    required string name = 2;
+    required int32 score = 3;
+    repeated EnemyAgFormation armorGirlSet = 4;
+    required int32 icon = 5;
+    required int32 head = 6;
+    required int32 rank = 7;
+    repeated int32 rewardPoolId = 8;
+}
+
+message PvPRank {
+    required int32 no = 1;
+}
+
+message PvPRank_S2C {
+    required int32 errorCode = 1;
+    repeated RankMessage seasonRank = 2;
+    repeated RankMessage levelRank = 3;
+    required int32 rank = 4;
+    required int32 selfLevelRank = 5;
+    repeated int32 selfRankReward = 6;
+    repeated int32 selfSeasonRankReward = 7;
+}
+
+message PvPAuto {
+    required int32 no = 1;
+    required bool auto = 2;
+}
+
+message PvPAuto_S2C {
+    required int32 errorCode = 1;
+    required bool auto = 2;
+}
+
+message PvPBattleHistory {
+    required int32 no = 1;
+}
+
+message HistoryAg {
+    required bool status = 1;
+    required int32 score = 2;
+    required EnemyAg ag = 3;
+    required bool revenge = 4;
+    required int32 appraise = 5;
+    repeated EnemyAgFormation formation = 6;
+    required bool isRevengeHistory = 7;
+    required string battleHistoryId = 8;
+}
+
+message WeekStatistics {
+    required int32 score = 1;
+    required int32 attack = 2;
+    required int32 defend = 3;
+}
+
+message BestStatistics {
+    required int32 score = 1;
+    required int32 attack = 2;
+    required int32 defend = 3;
+    required int32 wins = 4;
+}
+
+message PvPBattleHistory_S2C {
+    required int32 errorCode = 1;
+    repeated HistoryAg ag = 2;
+    required int32 attackPercentage = 3;
+    required int32 attackWin = 4;
+    required int32 attackFail = 5;
+    required int32 wins = 6;
+    required int32 defendPercentage = 7;
+    required int32 defendWin = 8;
+    required int32 defendFail = 9;
+    repeated WeekStatistics weeks = 10;
+    required BestStatistics best = 11;
+}
+
+message PvPChallengeTimesBuy {
+    required int32 no = 1;
+}
+
+message PvPChallengeTimesBuy_S2C {
+    required int32 errorCode = 1;
+    optional int32 challengeTimes = 2;
+    optional int32 challengeBuyTimes = 3;
+}
+
+message PvPRankUp_S2C_Push {
+    required int32 type = 1;
+    required int32 startRank = 2;
+    required int32 endRank = 3;
+    repeated REWARD rewards = 4;
+}
+
+message PvPSeasonOver_S2C_Push {
+    required int32 type = 1;
+    required int32 startSeason = 2;
+    required int32 startRank = 3;
+    required int32 startIntegral = 4;
+    required int32 lastSeason = 5;
+    required int32 lastRank = 6;
+    required int32 lastIntegral = 7;
+    required int32 lastSeasonScore = 8;
+    required int32 lastSeasonRank = 9;
+    repeated REWARD rewards = 10;
+}
+
+message PvPGroup {
+    required int32 id = 1;
+    required int32 endTime = 2;
+    required int32 season = 3;
+    required int32 no = 4;
+}
+
+message PvPGroup_S2C_Push {
+    repeated PvPGroup group = 1;
+}

@@ -1,0 +1,277 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "Msg.proto";
+import "PlayerAndMall.proto";
+
+message GetChapterInfo {
+}
+
+message GetChapterInfo_S2C {
+    required int32 errorCode = 1;
+    repeated Chapter chapters = 2;
+    optional int32 refreshTime = 3;
+    optional int32 multiRewardTimes = 4;
+    optional int32 curChapterId = 5;
+    optional Section curSection = 6;
+    repeated int32 roguePoints = 7;
+    optional int32 cd = 8;
+    repeated AGBean ags = 9;
+    repeated int32 rogueHandBooks = 10;
+    optional bool auto = 11;
+    repeated int32 supportAgs = 12;
+    repeated int32 buffs = 13;
+    repeated int32 cores = 14;
+    optional bool isSetSupportAG = 15;
+    repeated Section winSections = 16;
+}
+
+message Chapter {
+    required int32 chapterId = 1;
+    required int32 status = 2;
+}
+
+message GetSectionInfo {
+    required int32 chapterId = 1;
+}
+
+message GetSectionInfo_S2C {
+    optional Section curSection = 1;
+    repeated Section winSections = 2;
+    required int32 errorCode = 3;
+    optional bool supportAgEvent = 4;
+    repeated int32 enhancedIdList = 10;
+}
+
+message ConfirmNode {
+    required int32 nodeId = 3;
+}
+
+message ConfirmNode_S2C {
+    required Section curSection = 1;
+    required int32 errorCode = 2;
+}
+
+message ConfirmEvent {
+    optional int32 groupEventId = 1;
+    optional int32 branchId = 2;
+    optional int32 branchGroupId = 3;
+    optional int32 param = 4;
+    optional bool stopEvent = 5;
+    optional bool supportAgEvent = 6;
+    optional int32 recoverParam = 7;
+    repeated int32 paramList = 8;
+}
+
+message ConfirmEvent_S2C {
+    optional Section curSection = 1;
+    repeated Section winSections = 2;
+    required int32 errorCode = 6;
+    optional BlessEnhancedBean enhanced = 7;
+    repeated Bless blessList = 8;
+    optional bool supportAgEvent = 9;
+    repeated int32 enhancedIdList = 10;
+    repeated AGBean recoverStore = 11;
+    optional ChapterSettleInfo settleInfo = 12;
+    repeated RewardGroup rewardGroups = 13;
+}
+
+message RewardGroup {
+    required bool isTimes = 1;
+    repeated REWARD rewards = 2;
+}
+
+message RogueBattleSettle {
+}
+
+message RogueBattleSettle_S2C {
+    optional Section curSection = 1;
+    repeated Section winSections = 2;
+    required int32 errorCode = 6;
+    repeated AGBean ags = 7;
+    optional bool isWin = 8;
+    repeated DemageInfo demageInfo = 9;
+    optional int32 rogueCoin = 10;
+}
+
+message BlessEnhanced {
+    required int32 blessId = 1;
+    required bool change = 2;
+}
+
+message BlessEnhanced_S2C {
+    optional BlessEnhancedBean enhancedBean = 1;
+    repeated Bless blessList = 2;
+    required int32 errorCode = 3;
+}
+
+message RecoverRogueAG {
+    required int32 agId = 1;
+    required int32 operate = 2;
+    required int32 cost = 3;
+}
+
+message RecoverRogueAG_S2C {
+    required int32 errorCode = 1;
+    repeated AGBean recoverStore = 2;
+}
+
+message RecoverRogueAGAll {
+}
+
+message RecoverRogueAGAll_S2C {
+    required int32 errorCode = 1;
+    repeated AGBean recoverStore = 2;
+}
+
+message GetRecoverRogueStore {
+}
+
+message GetRecoverRogueStore_S2C {
+    required int32 errorCode = 1;
+    repeated AGBean recoverStore = 2;
+}
+
+message RecoverAG {
+    required int32 agId = 1;
+    required int32 cost = 2;
+    required int32 operate = 3;
+}
+
+message RecoverAG_S2C {
+    required int32 errorCode = 1;
+    repeated AGBean recoverStore = 2;
+}
+
+message RecoverAllAG {
+}
+
+message RecoverAllAG_S2C {
+    required int32 errorCode = 1;
+    repeated AGBean recoverStore = 2;
+}
+
+message Section {
+    required int32 sectionId = 1;
+    optional Node curNode = 2;
+    repeated int32 nodeList = 3;
+}
+
+message Node {
+    required int32 id = 1;
+    optional int32 nodeEventId = 2;
+    optional int32 groupEventId = 3;
+    repeated EventParam groupParams = 5;
+    repeated int32 finishGroup = 6;
+    optional int32 branchId = 7;
+    repeated BranchEvent branchEvents = 8;
+    repeated int32 finishBranch = 9;
+    optional bool groupEventIsValid = 10;
+}
+
+message BranchEvent {
+    required int32 branchId = 1;
+    optional int32 groupEventId = 3;
+    repeated EventParam groupParams = 4;
+    repeated int32 finishGroup = 5;
+    required bool branchIsValid = 10;
+}
+
+message EventParam {
+    required int32 eventId = 1;
+    repeated int32 paramList = 2;
+    repeated Bless paramBlessList = 3;
+}
+
+message Bless {
+    required int32 id = 1;
+    required int32 type = 2;
+}
+
+message BlessEnhancedBean {
+    required int32 blessId = 1;
+    required int32 beforeType = 2;
+    required int32 afterType = 3;
+}
+
+message AGBean {
+    required int32 agId = 1;
+    required int32 hp = 2;
+}
+
+message SetSupportAG {
+    required int32 squidId = 1;
+    required int32 supportId = 2;
+    required int32 chapterId = 3;
+}
+
+message SetSupportAG_S2C {
+    required int32 errorCode = 1;
+}
+
+message GetRoguePointReward {
+    repeated int32 id = 1;
+}
+
+message GetRoguePointReward_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD reward = 2;
+}
+
+message GetRogueHandBookReward {
+    repeated int32 id = 1;
+}
+
+message GetRogueHandBookReward_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD reward = 2;
+}
+
+message GetRogueHandBook {
+}
+
+message GetRogueHandBook_S2C {
+    required int32 errorCode = 1;
+    repeated int32 supportAgs = 2;
+    repeated int32 buffs = 3;
+    repeated int32 cores = 4;
+}
+
+message RogueRedDotPush {
+}
+
+message GetExploreInfo {
+}
+
+message GetExploreInfo_S2C {
+    required int32 errorCode = 1;
+    repeated Bless blessList = 2;
+    repeated int32 increaseCores = 3;
+    required int32 supportId = 4;
+}
+
+message QuitChapterSettle {
+}
+
+message QuitChapterSettle_S2C {
+    required int32 errorCode = 1;
+    required ChapterSettleInfo settleInfo = 2;
+}
+
+message ChapterSettleInfo {
+    required GetChapterInfo_S2C chapterInfo = 1;
+    required int32 chapterId = 2;
+    repeated Bless blessList = 3;
+    repeated int32 increaseCores = 4;
+    required int32 point = 5;
+}
+
+message SetRogueAuto {
+    required bool auto = 1;
+}
+
+message SetRogueAuto_S2C {
+    required int32 errorCode = 1;
+    required bool auto = 2;
+}

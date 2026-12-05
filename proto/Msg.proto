@@ -1,0 +1,120 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+message ErrorMsg_S2C {
+    required int32 errorCode = 1;
+}
+
+message PushBody {
+    required int32 header = 1;
+    optional bytes bodyBytes = 2;
+}
+
+message PushMsg2Client {
+    repeated PushBody pushBodys = 1;
+}
+
+message HeartBeat_S2C {
+    optional int32 time = 1;
+    repeated int32 func = 2;
+    required int32 type = 3;
+    optional int32 timeZone = 4;
+}
+
+message SocketLogin {
+    required string token = 1;
+    required string platformId = 2;
+    required string platformUid = 3;
+    required int32 time = 4;
+    optional int32 memorySize = 9;
+    optional string gpu = 10;
+    optional string cpu = 11;
+}
+
+message SocketLogin_S2C {
+    required int32 errorCode = 1;
+    optional int32 serverType = 2;
+    optional int32 worldChannelNum = 3;
+    optional int32 maxWorldChannelNum = 4;
+    optional int32 currentChannelPlayerCount = 5;
+}
+
+message KickPlayer_S2C {
+    required int32 errCode = 1;
+}
+
+// Moved from PveAndTask.proto to break CatBallProblemData <-> PveAndTask circular import
+message DemageItem {
+    required int32 agId = 1;
+    required int64 damage = 2;
+    required int64 takeDamage = 3;
+    required int64 heal = 4;
+}
+
+message DemageInfo {
+    required int32 id = 1;
+    required int32 demage = 2;
+    required int32 suffer = 3;
+    required int32 resume = 4;
+    required int32 type = 5;
+    required int32 pos = 6;
+    optional int32 die = 7;
+}
+
+// Synced from client_dump/protos/Msg.proto
+message ArmorGirlComment {
+    required string comment = 1;
+    required int32 zan = 2;
+    required bool isZan = 3;
+    required int32 time = 4;
+    required string commentId = 5;
+    required int32 id = 6;
+    required string name = 7;
+}
+
+message ArmorGirlHeart {
+    required int32 id = 1;
+    required int32 value = 2;
+    optional bool levelup = 3;
+}
+
+message ArmorGirlZan {
+    required int32 id = 1;
+    required int32 value = 2;
+    required bool isZan = 3;
+}
+
+// Disambiguated from p0_mall_manual.go Goods/Store; wire-identical to client Msg.proto
+message MsgGoods {
+    required int32 id = 1;
+    required int32 position = 2;
+    optional int32 buyNum = 3;
+    optional int32 disCount = 4;
+    optional int32 time = 5;
+    optional int32 payMent = 6;
+    optional int32 sort = 7;
+    optional int32 giftIconHide = 8;
+    optional int32 giftSellStartTime = 9;
+    optional int32 giftType = 10;
+    optional int32 entryNum = 11;
+    optional int32 goldenEntryNum = 12;
+    optional int32 qualityLevel = 13;
+    optional int32 suitId = 14;
+    optional int32 star = 15;
+}
+
+message MsgStore {
+    required int32 id = 1;
+    optional int32 refreshTimes = 2;
+    optional int32 unixTs = 3;
+    repeated MsgGoods goodsList = 4;
+    optional bool redPoint = 5;
+    optional int32 startTime = 6;
+    optional int32 endTime = 7;
+    optional int32 bonusRate = 8;
+    optional int32 isBonus = 9;
+    repeated int32 sectionIdPool = 10;
+    optional int32 dbTimes = 11;
+    optional int32 goldShowType = 12;
+}

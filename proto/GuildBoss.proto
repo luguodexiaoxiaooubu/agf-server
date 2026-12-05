@@ -1,0 +1,128 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "Msg.proto";
+import "PlayerAndMall.proto";
+
+enum GuildBossTaskEnum {
+    GuildBossTaskEnum_undone = 0;
+    GuildBossTaskEnum_available = 1;
+    GuildBossTaskEnum_received = 2;
+}
+
+message GuildBossInfo {
+    required int32 tableId = 1;
+    required bool isLock = 2;
+    required bool isComplete = 3;
+    required int32 remainHP = 4;
+    required int32 remainTime = 5;
+    repeated int32 lockAG = 6;
+    repeated int32 lockEquip = 7;
+}
+
+message GuildBossMainInfo {
+    required int32 activityId = 1;
+    required int32 freeCount = 2;
+    required int32 refreshTime = 3;
+    required int32 payCount = 4;
+    required int32 buyCount = 5;
+    repeated GuildBossInfo bossInfo = 6;
+    required int32 endTime = 7;
+    repeated GuildBossTaskInfo taskInfo = 8;
+}
+
+message GuildBossLog {
+    required string userName = 1;
+    required int32 bossId = 2;
+    required bool first = 3;
+    required int32 killTime = 4;
+}
+
+message GuildBossTaskInfo {
+    required int32 taskId = 1;
+    required GuildBossTaskEnum state = 2;
+    required int32 curSchedule = 3;
+    required int32 maxSchedule = 4;
+    optional string firstKillPlayer = 5;
+}
+
+message GuildBossMain {
+}
+
+message GuildBossMain_S2C {
+    required int32 errorCode = 1;
+    optional GuildBossMainInfo mainInfo = 2;
+}
+
+message BuyChallengeCount {
+    required int32 count = 1;
+}
+
+message BuyChallengeCount_S2C {
+    required int32 errorCode = 1;
+    required int32 payCount = 2;
+    required int32 buyCount = 3;
+}
+
+message AbandonBoss {
+    required int32 bossId = 1;
+}
+
+message AbandonBoss_S2C {
+    required int32 errorCode = 1;
+    required GuildBossInfo bossInfo = 2;
+}
+
+message GuildBossTaskList {
+}
+
+message GuildBossTaskList_S2C {
+    required int32 errorCode = 1;
+    repeated GuildBossLog guildBossLog = 2;
+    repeated GuildBossTaskInfo taskInfo = 3;
+}
+
+message GuildBossTaskReward {
+    required int32 taskId = 1;
+}
+
+message GuildBossTaskReward_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD reward = 2;
+    optional GuildBossTaskInfo taskInfo = 3;
+}
+
+message GuildBossTaskAllRewards {
+    repeated int32 taskId = 1;
+}
+
+message GuildBossTaskAllRewards_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD reward = 2;
+    repeated GuildBossTaskInfo taskInfo = 3;
+}
+
+message nextGuildBossLog {
+    required int32 pageIndex = 1;
+}
+
+message nextGuildBossLog_S2C {
+    required int32 errorCode = 1;
+    repeated GuildBossLog guildBossLog = 2;
+}
+
+message GuildBossSettleAccounts {
+    optional bool isQuit = 1;
+}
+
+message GuildBossSettleAccounts_S2C {
+    required int32 errorCode = 1;
+    optional GuildBossMainInfo mainInfo = 2;
+    repeated REWARD reward = 3;
+    optional int32 hurt = 4;
+    repeated GuildBossTaskInfo taskList = 5;
+    optional int32 remainHP = 6;
+    repeated DemageInfo demageInfo = 7;
+    optional bool isQuit = 8;
+}

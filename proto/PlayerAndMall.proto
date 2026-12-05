@@ -1,0 +1,689 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "Config.proto";
+import "ModuleRefresh.proto";
+import "Msg.proto";
+
+// ==========================================
+// 1. 登录与创角基础请求/响应
+// ==========================================
+
+message DeviceInfo {
+    optional string deviceOS = 1;
+    optional string resolution = 2;
+    optional string deviceId = 3;
+    optional string deviceModel = 4;
+}
+
+// MsgID: 10000 (0x2710) - 登录请求
+message PlayerLogin {
+    required DeviceInfo deviceInfo = 1;
+    required string gameVersion = 2;
+    required string channelId = 3;
+    required string resourceVersion = 4;
+    optional string appSign = 5;
+    optional string dllMd5 = 6;
+    required string appUid = 7;
+    required int32 sdkType = 8;
+    optional int32 memorySize = 9;
+    optional string gpu = 10;
+    optional string cpu = 11;
+    optional string fireBaseToken = 12;
+    optional string budid = 13;
+    optional string bsdkudid = 14;
+    optional int32 loginType = 15;
+    optional string osVersion = 16;
+    optional string network = 17;
+    optional string mac = 18;
+    optional string ip = 19;
+    optional int32 msgType = 20;
+}
+
+// MsgID: 10000 (0x2710) - 登录响应
+message PlayerLogin_S2C {
+    optional int32 result = 1;          // 状态码：9 = Success, 1 = NewPlayer
+    optional int32 uid = 2;             // 玩家唯一UID
+    optional string serverDataVersion = 3; // 服务端数据版本
+    optional string token = 4;           // 会话Token (后续HTTP请求签名链使用)
+    required int32 now = 5;             // 服务端当前UNIX时间戳 (秒)
+    optional bool gm = 6;               // GM权限开关
+    optional int32 section = 10;        // 关卡进度
+    optional string host = 11;          // 新玩家战斗服/序章Host (NewPlayer时生效)
+    optional int32 port = 12;           // 新玩家战斗服/序章Port
+    optional int32 payOptions = 13;     // 充值控制项
+    optional int32 banEndTime = 14;     // 封禁解封时间戳 (result = 3 BlackList时生效)
+    optional int32 timeZone = 15;       // 服务器时区偏移
+    optional string roleName = 16;      // 角色名称 (解绑相关)
+    optional int32 roleLevel = 17;      // 角色等级 (解绑相关)
+    optional int32 roleCreateTime = 18; // 角色创建时间 (解绑相关)
+}
+
+// MsgID: 10025 (0x2729) - 激活码需求检查
+message CDKEYCheck {
+}
+
+// MsgID: 10025 (0x2729) - 激活码需求响应
+message CDKEYCheck_S2C {
+    required int32 errorCode = 1;       // 状态码：9 = Success
+    required bool have = 2;             // true = 具备资格/无需激活码; false = 弹出输入激活码弹窗
+}
+
+// MsgID: 10024 (0x2728) - 提交激活码
+message CDKEYSet {
+    required string cdk = 1;            // 激活码字符串
+}
+
+// MsgID: 10024 (0x2728) - 激活码响应
+message CDKEYSet_S2C {
+    required int32 errorCode = 1;       // 状态码：9 = Success
+    required bool can = 2;              // true = 激活有效
+}
+
+// MsgID: 10003 (0x2713) - 请求随机昵称
+message RandomName {
+    required int32 sex = 1;             // 性别倾向：1 男, 2 女
+}
+
+// MsgID: 10003 (0x2713) - 随机昵称响应
+message RandomName_S2C {
+    required int32 errorCode = 1;       // 状态码：9 = Success
+    repeated string name = 2;           // 候选名列表
+    repeated string surname = 3;        // 候选姓列表
+}
+
+// MsgID: 10004 (0x2714) - 昵称重名/合法性检查
+message CheckName {
+    required string name = 1;           // 待检查的昵称
+}
+
+// MsgID: 10004 (0x2714) - 检查昵称响应
+message CheckName_S2C {
+    required int32 errorCode = 1;       // 9 = Success, 10001 = PlayerExists, 10003 = NameIncompatible, 10055 = NameHasBlackWord
+}
+
+// MsgID: 10001 (0x2711) - 注册角色请求
+message PlayerRegist {
+    required string uName = 1;          // 玩家昵称 (长度 1~8)
+    required DeviceInfo deviceInfo = 2; // 设备信息
+    required string channelId = 5;      // 渠道ID
+    optional int32 languageId = 7;      // 语言ID (默认 1)
+    required int32 commanderId = 8;     // 指挥官形象ID (17000001~17000004)
+    optional int32 memorySize = 9;
+    optional string gpu = 10;
+    optional string cpu = 11;
+}
+
+// MsgID: 10001 (0x2711) - 注册角色响应
+message PlayerRegist_S2C {
+    optional int32 errorCode = 1;       // 状态码：9 = Success
+    optional int32 uid = 2;             // 分配的UID
+    optional string token = 3;          // 分配的会话Token
+}
+
+// ==========================================
+// 2. 进服全量数据获取 (PlayerLoginGetInfo)
+// ==========================================
+
+// MsgID: 10002 (0x2712) - 获取角色数据请求
+message PlayerLoginGetInfo {
+    optional DeviceInfo deviceInfo = 1;
+    optional string version = 2;
+    optional string appSign = 7;
+    optional string dllMd5 = 8;
+    optional int32 memorySize = 9;
+    optional string gpu = 10;
+    optional string cpu = 11;
+}
+
+// MsgID: 10002 (0x2712) - 进服全量数据响应
+message PlayerLoginGetInfo_S2C {
+    required int32 errorCode = 1;                         // 状态码：9 = Success
+    required PlayerInfo playerInfo = 2;                   // 玩家核心主体信息 (防崩必填)
+    required ArmorGirlContainer armorGirls = 3;           // 战姬机库容器 (防崩必填)
+    repeated SquadFormation squadFormation = 4;           // 编队列表 (防崩必填，需包含1~10号小队)
+    required int32 formationMaxSize = 5;                  // 编队最大数量 (默认 10)
+    repeated Item items = 6;                              // 背包道具列表 (空时传 [])
+    required EquipContainer equips = 8;                   // 装备背包容器 (防崩必填)
+    repeated PlayerBuff playerBuff = 10;                  // 玩家增益Buff列表
+    repeated Option option = 11;                          // 客户端选项配置列表 (空时传 [])
+    required int32 refreshTime = 12;                      // 下次刷新时间戳 (秒)
+    repeated GuideStep guides = 13;                       // 新手引导进度
+    repeated ArmorGirlFashion agFashions = 14;            // 战姬时装拥有列表
+    repeated int32 returnedArmorGirlTableId = 15;         // 已重置战姬ID列表 (空时传 [])
+    optional TechTreeInfo techTreeInfo = 17;              // 科技树信息 (防崩必填，receivedRewardId不可为nil)
+    required PlayerStat playerStat = 18;                  // 角色统计信息 (防崩必填)
+    optional ChapterLastSquad chapterLastSquad = 20;      // 玩法上次出战编队缓存 (防崩必填空对象)
+    repeated ModuleRefreshInfo refreshInfo = 21;          // 模块重置时间信息列表 (防崩必填 [])
+    repeated DIYGroup diyGroup = 22;                      // 主界面DIY展示组列表 (防崩必填 5组)
+    repeated HandbookGroup handbookGroup = 23;            // 图鉴组数据列表
+    optional GuildPlayer guildPlayer = 24;                // 公会玩家信息 (防崩必填，buildIds不可为nil)
+    optional string storeUrl = 25;                        // 商店好评跳转URL
+    repeated GuildBuff guildBuff = 26;                    // 公会Buff列表 (防崩必填 [])
+    repeated string cdnUrl = 27;                          // CDN资源下载URL列表
+    optional int32 cdnVersion = 28;                       // CDN资源版本
+    optional ArmorGirlRepository armorGirlContainer = 29; // 仓库拓展数据 (skillRefreshTimes)
+    optional Protocol protocol = 30;                      // 用户协议与隐私政策文本URL
+    repeated Question question = 31;                      // 问卷调查配置
+    repeated AgAutoSkillIndexName agAutoSkillIndexNames = 32; // 自定义技能方案名称列表 (防崩必填 [])
+    optional int32 payamount = 33;                        // 历史充值总额
+    optional int32 day = 34;                              // 累计登录天数
+    optional bool rtaOpen = 35;                           // RTA竞技场是否开启
+}
+
+// ==========================================
+// 3. 核心嵌套数据模型 (Nested Entities)
+// ==========================================
+
+message LevelExp {
+    required int32 level = 6;           // 当前等级 (初始 1)
+    required int32 curExp = 7;          // 当前经验 (初始 0)
+    required int32 maxExp = 8;          // 升级所需经验 (1级查表为 400)
+}
+
+message Power {
+    required int32 power = 1;           // 当前体力值 (初始 90)
+    required int32 time = 2;            // 上次体力恢复时间戳 (秒)
+    optional int32 times = 3;           // 购买体力次数
+    required string updateTime = 4;     // 更新时间戳字符串 (毫秒)
+    optional int32 id = 5;              // 货币ID (1009)
+    optional int32 num = 6;             // 体力数值
+}
+
+message Currency {
+    required int32 id = 1;              // 货币ID (如 1001 金币, 1002 免费钻, 1003 付费钻)
+    required int32 num = 2;             // 货币数量
+    optional string updateTime = 3;     // 更新毫秒时间戳
+}
+
+message PlayerInfo {
+    required int32 uid = 1;             // 玩家UID
+    required string uName = 2;          // 玩家昵称
+    required LevelExp levelExp = 3;     // 等级与经验 (防崩必填)
+    required int32 icon = 4;            // 佩戴头像ID (默认 4001 妮欧)
+    required int32 head = 5;            // 佩戴头像框ID (默认 2000)
+    optional int32 serverId = 6;        // 服务器ID
+    optional int32 languageId = 7;      // 语言ID
+    repeated Currency currency = 8;     // 货币列表 (包含 1001/1002/1003 等)
+    required bool isBattle = 9;         // 是否处于战斗断线重连状态
+    optional int32 code = 10;
+    optional string host = 11;          // 战斗服断线重连Host
+    optional int32 port = 12;           // 战斗服断线重连Port
+    required int32 birthday = 13;       // 生日 (0 表示未设置)
+    required int32 regTime = 14;        // 注册时间戳 (秒)
+    required string content = 15;       // 个性签名
+    required Power power = 16;          // 体力信息 (防崩必填)
+    required int32 commanderId = 17;    // 指挥官形象ID (17000001~17000004)
+    repeated int32 showId = 18;         // 主界面看板战姬ID列表
+    repeated int32 guide = 19;          // 已完成的新手引导ID列表
+    repeated int32 func = 20;           // 已解锁的功能ID列表
+    optional int32 defaultFormation = 21; // 默认出战编队ID (默认 1)
+    repeated int32 headIcon = 22;       // 已拥有的头像ID列表
+    repeated int32 headIconFrame = 23;  // 已拥有的头像框ID列表
+    repeated int32 redPoint = 24;       // 当前激活的红点ID列表
+    optional int32 showDIYGroupId = 25; // 当前展示的DIY组ID (1~5，默认 1)
+    required int32 nameCard = 26;       // 佩戴名片ID (默认 8001)
+    required int32 commanderBG = 27;    // 指挥官背景ID (默认 9001 或 9003)
+    repeated int32 ownNameCards = 28;   // 已拥有的名片ID列表 (包含 8001)
+    repeated int32 owncommanderBGs = 29; // 已拥有的指挥官背景列表 (包含 9001/9003)
+    required int32 skinBackGroundDIY = 30; // 皮肤背景DIY开关
+    required int32 pvpSeasonRank = 31;  // PVP赛季军衔
+    optional int32 equipRemouldEnergy = 32; // 装备重铸能量值
+}
+
+message ArmorGirlContainer {
+    required int32 size = 1;            // 机库最大容量 (初始 200)
+    repeated ArmorGirlInfo armorGirls = 2; // 拥有的战姬列表 (初始包含 10000001 妮欧)
+    repeated SupportGirl supportGirl = 3;  // 助战战姬列表
+}
+
+message PropVal {
+    required int32 propEnum = 1;        // 属性枚举ID
+    required int32 value = 2;           // 属性值 (万分比或绝对值)
+    optional int32 intensify = 3;       // 强化增量
+    optional int32 no = 4;
+    optional bool lock = 5;
+    optional int32 propId = 6;
+}
+
+message ArmorGirlSkill {
+    required int32 id = 1;              // 技能ID
+    required int32 level = 2;           // 技能等级
+    required string updateTime = 3;     // 技能更新时间
+}
+
+message FavorProp {
+    required int32 index = 1;
+    repeated int32 tableId = 2;
+    repeated bool isLock = 3;
+}
+
+message ArmorGirlInfo {
+    required int32 id = 1;              // 战姬唯一实例ID
+    required int32 tableId = 2;         // 静态配置表ID (如 10000001)
+    required bool isLock = 3;           // 是否锁定
+    required LevelExp levelExp = 4;     // 等级与经验
+    required int32 star = 5;            // 当前星级 (初始 3)
+    repeated ArmorGirlSkill skills = 6; // 技能列表
+    repeated PropVal basicAttrs = 7;    // 基础属性
+    repeated PropVal equipsAttrs = 8;   // 装备附加属性
+    repeated PropVal suitAttrs = 9;     // 套装属性
+    repeated PropVal coreAttrs = 10;    // 核心属性
+    repeated PropVal skillsAttrs = 11;  // 技能附加属性
+    required int32 curPower = 12;       // 当前战力
+    required int32 powerUnixTs = 13;
+    repeated int32 equips = 14;         // 佩戴的装备实例ID列表 (槽位 1~6)
+    required int32 combat = 15;         // 综合战力值
+    required int32 getTime = 16;        // 获得时间戳 (秒)
+    required int32 favorability = 17;   // 好感度
+    repeated PropVal lastAttrs = 18;    // 最终计算面板属性
+    required int32 awakeLevel = 19;     // 觉醒等级
+    required int32 rank = 20;           // 军衔/阶级
+    repeated PropVal rankAttrs = 21;    // 军衔属性
+    required int32 mask = 22;
+    required int32 fashionId = 23;      // 当前穿戴时装ID
+    required int32 inPVP = 24;          // 是否在PVP防守队
+    optional int32 homeRoomId = 25;     // 宿舍房间ID
+    required string updateTime = 26;    // 更新毫秒时间戳
+    optional int32 missionId = 27;      // 远征任务ID
+    optional int32 inGuildBattle = 28;  // 公会战出战状态
+    optional int32 superCatBallId = 29; // 装备的超级猫球ID
+    repeated PropVal favorAttrs = 30;   // 好感度属性
+    repeated FavorProp favorRemouldAttrs = 31;
+    optional int32 favorType = 32;
+    optional int32 favorTime = 33;
+}
+
+message SupportGirl {
+    required int32 id = 1;              // 战姬实例ID
+    required int32 showId = 2;          // 展示ID
+    required int32 favorability = 3;   // 好感度
+}
+
+message EquipContainer {
+    required int32 size = 1;            // 装备背包容量 (初始 400)
+    repeated Equip equips = 2;          // 装备列表 (空时传 [])
+}
+
+message Equip {
+    required int32 id = 1;              // 装备唯一实例ID
+    required int32 tableId = 2;         // 装备配置表ID
+    required int32 agId = 3;            // 装备穿戴的战姬ID (0 表示未穿戴)
+    required int32 enhanced = 4;        // 强化等级 (+0 ~ +15)
+    required PropVal mainAttrs = 5;     // 主属性
+    repeated PropVal extraAttrs = 6;    // 副属性列表
+    required int32 suitId = 7;          // 套装ID
+    required int32 time = 8;            // 获得时间
+    required int32 exp = 9;             // 强化累计经验
+    required bool isLock = 10;          // 是否锁定
+    required int32 quality = 11;        // 品质 (1 白, 2 绿, 3 蓝, 4 紫, 5 橙)
+    required string updateTime = 12;    // 更新时间
+    required int32 extraQuality = 13;   // 词条额外品质
+    optional int32 mark = 14;           // 标记
+    optional int32 element = 15;        // 属性阵营
+    optional int32 career = 16;         // 职业限制
+    optional int32 awakeAttr = 17;      // 觉醒属性
+    optional int32 awakeLevel = 18;     // 觉醒等级
+}
+
+message ArmorGirlFormation {
+    required int32 position = 1;        // 战位编号 (1~4)
+    required int32 armorGirlId = 2;     // 战姬实例ID
+    optional bool isMain = 3;           // 是否队长
+    optional int32 autoSkillIndex = 4;  // 自动战斗技能序列方案
+    optional bool isDied = 5;           // 战斗死亡标记
+}
+
+message SquadFormation {
+    required int32 squadId = 1;         // 小队ID (常规队伍 1~10; 塔 51~54; PVP 61~64; 肉鸽 71)
+    required string squadName = 2;      // 小队名称 (如 "小队1")
+    repeated ArmorGirlFormation armorGirlSet = 3; // 上阵战姬列表 (空队传 [])
+    repeated int32 assist = 4;          // 助战位战姬
+}
+
+message Item {
+    required int32 id = 1;              // 道具ID (查 ItemlistData_Xls)
+    required int32 count = 2;           // 道具拥有数量
+    required string updateTime = 3;     // 更新时间
+}
+
+message PlayerStat {
+    repeated ArmorGirlStat armorGirlStat = 1; // 战姬统计列表
+}
+
+message ArmorGirlStat {
+    required int32 tableId = 1;         // 战姬配置ID
+    required int32 maxStar = 2;         // 历史达到最高星级
+}
+
+message IntEntry {
+    optional int32 key = 1;
+    optional int32 value = 2;
+}
+
+message ChapterLastSquad {
+    optional int32 mainChapter = 1;     // 主线上次出战编队ID (默认 1)
+    repeated IntEntry materialChapter = 2; // 资源采集副本上次编队
+    repeated IntEntry counterfeitChapter = 3; // 目标歼灭上次编队
+    optional int32 weeklyBossChapter = 4;
+    optional int32 pvpChapter = 5;
+    repeated IntEntry eventQuestChapter = 6;
+    repeated IntEntry activityChapter = 7;
+    optional int32 spire = 8;
+    optional int32 darkAreaChapter = 9;
+    optional int32 guildBossChapter = 10;
+    optional int32 globalBossChapter = 11;
+    repeated IntEntry threeColorSpire = 12;
+}
+
+message DIYGroup {
+    optional int32 id = 1;              // 展示组ID (1~5)
+    optional int32 type = 2;            // 1 = 背景立绘类型, 2 = CG类型
+    optional bool isLock = 3;           // 是否解锁 (false)
+    optional bool live2d = 6;           // 是否开启Live2D
+    optional int32 armorGirlId = 7;     // 展示战姬配置ID (默认第1组为 10000001, 其余为 0)
+    optional int32 fashionId = 8;       // 展示时装ID (默认第1组为 100000010, 其余为 0)
+    optional int32 backgroundId = 9;    // 背景图ID (0 表示默认)
+    optional int32 cgId = 10;           // CG ID
+    optional int32 x = 11;              // 偏移坐标X
+    optional int32 y = 12;              // 偏移坐标Y
+}
+
+message TechTreeInfo {
+    repeated int32 receivedRewardId = 1; // 已领取奖励ID列表 (防崩必填 [])
+    repeated TechTree trees = 2;         // 科技树节点列表 (空时传 [])
+}
+
+message TechTree {
+    required int32 id = 1;
+    repeated int32 unlockId = 2;
+}
+
+message GuildPlayer {
+    required int32 uid = 1;             // 玩家UID
+    required int32 guildId = 2;         // 公会ID (0 表示未加入公会)
+    required int32 permissionLevel = 3; // 职位等级 (0 普通成员, 1 会长)
+    required int64 cdTime = 4;          // 退出公会冷却CD
+    required int64 exp = 5;             // 公会经验贡献
+    required int32 statusGuild = 6;     // 状态
+    required int64 cbVal = 7;           // 建设值
+    required int64 totalCbVal = 8;
+    required int64 cbRefreshTime = 9;
+    repeated int32 buildIds = 10;       // 今日已建设建筑ID列表 (防崩必填 [])
+    required int32 buildRefreshTime = 11; // 建设刷新时间
+    required int32 nowSupportNum = 12;  // 助战次数
+    required ChatInfo info = 13;
+    required int32 maxSupportNum = 14;
+    required int32 todaySupportInit = 15;
+}
+
+message Option {
+    required int32 key = 1;
+    required string value = 2;
+}
+
+message GuideStep {
+    optional int32 guideId = 1;
+    optional int32 nextDialogId = 3;
+    optional int32 dialogId = 4;
+    optional int32 skip = 5;
+}
+
+message PlayerBuff {
+    required int32 buffType = 1;
+    required int32 value = 2;
+}
+
+message ArmorGirlFashion {
+    repeated Fashion fashions = 1;
+    optional int32 armorGirlId = 2;
+}
+
+message Fashion {
+    optional int32 id = 1;
+    optional int32 type = 2;
+    optional int32 limitType = 3;
+    optional int32 startTime = 4;
+    optional int32 endTime = 5;
+    optional int32 lock = 6;
+}
+
+message HandbookGroup {
+    optional int32 id = 1;
+    optional int32 time = 2;
+}
+
+message GuildBuff {
+    required int32 buffId = 1;
+    required int32 buffNum = 2;
+}
+
+message ArmorGirlRepository {
+    repeated int32 skillRefreshTimes = 1; // 技能洗练次数 (空时传 [])
+}
+
+
+
+message AgAutoSkillIndexName {
+    required int32 agTableId = 1;
+    repeated AutoSkillIndexName index2NameInfos = 2;
+}
+
+message AutoSkillIndexName {
+    required int32 index = 1;
+    required string indexName = 2;
+}
+
+
+// ==========================================
+// 4. 伴随主动推送结构
+// ==========================================
+
+// MsgID: 10016 (0x2720) - 红点推送
+message RedPoint_S2C_Push {
+    repeated int32 functionType = 1;    // 激活红点的系统功能类型列表
+}
+
+// MsgID: 10023 (0x2727) - 新功能开启推送
+message Function_S2C_Push {
+    repeated int32 id = 1;              // 新开启的功能ID列表 (查 FunctionopenData_Xls)
+}
+
+// MsgID: 10125 (0x278D) - 功能开放通知
+message FunctionOpenPush {
+    repeated int32 openList = 1;
+}
+
+
+// MsgID: 10011 (0x271B) - 玩家信息变动推送 (货币/体力增量)
+//
+// Cmd 10011 follows the original client schema, including every nested domain.
+message PlayerChangeInfo_S2C {
+    optional LevelExp levelInfo = 1;
+    repeated REWARD currencyInfo = 2;
+    repeated ArmorGirlInfo armorGirlInfo = 3;
+    repeated Item items = 4;
+    repeated Equip equips = 5;
+    optional Power powerInfo = 6;
+    repeated int32 showId = 7;
+    repeated PlayerBuff playerBuff = 8;
+    repeated ArmorGirlFashion armorGirlFashion = 9;
+    repeated int32 headIcon = 10;
+    repeated int32 headIconFrame = 11;
+    optional int32 commanderId = 12;
+    optional FurnishBean furnishBean = 13;
+    optional TechTreeInfo techTreeInfo = 14;
+    optional ChapterLastSquad chapterLastSquad = 15;
+    repeated DIYGroup diyGroup = 16;
+    optional PlayerStat playerStat = 17;
+    repeated HandbookGroup handbook = 18;
+    optional GuildInfo guildInfo = 19;
+    optional GuildPlayer guildPlayer = 20;
+    repeated int32 nameCard = 21;
+    repeated int32 commanderBG = 22;
+    repeated GuildBuff guildBuff = 23;
+    repeated SuperCatBall superCatBall = 24;
+}
+
+message FurnishBean {
+    required int32 itemId = 1;
+    required int32 level = 2;
+    optional int32 position = 3;
+    required int32 comfort = 4;
+    required int32 buffId = 5;
+    optional string home = 6;
+}
+
+message SuperCatBall {
+    required int32 id = 1;
+    required int32 tableId = 2;
+    required int32 agId = 3;
+    required int32 enhanced = 4;
+    required int32 exp = 5;
+    required int32 time = 6;
+    required bool lock = 7;
+    required int32 star = 8;
+    required string updateTime = 9;
+    required int32 mark = 10;
+}
+
+message ChatInfo {
+    required int32 id = 1;
+    required int32 icon = 2;
+    required int32 level = 3;
+    required string name = 4;
+    optional string content = 5;
+    required int32 lastLoginTime = 6;
+    repeated int32 chapterStar = 8;
+    required int32 star1 = 9;
+    required int32 star2 = 10;
+    required int32 star3 = 11;
+    required int32 star4 = 12;
+    required int32 star5 = 13;
+    required int32 combat = 14;
+    required int32 birthday = 15;
+    required int32 createTime = 16;
+    required int32 head = 17;
+    optional string guildName = 18;
+    required int32 nameCard = 19;
+    required int32 commanderBG = 20;
+    required int32 pvpSeasonRank = 21;
+}
+
+message GuildInfo {
+    required int32 id = 1;
+    required string name = 2;
+    required int32 badge = 3;
+    required int32 border = 4;
+    required int32 nowNum = 5;
+    required int32 maxNum = 6;
+    required int32 level = 7;
+    required int64 exp = 8;
+    required string bulletin = 9;
+    required string introduction = 10;
+    required int32 joinLevel = 11;
+    required int32 joinReview = 12;
+    required GuildPlayer president = 13;
+    required int64 signRefreshTime = 14;
+    required int32 yesterdaySignNum = 15;
+    required int32 signNum = 16;
+    required int64 cbVal = 17;
+    required int64 totalCbVal = 18;
+    required int64 cbRefreshTime = 19;
+    repeated GuildPlayer userInfos = 20;
+    required int64 upLevelExp = 21;
+    repeated int32 freeInfos = 22;
+}
+
+// REWARD 对齐客户端 Msg.proto:301-310（defId/count/updateTime 本切片只用这三个）
+message REWARD {
+    required int32 defId = 1;
+    required int32 count = 2;
+    optional int32 isNew = 3;
+    optional int32 extral = 4;
+    optional int32 type = 5;
+    optional bool sold = 6;
+    optional int32 quality = 7;
+    optional string updateTime = 8;
+}
+
+// MsgID: 10111 (0x277F) - 玩家跨天/定时刷新响应
+message PlayerRefresh_S2C {
+    required int32 errorCode = 1;       // 9 = Success
+    required int32 refreshTime = 2;     // 下次刷新时间戳
+}
+
+// ==========================================
+// CmdID 4006 (0x0FA6) - 装备强化 ArmorGirlEquipIntensify
+// 【手工编解码，来源 Cmd 4006，勿用 protoc 覆盖，勿修改既有字段号】
+// 编解码实现：server/pb/equip_intensify_manual.go
+// 本段是"文档真相"：pb 生成物不会有这两个 message，属预期，不是 bug。
+// ==========================================
+message ArmorGirlEquipIntensify {
+    required int32 equip = 1;           // 被强化装备实例 id
+    repeated int32 equips = 2;          // 材料装备实例 id
+    repeated int32 stones = 3;          // 材料强化石 id
+}
+
+message ArmorGirlEquipIntensify_s2c {
+    required int32 errorCode = 1;       // ErrorDefine: ErrorEnum_Success = 9
+    optional Equip equip = 2;           // 强化后的完整装备（语义上必填）
+    optional int32 rare = 3;            // 暴击档：恒为 100 (C4)
+    repeated int32 equips = 4;          // 已消耗、需客户端删除的装备实例 id
+}
+// ==========================================
+// CmdID 4001 (0x0FA1) - 战姬升级 ArmorGirlUpLevel
+// 【手工编解码，来源 Cmd 4001，勿用 protoc 覆盖，勿修改既有字段号】
+// 编解码实现：server/pb/armorgirl_uplevel_manual.go
+// 本段是"文档真相"：pb 生成物不会有这两个 message，属预期，不是 bug。
+// ==========================================
+message ArmorGirlUpLevel {
+    required int32 sourceId = 1;        // 被升级的战姬实例 id
+    repeated int32 usedId = 2;          // 作为材料消耗的战姬实例 id
+}
+
+message ArmorGirlUpLevel_s2c {
+    required int32 errorCode = 1;       // ErrorDefine: ErrorEnum_Success = 9
+    optional ArmorGirlInfo info = 2;    // 升级后完整战姬对象（C-AG8：必须全量）
+    repeated int32 usedId = 3;          // 真实被消耗的实例 id（C-AG5）
+    optional int32 rate = 4;            // 经验暴击倍率；不暴击 0，暴击 >1（C-AG4）
+}
+
+// ==========================================
+// CmdID 10116 - EndRecharge & CmdID 300019/300020 - IntDatas
+// (Synced from client_dump/protos/PlayerAndMall.proto)
+// ==========================================
+message EndRecharge {
+    required string outTradeNo = 1;
+}
+
+message EndRecharge_S2C {
+    required int32 errorCode = 1;
+    optional int32 storeId = 2;
+    optional MsgGoods goods = 3;
+    optional int32 num = 4;
+    optional int32 itemId = 5;
+    optional string outTradeNo = 6;
+    optional int32 status = 7;
+    repeated REWARD rewards = 8;
+    optional PlayerChangeInfo_S2C info = 9;
+    optional int32 payamount = 10;
+    optional int32 paynum = 11;
+}
+
+message SaveIntDatas {
+    repeated int32 datas = 1;
+}
+
+message SaveIntDatas_S2C {
+    required int32 errorCode = 1;
+}
+
+message GetIntDatas {
+}
+
+message GetIntDatas_S2C {
+    repeated int32 datas = 1;
+    required int32 errorCode = 2;
+}

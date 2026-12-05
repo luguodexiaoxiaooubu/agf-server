@@ -1,0 +1,422 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "PlayerAndMall.proto";
+
+// GuildPlayer is defined in PlayerAndMall.proto
+
+// GuildInfo is defined in PlayerAndMall.proto
+
+message BuildItem {
+    required int32 id = 1;
+    required int32 maxBuildNum = 2;
+    required int32 usedBuildNum = 3;
+    required int32 buildRefreshTime = 4;
+}
+
+message GuildSupportInfo {
+    required int32 id = 1;
+    required int32 guildId = 2;
+    required GuildPlayer guildPlayer = 3;
+    required int32 guildSupportExclId = 4;
+    required int32 singleSupportNum = 5;
+    required int32 supportNum = 6;
+    required int32 supportMaxNum = 7;
+    required int32 state = 8;
+    required int32 receivedNum = 9;
+}
+
+message GuildCreate {
+    required string name = 1;
+    required int32 type = 2;
+    required string introduction = 3;
+    required int32 joinLevel = 4;
+    required int32 joinReview = 5;
+    required int32 badge = 6;
+    required int32 border = 7;
+}
+
+message ChangeGuild {
+    required int32 id = 1;
+    required int32 badge = 2;
+    required int32 border = 3;
+    required string introduction = 5;
+    required int32 joinLevel = 6;
+    required int32 joinReview = 7;
+}
+
+message ChangeGuild_S2C {
+    required int32 errorCode = 1;
+    optional GuildInfo guildInfo = 2;
+}
+
+message GuildEventLog {
+    required string tmpId = 1;
+    repeated string params = 2;
+    required int32 time = 3;
+}
+
+message GetGuildInfo {
+}
+
+message GetGuildInfo_S2C {
+    required int32 errorCode = 1;
+    optional GuildInfo guildInfo = 2;
+    repeated GuildInfo randomGuildInfo = 3;
+    required int32 guildId = 4;
+    optional int32 signReward = 5;
+    repeated REWARD signCompletionRateReward = 6;
+    repeated REWARD signEverydayReward = 7;
+}
+
+message GuildCreate_S2C {
+    required int32 errorCode = 1;
+    optional GuildInfo guildInfo = 2;
+    optional int32 signReward = 3;
+    repeated REWARD signCompletionRateReward = 4;
+    repeated REWARD signEverydayReward = 5;
+}
+
+message GuildQuit {
+}
+
+message GuildQuit_S2C {
+    required int32 errorCode = 1;
+    repeated GuildInfo randomGuildInfo = 2;
+}
+
+message GuildApply {
+    repeated int32 guildId = 1;
+}
+
+message GuildApply_S2C {
+    required int32 errorCode = 1;
+    required int32 auditMethod = 2;
+}
+
+message GuildDisband {
+}
+
+message GuildDisband_S2C {
+    required int32 errorCode = 1;
+    optional GuildPlayer guildPlayer = 3;
+    repeated GuildInfo randomGuildInfo = 4;
+}
+
+message BulletinChangeGuild {
+    required string bulletin = 1;
+}
+
+message BulletinChangeGuild_S2C {
+    required int32 errorCode = 1;
+    required int32 guildId = 2;
+    required string bulletin = 3;
+}
+
+message TickGuild {
+    required int32 uid = 1;
+}
+
+message TickGuild_S2C {
+    required int32 errorCode = 1;
+    required int32 uid = 2;
+    optional GuildInfo guildInfo = 3;
+}
+
+message GetGuildApplyList {
+    required int32 guildId = 1;
+}
+
+message GetGuildApplyList_S2C {
+    required int32 errorCode = 1;
+    repeated GuildPlayer userInfo = 2;
+}
+
+message PassGuildApply {
+    required int32 uid = 1;
+}
+
+message PassGuildApply_S2C {
+    required int32 errorCode = 1;
+    required int32 uid = 2;
+    optional GuildInfo guildInfo = 3;
+}
+
+message RefuseGuildApply {
+    required int32 uid = 1;
+}
+
+message RefuseGuildApply_S2C {
+    required int32 errorCode = 1;
+    required int32 uid = 2;
+}
+
+message PermissionChange {
+    required int32 uid = 1;
+    required int32 permissionLevel = 2;
+}
+
+message PermissionChange_S2C {
+    required int32 errorCode = 1;
+    required int32 uid = 2;
+    required int32 permissionLevel = 3;
+    optional GuildInfo guildInfo = 4;
+}
+
+message RandomGuildList {
+    required int32 page = 1;
+}
+
+message RandomGuildList_S2C {
+    required int32 errorCode = 1;
+    repeated GuildInfo randomGuildInfo = 2;
+}
+
+message SearchGuild {
+    required string name = 1;
+}
+
+message SearchGuild_S2C {
+    required int32 errorCode = 1;
+    repeated GuildInfo GuildInfo = 2;
+}
+
+message InviteMeGuildList_S2C {
+    required int32 errorCode = 1;
+    repeated GuildInfo GuildInfo = 2;
+}
+
+message PassInviteMeGuild {
+    required int32 guildId = 1;
+}
+
+message PassInviteMeGuild_S2C {
+    required int32 errorCode = 1;
+    optional GuildInfo guildInfo = 2;
+    optional int32 signReward = 3;
+    repeated REWARD signCompletionRateReward = 4;
+    repeated REWARD signEverydayReward = 5;
+}
+
+message RefuseInviteMeGuild {
+    required int32 guildId = 1;
+}
+
+message RefuseInviteMeGuild_S2C {
+    required int32 errorCode = 1;
+    required int32 guildId = 2;
+}
+
+message InvitePlayerGuild {
+    required int32 uid = 1;
+}
+
+message InvitePlayerGuild_S2C {
+    required int32 errorCode = 1;
+    required int32 uid = 2;
+}
+
+message SearchUserList {
+    optional int32 uid = 1;
+    optional string name = 2;
+}
+
+message SearchUserList_S2C {
+    required int32 errorCode = 1;
+    repeated GuildPlayer userInfo = 2;
+}
+
+message BaseGuild {
+}
+
+message BaseGuild_S2C {
+    required int32 errorCode = 1;
+}
+
+message GuildSupportList_S2C {
+    required int32 errorCode = 1;
+    repeated GuildSupportInfo supportInfo = 2;
+}
+
+message GuildSupport {
+    required int32 id = 1;
+}
+
+message GuildSupport_S2C {
+    required int32 errorCode = 1;
+    optional GuildSupportInfo supportInfo = 2;
+    optional GuildInfo guildInfo = 3;
+    repeated REWARD reward = 4;
+}
+
+message MyGuildSupport_S2C {
+    required int32 errorCode = 1;
+    optional GuildSupportInfo supportInfo = 2;
+}
+
+message BuildGuild {
+    required int32 id = 1;
+}
+
+message BuildGuild_S2C {
+    required int32 errorCode = 1;
+    repeated int32 buildIds = 2;
+    optional int32 buildRefreshTime = 3;
+    repeated REWARD reward = 4;
+    optional GuildInfo guildInfo = 5;
+}
+
+message TransferPresident {
+    required int32 transferUid = 1;
+}
+
+message TransferPresident_S2C {
+    required int32 errorCode = 1;
+    optional GuildInfo GuildInfo = 2;
+}
+
+message GuildPlayerPush_S2C {
+    required int32 errorCode = 1;
+    optional GuildPlayer GuildPlayer = 2;
+}
+
+message GuildTaskInfo {
+    required int32 taskId = 1;
+    required int32 state = 2;
+    required int32 curSchedule = 3;
+    required int32 maxSchedule = 4;
+    required int64 refreshTime = 5;
+}
+
+message GuildTaskList {
+}
+
+message GuildTaskList_S2C {
+    required int32 errorCode = 1;
+    repeated GuildTaskInfo guildTaskInfo = 2;
+}
+
+message GuildTaskListPush {
+    repeated GuildTaskInfo guildTaskInfo = 1;
+}
+
+message GetGuildTaskReward {
+    required int32 taskId = 1;
+}
+
+message GetGuildTaskReward_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD reward = 2;
+    optional GuildTaskInfo guildTaskInfo = 3;
+    optional GuildInfo guildInfo = 4;
+}
+
+message InitGuildSupport {
+    required int32 itemId = 1;
+}
+
+message InitGuildSupport_S2C {
+    required int32 errorCode = 1;
+    optional GuildSupportInfo supportInfo = 2;
+    required int32 todaySupportInit = 3;
+}
+
+message GetGuildEventLog {
+}
+
+message GetGuildEventLog_S2C {
+    required int32 errorCode = 1;
+    repeated GuildEventLog guildEventLog = 2;
+}
+
+message GuildSign {
+}
+
+message GuildSign_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD reward = 2;
+    repeated REWARD everydayReward = 3;
+}
+
+message GuildSupportRecord {
+    required int32 supportNum = 1;
+    required int32 icon = 2;
+    required int32 level = 3;
+    required string name = 4;
+    required int32 head = 5;
+}
+
+message GetGuildSupportReward {
+}
+
+message GetGuildSupportReward_S2C {
+    optional int32 isSupportReward = 1;
+    optional REWARD supportReward = 2;
+    repeated GuildSupportRecord guildSupportRecord = 3;
+}
+
+message GuildRedPointPush {
+    optional int32 signRedPoint = 1;
+    optional int32 taskRedPoint = 2;
+    optional int32 supportRedPoint = 3;
+    optional int32 applyMyGuildRedPoint = 4;
+    optional int32 inviteRedPoint = 5;
+    optional int32 bossTaskRedPoint = 6;
+}
+
+// GuildBuff is defined in PlayerAndMall.proto
+
+message GuildMyApplyList {
+}
+
+message GuildMyApplyList_S2C {
+    required int32 errorCode = 1;
+    repeated GuildInfo GuildInfo = 2;
+}
+
+message GuildRevokeMyApply {
+    required int32 guildId = 1;
+}
+
+message GuildRevokeMyApply_S2C {
+    required int32 errorCode = 1;
+    required int32 guildId = 2;
+}
+
+message GetGuildInfoById {
+    required int32 guildId = 1;
+}
+
+message GetGuildInfoById_S2C {
+    required int32 errorCode = 1;
+    optional GuildInfo GuildInfo = 2;
+}
+
+message GuildIcon {
+    required int32 id = 1;
+    required bool isUnLock = 2;
+    required bool isShow = 3;
+}
+
+message GuildIconFrame {
+    required int32 id = 1;
+    required bool isUnLock = 2;
+    required bool isShow = 3;
+}
+
+message GuildGetUnLockIcon {
+}
+
+message GuildGetUnLockIcon_S2C {
+    required int32 errorCode = 1;
+    repeated GuildIcon guildIcon = 2;
+}
+
+message GuildGetUnLockIconFrame {
+}
+
+message GuildGetUnLockIconFrame_S2C {
+    required int32 errorCode = 1;
+    repeated GuildIconFrame guildIconFrame = 2;
+}

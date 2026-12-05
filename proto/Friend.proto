@@ -1,0 +1,136 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "PlayerAndMall.proto";
+
+message FriendInfo {
+    required ChatInfo chatInfo = 1;
+    required int32 addTime = 2;
+}
+
+message Friends {
+}
+
+message Friends_S2C {
+    required int32 errorCode = 1;
+    repeated FriendInfo friends = 2;
+}
+
+message AddFriend {
+    required int32 uid = 1;
+}
+
+message AddFriend_S2C {
+    required int32 errorCode = 1;
+}
+
+message ReqAddFriends {
+}
+
+message ReqAddFriends_S2C {
+    required int32 errorCode = 1;
+    repeated FriendInfo friends = 2;
+}
+
+message AgreeAddFriend {
+    required int32 uid = 1;
+    required bool result = 2;
+}
+
+message AgreeAddFriend_S2C {
+    required int32 errorCode = 1;
+}
+
+message DelFriend {
+    required int32 uid = 1;
+}
+
+message DelFriend_S2C {
+    required int32 errorCode = 1;
+}
+
+message AddBlackList {
+    required int32 uid = 1;
+}
+
+message AddBlackList_S2C {
+    required int32 errorCode = 1;
+}
+
+message BlackList {
+}
+
+message BlackList_S2C {
+    required int32 errorCode = 1;
+    repeated FriendInfo friends = 2;
+}
+
+message DelBlackList {
+    required int32 uid = 1;
+}
+
+message DelBlackList_S2C {
+    required int32 errorCode = 1;
+}
+
+message RecommendFriend {
+    required int32 index = 1;
+}
+
+message RecommendFriend_S2C {
+    required int32 errorCode = 1;
+    repeated FriendInfo friends = 2;
+}
+
+message SearchFriend {
+    required string name = 1;
+    required int32 type = 2;
+}
+
+message SearchFriend_S2C {
+    required int32 errorCode = 1;
+    repeated FriendInfo friends = 2;
+}
+
+message SendAddFriends {
+}
+
+message SendAddFriends_S2C {
+    required int32 errorCode = 1;
+    repeated FriendInfo friends = 2;
+}
+
+message CancelAddFriend {
+    required int32 uid = 1;
+}
+
+message CancelAddFriend_S2C {
+    required int32 errorCode = 1;
+}
+
+message FriendsPush {
+    repeated FriendInfo friends = 1;
+}
+
+message ReqAddFriendsPush {
+    repeated FriendInfo friends = 1;
+}
+
+message SendAddFriendsPush {
+    repeated FriendInfo friends = 1;
+}
+
+message FriendBlackPush {
+    repeated FriendInfo friends = 1;
+}
+
+message ReportPlayer {
+    required int32 uid = 1;
+    required int32 reportType = 2;
+    optional string content = 3;
+}
+
+message ReportPlayer_S2C {
+    required int32 errorCode = 1;
+}

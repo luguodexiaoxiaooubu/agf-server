@@ -1,0 +1,283 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "PlayerAndMall.proto";
+
+message HomeInfo {
+    optional CatFactoryInfo catFactoryInfo = 1;
+    optional ResourceShipInfo resourceShipInfo = 2;
+    optional MasterShip masterShip = 3;
+    optional ExpeditionShipInfo expeditionShipInfo = 4;
+}
+
+message ExpeditionShipInfo {
+    optional int32 level = 1;
+    optional int32 exp = 2;
+    repeated ExpeditionArea area = 4;
+}
+
+message ExpeditionArea {
+    optional int32 areaId = 1;
+    repeated ExpeditionMission mission = 3;
+    repeated int32 finishedMission = 4;
+}
+
+message ExpeditionMission {
+    optional int32 missionId = 1;
+    optional int32 completeTime = 2;
+    optional ExpeditionTeam team = 3;
+    optional bool bonus = 4;
+    optional int32 slotId = 5;
+}
+
+message ExpeditionTeam {
+    optional int32 slot = 1;
+    repeated int32 armorGirlId = 2;
+    optional int32 leaderId = 3;
+}
+
+message MasterShip {
+    repeated RoomInfo room = 1;
+    optional int32 level = 2;
+    optional bool unlock = 3;
+    optional int32 conformable = 4;
+    repeated int32 furnishSuit = 5;
+    repeated int32 triggeredEventId = 6;
+}
+
+// FurnishBean is defined in PlayerAndMall.proto
+
+message RoomInfo {
+    optional int32 id = 1;
+    repeated int32 armorGirl = 2;
+    optional int32 maxArmorGirlCount = 3;
+    optional int32 suit = 4;
+}
+
+message CatFactoryInfo {
+    optional int32 level = 1;
+    optional int32 lastReceiveTime = 2;
+    optional int32 state = 3;
+    optional int32 upgradeStartTime = 4;
+    optional int32 upgradeEndTime = 5;
+    optional int32 exp = 6;
+    optional int32 maxLevel = 7;
+    optional bool unlock = 8;
+}
+
+message ResourceShipInfo {
+    optional int32 level = 1;
+    optional int32 lastReceiveTime = 2;
+    optional int32 state = 3;
+    optional int32 upgradeStartTime = 4;
+    optional int32 upgradeEndTime = 5;
+    optional int32 gold = 6;
+    optional int32 diamond = 7;
+    optional int32 maxLevel = 8;
+    optional bool unlock = 9;
+}
+
+message UpgradeCatFactory {
+}
+
+message UpgradeCatFactory_S2C {
+    required int32 errorCode = 1;
+    required CatFactoryInfo catFactory = 2;
+}
+
+message ConformFurnitureSuit_S2C {
+    required int32 errorCode = 1;
+    repeated int32 furnitureSuit = 2;
+}
+
+message UpgradeCatFactoryFinish {
+    optional int32 type = 1;
+}
+
+message UpgradeCatFactoryFinish_S2C {
+    required int32 errorCode = 1;
+    required CatFactoryInfo catFactory = 2;
+    repeated REWARD rewards = 3;
+    required uint32 catFactoryExp = 6;
+}
+
+message SetRoomArmorGirl {
+    repeated int32 armorGirl = 1;
+    required int32 roomId = 2;
+}
+
+message SetRoomArmorGirl_S2C {
+    required int32 errorCode = 1;
+    repeated RoomInfo room = 2;
+}
+
+message FurnishUpgrade {
+    required int32 roomId = 1;
+    required int32 furnishId = 2;
+}
+
+message FurnishUpgrade_S2C {
+    required int32 errorCode = 1;
+    optional RoomInfo roomInfo = 2;
+    repeated FurnishBean furnishBeanList = 3;
+}
+
+message ReceiveHomeResource {
+    required int32 type = 1;
+}
+
+message ReceiveHomeResource_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD resourceShipRewards = 2;
+    repeated REWARD catFactoryRewards = 3;
+    required ResourceShipInfo resourceShipInfo = 4;
+    required CatFactoryInfo catFactory = 5;
+    required uint32 catFactoryExp = 6;
+    required uint32 resourceShipGold = 7;
+    required uint32 resourceShipDiamond = 8;
+    optional bool firstTime = 9;
+}
+
+message UpgradeResourceShip {
+}
+
+message UpgradeResourceShip_S2C {
+    optional int32 errorCode = 1;
+    optional ResourceShipInfo resourceShipInfo = 2;
+}
+
+message UpgradeResourceShipFinish {
+    optional int32 type = 1;
+}
+
+message UpgradeResourceShipFinish_S2C {
+    optional int32 errorCode = 1;
+    optional ResourceShipInfo resourceShipInfo = 2;
+    repeated REWARD rewards = 3;
+    optional uint32 resourceShipGold = 7;
+    optional uint32 resourceShipDiamond = 8;
+}
+
+message GetHomeInfo {
+}
+
+message GetHomeInfo_S2C {
+    required int32 errorCode = 1;
+    required HomeInfo homeInfo = 2;
+}
+
+message SetRoomFurnish {
+    repeated int32 furniture = 1;
+    required int32 roomId = 2;
+}
+
+message SetRoomFurnish_S2C {
+    required int32 errorCode = 1;
+    optional RoomInfo room = 2;
+}
+
+message UnlockRoom {
+    required int32 roomId = 1;
+}
+
+message UnlockRoom_S2C {
+    required int32 errorCode = 1;
+    optional RoomInfo room = 2;
+}
+
+message UnlockRoomPoint {
+    required int32 roomId = 1;
+    required int32 pointId = 2;
+}
+
+message UnlockRoomPoint_S2C {
+    required int32 errorCode = 1;
+    optional RoomInfo room = 2;
+}
+
+message UpgradeHome {
+    repeated int32 unlockRoom = 1;
+}
+
+message UpgradeHome_S2C {
+    optional int32 errorCode = 1;
+    optional MasterShip masterShip = 2;
+}
+
+message SetRoomFurnishSuit {
+    optional int32 roomId = 1;
+    optional int32 suitId = 2;
+}
+
+message SetRoomFurnishSuit_S2C {
+    optional int32 errorCode = 1;
+    optional RoomInfo roomInfo = 2;
+}
+
+message HomeEventTrigger {
+    repeated int32 eventId = 1;
+}
+
+message HomeEventTrigger_S2C {
+    optional int32 errorCode = 1;
+}
+
+message StartExpeditionMission {
+    optional int32 slotId = 1;
+    optional int32 areaId = 2;
+    optional int32 missionId = 3;
+    repeated int32 armorGirlId = 4;
+    optional int32 leaderId = 5;
+}
+
+message StartExpeditionMission_S2C {
+    optional int32 errorCode = 1;
+    optional ExpeditionMission mission = 2;
+}
+
+message FinishExpeditionMission {
+    optional int32 missionId = 3;
+}
+
+message FinishExpeditionMission_S2C {
+    optional int32 errorCode = 1;
+    repeated REWARD reward = 2;
+    repeated REWARD bonusReward = 3;
+    optional int32 missionId = 4;
+    optional int32 exp = 5;
+    repeated ArmorGirlInfo armorGirls = 6;
+    optional bool levelUp = 7;
+}
+
+message InterruptExpeditionMission {
+    optional int32 missionId = 3;
+}
+
+message InterruptExpeditionMission_S2C {
+    optional int32 errorCode = 1;
+    optional int32 missionId = 2;
+    repeated ArmorGirlInfo armorGirls = 3;
+}
+
+message ExpeditionRestartInfo {
+    repeated REWARD reward = 1;
+    repeated REWARD bonusReward = 2;
+    optional int32 missionId = 3;
+    optional int32 exp = 4;
+    repeated ArmorGirlInfo armorGirls = 5;
+    optional bool levelUp = 6;
+    optional int32 leaderId = 7;
+}
+
+message RestartExpeditionMission {
+}
+
+message RestartExpeditionMission_S2C {
+    optional int32 errorCode = 1;
+    repeated ExpeditionRestartInfo finishInfos = 2;
+    repeated ExpeditionMission mission = 3;
+    optional int32 beforeLevel = 4;
+    optional int32 level = 5;
+    optional bool levelUp = 6;
+}

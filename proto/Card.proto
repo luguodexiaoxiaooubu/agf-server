@@ -1,0 +1,176 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "PlayerAndMall.proto";
+
+message CardPool {
+    required int32 id = 1;
+    required int32 score = 2;
+    required int32 ruleScore = 3;
+    required int32 status = 4;
+    required int32 times = 5;
+    required int32 extract = 6;
+    repeated Probability probability = 7;
+    repeated History history = 8;
+    required int32 free = 9;
+    required int32 freeTen = 10;
+    required int32 endTime = 11;
+    required bool firstTen = 12;
+    required int32 specialCharacter = 13;
+    required int32 freeForLife = 14;
+    optional int32 star5 = 15;
+    repeated Result result = 16;
+    optional int32 gachaamount = 17;
+    optional int32 gachanum1 = 18;
+    optional int32 gachanum2 = 19;
+    optional int32 ssrnum = 20;
+    optional int32 stepNum = 21;
+    repeated int32 scoreChangeRewardIds = 22;
+    optional int32 stepPool = 23;
+    repeated ProbabilityNew probabilityNew = 24;
+    required int32 freeStartTime = 25;
+    required int32 freeEndTime = 26;
+    required int32 startTime = 27;
+}
+
+message Result {
+    required int32 times = 1;
+    repeated int32 agId = 2;
+    required bool selected = 3;
+    required int32 five = 4;
+}
+
+message History {
+    repeated Currency currency = 1;
+    repeated REWARD reward = 2;
+    required int32 time = 3;
+}
+
+message ProbabilityNew {
+    required int32 cardPoolId = 1;
+    repeated Probability probability = 2;
+}
+
+message Probability {
+    required int32 id = 1;
+    required int32 score = 2;
+    required int32 type = 3;
+}
+
+message ALLPoolInfo {
+}
+
+message ALLPoolInfo_S2C {
+    required int32 errorCode = 1;
+    repeated CardPool pools = 2;
+}
+
+message PoolInfoPush_S2C {
+    repeated CardPool pools = 1;
+}
+
+message PoolType {
+    required int32 type = 1;
+    required int32 star5 = 2;
+}
+
+message PoolTypePush_S2C {
+    repeated PoolType types = 1;
+}
+
+message DrawCard {
+    required int32 id = 1;
+    required int32 type = 2;
+}
+
+message DrawCard_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD rewards = 2;
+    optional CardPool pool = 3;
+    optional int32 star3 = 4;
+    optional int32 star4 = 5;
+    optional int32 star5 = 6;
+    optional bool firstTen = 7;
+    repeated REWARD scoreChangeRewards = 8;
+}
+
+message CardGetReward {
+    required int32 id = 1;
+    required int32 num = 2;
+}
+
+message CardGetReward_S2C {
+    required int32 errorCode = 1;
+    optional int32 id = 2;
+    optional int32 num = 3;
+    repeated REWARD reward = 4;
+    optional CardPool cardPool = 5;
+}
+
+message ScoreChange {
+    required int32 id = 1;
+}
+
+message ScoreChange_S2C {
+    required int32 errorCode = 1;
+    optional int32 id = 2;
+    optional REWARD reward = 3;
+}
+
+message GetHistoryRecord {
+    required int32 cardPoolId = 1;
+    optional int32 lotteryTime = 2;
+    required int32 size = 3;
+}
+
+message GetHistoryRecord_S2C {
+    required int32 errorCode = 1;
+    optional int32 totalSize = 2;
+    repeated History historys = 3;
+}
+
+message DrawCardNew {
+    required int32 id = 1;
+}
+
+message DrawCardNew_S2C {
+    required int32 errorCode = 1;
+    optional CardPool pool = 2;
+}
+
+message SelectResult {
+    required int32 id = 1;
+    required int32 times = 2;
+}
+
+message SelectResult_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD rewards = 2;
+    optional CardPool pool = 3;
+}
+
+message BuyCard {
+    required int32 cardPoolId = 1;
+    required int32 exchangeCharacter = 2;
+}
+
+message BuyCard_S2C {
+    required int32 errorCode = 1;
+    repeated REWARD rewards = 2;
+}
+
+message CardCurrency {
+    required int32 id = 1;
+    required int32 before = 2;
+    required int32 after = 3;
+}
+
+message CardCurrencyTrans {
+    required CardCurrency currency1 = 1;
+    required CardCurrency currency2 = 2;
+}
+
+message CardCurrencyTransform_S2C_Push {
+    repeated CardCurrencyTrans trans = 1;
+}

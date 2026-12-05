@@ -1,0 +1,23 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+message PromisePacket {
+    optional int32 command = 1;
+    optional int64 sequenceId = 2;
+    optional bytes body = 3;
+}
+
+message SyncPacket {
+    repeated PromisePacket packet = 1;
+}
+
+message SyncPacket_S2C {
+    optional int32 errorCode = 1;
+    repeated SyncResponse response = 2;
+}
+
+message SyncResponse {
+    optional int32 errorCode = 1;
+    optional PromisePacket response = 2;
+}

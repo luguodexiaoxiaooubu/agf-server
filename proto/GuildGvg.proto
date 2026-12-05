@@ -1,0 +1,393 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "Msg.proto";
+import "PlayerAndMall.proto";
+
+enum GuildGvgStatusEnum {
+    GuildGvgStatusEnum_NotStart = -1;
+    GuildGvgStatusEnum_WarmUp = 1;
+    GuildGvgStatusEnum_Ready = 2;
+    GuildGvgStatusEnum_Battle = 3;
+    GuildGvgStatusEnum_Match = 4;
+}
+
+enum GuildGvgBattleWinEnum {
+    GuildGvgBattleWinEnum_Fail = -1;
+    GuildGvgBattleWinEnum_Win = 1;
+    GuildGvgBattleWinEnum_Error = 0;
+}
+
+message GvgArmorGirlInfo {
+    required int32 tableId = 1;
+    optional int32 id = 2;
+    required int32 level = 3;
+    required int32 star = 4;
+    required int32 awake = 5;
+    required int32 pos = 6;
+    required int32 combat = 7;
+}
+
+message GuildGvgInfo {
+    required int32 id = 1;
+    required string name = 2;
+    required int32 badge = 3;
+    required int32 border = 4;
+    required int32 level = 5;
+    optional int32 score = 6;
+    optional int32 faction = 7;
+    optional string policy = 8;
+    optional ChatInfo updatePolicyPlayer = 9;
+    optional int32 rank = 10;
+    optional int32 seasonScore = 11;
+    optional int32 attackMaxNum = 12;
+    optional int32 attackNum = 13;
+    optional int32 posConfigMaxNum = 14;
+    optional int32 posConfigNum = 15;
+    optional int32 myAttackNum = 16;
+}
+
+message GuildGvgSeasonInfo {
+    required int32 seasonId = 1;
+    optional string seasonName = 2;
+    required int32 startTime = 3;
+    required int32 endTime = 4;
+    optional GuildGvgSeasonInfo lastSeasonInfo = 5;
+}
+
+message GuildGvgMeetInfo {
+    required int32 meetId = 1;
+    optional string meetName = 2;
+    required int32 startGvgTime = 3;
+    required int32 endGvgTime = 4;
+}
+
+message GuildGvgSeasonHonorInfo {
+    required int32 seasonId = 1;
+    optional int32 rank = 2;
+    required int32 score = 3;
+    required int32 guildId = 4;
+    required string area = 5;
+    required string name = 6;
+    required int32 badge = 7;
+    required int32 border = 8;
+}
+
+message GuildGvgMemberBattleStatusInfo {
+    required ChatInfo chatInfo = 1;
+    required int32 position = 2;
+    required int32 blood = 3;
+    required int32 defendWin = 4;
+    required int32 defendLose = 5;
+    required int32 defendEven = 6;
+    required int32 attackWin = 7;
+    required int32 attackLose = 8;
+    required int32 attackEven = 9;
+    required int32 attacks = 10;
+    optional int32 permissionLevel = 11;
+}
+
+message GuildGvgLogArmorGirl {
+    required int32 tableId = 1;
+    required int32 fashionId = 2;
+    required int32 star = 3;
+    required int32 awakeLevel = 4;
+    required int32 levelExp = 5;
+    required int32 position = 6;
+    required int32 isDie = 7;
+}
+
+message GuildGvgRoundsBattleStatusInfo {
+    required ChatInfo myChatInfo = 1;
+    required ChatInfo enemyChatInfo = 2;
+    required int32 winType = 3;
+    required int32 battle1 = 4;
+    required int32 battle2 = 5;
+    repeated GuildGvgLogArmorGirl myAGSet = 6;
+    repeated GuildGvgLogArmorGirl enemyAGSet = 7;
+    required int32 attackOrDefend = 8;
+    required int32 battleTime = 9;
+}
+
+message GuildGvgPlayerInfo {
+    required ChatInfo chatInfo = 1;
+    required GuildGvgMemberBattleStatusInfo memberInfo = 2;
+    repeated GvgArmorGirlInfo armorGirlSet1 = 3;
+    repeated GvgArmorGirlInfo armorGirlSet2 = 4;
+    repeated GuildGvgRoundsBattleStatusInfo battleInfo = 5;
+}
+
+message GuildGvgSeasonHonor {
+    required int32 seasonId = 1;
+    repeated GuildGvgSeasonHonorInfo info = 2;
+}
+
+message GuildGvgBattleshipInfo {
+    required int32 position = 1;
+    optional int32 blood = 2;
+    optional ChatInfo chatInfo = 3;
+    optional int32 uid = 4;
+    repeated ChatInfo attackChatInfos = 5;
+    optional int32 attackedNum = 6;
+}
+
+message GuildGvgPlayerPosConfig {
+    required ChatInfo chatInfo = 1;
+    optional int32 position = 2;
+    repeated GvgArmorGirlInfo armorGirlSet1 = 3;
+    repeated GvgArmorGirlInfo armorGirlSet2 = 4;
+}
+
+message GuildGvgRoundRewardInfo {
+    required GuildGvgBattleWinEnum winEnum = 1;
+    repeated REWARD roundReward = 5;
+}
+
+message GuildGvgSeasonRewardInfo {
+    required int32 seasonId = 1;
+    repeated int32 icon = 2;
+    repeated int32 iconFrame = 3;
+    required int32 rank = 4;
+}
+
+message GuildGvgGetInfo {
+}
+
+message GuildGvgGetInfo_S2C {
+    required int32 errorCode = 1;
+    optional GuildGvgInfo info = 3;
+    optional GuildGvgInfo enemyInfo = 4;
+    optional GuildGvgRoundRewardInfo roundRewardInfo = 5;
+    optional bool bye = 6;
+    optional GuildGvgSeasonRewardInfo seasonRewardInfo = 7;
+    optional bool seasonSettle = 8;
+    optional GuildGvgStatusEnum status = 9;
+}
+
+message InletCloseTime {
+    optional int32 startTime = 1;
+    optional int32 endTime = 2;
+}
+
+message GuildGvgPush {
+    required GuildGvgStatusEnum status = 1;
+    optional GuildGvgSeasonInfo seasonInfo = 2;
+    optional GuildGvgMeetInfo lastMeetInfo = 3;
+    optional GuildGvgMeetInfo nowMeetInfo = 4;
+    optional GuildGvgMeetInfo nextMeetInfo = 5;
+    optional GuildGvgSeasonInfo lastSeasonInfo = 6;
+    optional GuildGvgSeasonInfo nextSeasonInfo = 7;
+    optional InletCloseTime inletCloseTime = 8;
+    repeated int32 usedIdList = 9;
+    repeated ArmorGirlFormation armorGirlSet1 = 10;
+    repeated ArmorGirlFormation armorGirlSet2 = 11;
+    optional int32 myAttackNum = 12;
+    optional int32 availableMemberCount = 13;
+    optional bool isInPosition = 14;
+}
+
+message GuildGvgInfoGet {
+}
+
+message GuildGvgInfoGet_S2C {
+    required GuildGvgStatusEnum status = 1;
+    optional GuildGvgSeasonInfo seasonInfo = 2;
+    optional GuildGvgMeetInfo lastMeetInfo = 3;
+    optional GuildGvgMeetInfo nowMeetInfo = 4;
+    optional GuildGvgMeetInfo nextMeetInfo = 5;
+    optional GuildGvgSeasonInfo lastSeasonInfo = 6;
+    optional GuildGvgSeasonInfo nextSeasonInfo = 7;
+    optional GuildGvgInfo enemyInfo = 8;
+    optional bool bye = 9;
+    optional InletCloseTime inletCloseTime = 10;
+}
+
+message GuildGvgGetSeasonHonor {
+}
+
+message GuildGvgGetSeasonHonor_S2C {
+    required int32 errorCode = 1;
+    repeated GuildGvgSeasonHonor seasonHonor = 2;
+}
+
+message GuildGvgChangeFaction {
+    required int32 faction = 1;
+}
+
+message GuildGvgChangeFaction_S2C {
+    required int32 errorCode = 1;
+}
+
+message GuildGvgChangePolicy {
+    required string policy = 1;
+}
+
+message GuildGvgChangePolicy_S2C {
+    required int32 errorCode = 1;
+    optional ChatInfo updateInfo = 2;
+}
+
+message GuildGvgChangeBattleshipConfig {
+    repeated GuildGvgBattleshipInfo infos = 1;
+}
+
+message GuildGvgChangeBattleshipConfig_S2C {
+    required int32 errorCode = 1;
+}
+
+message GuildGvgBattleshipConfig {
+    optional int32 guildId = 1;
+}
+
+message GuildGvgBattleshipConfig_S2C {
+    required int32 errorCode = 1;
+    repeated GuildGvgBattleshipInfo infos = 2;
+}
+
+message GuildGvgGetAttackSquad {
+}
+
+message GuildGvgGetAttackSquad_S2C {
+    required int32 errorCode = 1;
+    repeated ArmorGirlFormation armorGirlSet1 = 2;
+    repeated ArmorGirlFormation armorGirlSet2 = 3;
+}
+
+message GuildGvgGetDefensiveSquad {
+}
+
+message GuildGvgGetDefensiveSquad_S2C {
+    required int32 errorCode = 1;
+    repeated ArmorGirlFormation armorGirlSet1 = 2;
+    repeated ArmorGirlFormation armorGirlSet2 = 3;
+}
+
+message GuildGvgDefensiveSquad {
+    repeated ArmorGirlFormation armorGirlSet1 = 1;
+    repeated ArmorGirlFormation armorGirlSet2 = 2;
+}
+
+message GuildGvgDefensiveSquad_S2C {
+    required int32 errorCode = 1;
+}
+
+message GuildGvgGetMemberStatus {
+}
+
+message GuildGvgGetMemberStatus_S2C {
+    required int32 errorCode = 1;
+    repeated GuildGvgMemberBattleStatusInfo infos = 2;
+}
+
+message GuildGvgGetLastStatus {
+}
+
+message GuildGvgGetLastStatus_S2C {
+    required int32 errorCode = 1;
+    repeated GuildGvgMemberBattleStatusInfo infos = 2;
+}
+
+message GuildGvgGetMemberSeasonStatusInfo {
+    required int32 season = 1;
+    repeated GuildGvgMemberBattleStatusInfo infos = 2;
+}
+
+message GuildGvgGetMemberSeasonStatus {
+}
+
+message GuildGvgGetMemberSeasonStatus_S2C {
+    required int32 errorCode = 1;
+    repeated GuildGvgGetMemberSeasonStatusInfo seasonInfos = 2;
+}
+
+message GuildGvgGetRoundsStatus {
+}
+
+message GuildGvgGetRoundsStatus_S2C {
+    required int32 errorCode = 1;
+    repeated GuildGvgRoundsBattleStatusInfo infos = 2;
+}
+
+message GuildGvgSeasonRank {
+    optional int32 rankType = 1;
+}
+
+message GuildGvgSeasonRank_S2C {
+    required int32 errorCode = 1;
+    repeated GuildGvgInfo infos = 2;
+    optional GuildGvgInfo myInfo = 3;
+}
+
+message GuildGvgDieAg {
+    required int32 agId = 1;
+}
+
+message GuildGvgDieAgList_S2C_Push {
+    repeated GuildGvgDieAg dieList = 1;
+}
+
+message GuildGvgGetConfigPlayerInfo {
+    optional int32 uid = 1;
+    optional int32 guildId = 2;
+}
+
+message GuildGvgGetConfigPlayerInfo_S2C {
+    required int32 errorCode = 1;
+    optional GuildGvgPlayerInfo info = 2;
+}
+
+message GuildGvgPosConfigList {
+}
+
+message GuildGvgPosConfigList_S2C {
+    required int32 errorCode = 1;
+    repeated GuildGvgPlayerPosConfig info = 2;
+}
+
+message GuildGvgChoiceSection {
+    required int32 uid = 1;
+    repeated ArmorGirlFormation armorGirlSet1 = 2;
+    repeated ArmorGirlFormation armorGirlSet2 = 3;
+    optional int32 round = 4;
+}
+
+message GuildGvgSettleAccounts {
+    optional bool isQuit = 1;
+}
+
+message GuildGvgSettleAccounts_S2C {
+    required int32 errorCode = 1;
+    optional bool isQuit = 2;
+    repeated REWARD reward = 3;
+    repeated DemageInfo damageInfo = 4;
+    repeated DemageInfo enemyDamageInfo = 5;
+    optional bool win1 = 6;
+    optional bool win2 = 7;
+    optional int32 score = 8;
+}
+
+message GuildGvgBattleLog {
+    required int32 winType = 1;
+    required int32 seasonId = 2;
+    required int32 rounds = 3;
+    required GuildGvgInfo guild1 = 4;
+    required GuildGvgInfo guild2 = 5;
+}
+
+message GuildGvgGetBattleLog {
+}
+
+message GuildGvgGetBattleLog_S2C {
+    required int32 errorCode = 1;
+    repeated GuildGvgBattleLog logs = 2;
+}
+
+message GuildGvgGetGuildHonor {
+    required int32 guildId = 1;
+}
+
+message GuildGvgGetGuildHonor_S2C {
+    required int32 errorCode = 1;
+    repeated GuildGvgSeasonHonorInfo info = 2;
+}

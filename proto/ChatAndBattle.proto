@@ -1,0 +1,465 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "PlayerAndMall.proto";
+
+message Reward {
+    required int32 defId = 1;
+    required int32 count = 2;
+    optional bool isNew = 3;
+    optional int32 extral = 4;
+    optional int32 type = 5;
+    optional bool sold = 6;
+    optional int32 quality = 7;
+    optional string updateTime = 8;
+}
+
+message AgExp {
+    required int32 id = 1;
+    required int32 num = 2;
+    optional int32 now = 3;
+}
+
+message OfflineOption {
+    required int32 num = 1;
+}
+
+message OfflineBattleHistory {
+    required int32 num = 1;
+    repeated Reward cost = 2;
+    repeated Reward reward = 3;
+    required bool isWin = 4;
+    repeated AgExp agExp = 5;
+    required int32 exp = 6;
+    repeated int32 support = 10;
+    required int32 heart = 11;
+    repeated Reward promotionReward = 12;
+}
+
+message BattleGoods {
+    required int32 id = 1;
+    required int32 position = 2;
+    required int32 buyNum = 3;
+    required int32 disCount = 4;
+}
+
+message BattleStore {
+    required int32 id = 1;
+    repeated BattleGoods goodsList = 4;
+}
+
+message BattleEvtPoint {
+    required int32 xy = 1;
+    required int32 eventId = 2;
+    required int32 times = 3;
+}
+
+message MonsterReward {
+    required int32 index = 1;
+    repeated Reward reward = 2;
+}
+
+message BattleEventReward {
+    required int32 eventId = 1;
+    repeated MonsterReward drops = 2;
+    repeated Reward rewards = 3;
+}
+
+message SkillConfig {
+    required int32 skillPos = 1;
+    required int32 selectAutoCondition = 2;
+    required int32 selectAutoPriority = 3;
+    required int32 index = 4;
+    optional int32 skillId = 5;
+}
+
+message AutoSkill {
+    required int32 id = 1;
+    required int32 index = 2;
+    repeated SkillConfig skillConfig = 3;
+    optional int32 change = 4;
+    optional int32 use = 5;
+    optional string name = 6;
+}
+
+message AutoConfig {
+    repeated AutoSkill autoSkill = 1;
+    optional int32 bossFilter = 2;
+    optional int32 bossOnly = 3;
+}
+
+message SkillInfoDataBag {
+    required string side = 1;
+    required int32 pos = 2;
+    required int32 skillovid = 3;
+    required int32 cd = 4;
+    required int32 skilllv = 5;
+    required int32 sumid = 6;
+    repeated int32 marklist = 7;
+}
+
+message BuffStateDataBag {
+    required int32 id = 1;
+    required int32 val = 2;
+    required bool buffisnew = 3;
+}
+
+message BuffEffectDatabag {
+    required string side = 1;
+    required int32 pos = 2;
+    required int32 buffeffectid = 3;
+    required float parameter1 = 4;
+    required float parameter2 = 5;
+    required float parameter3 = 6;
+}
+
+message UnitBuffStateDataBag {
+    required string side = 1;
+    required int32 pos = 2;
+    repeated BuffStateDataBag bufflist = 3;
+}
+
+message CombatUnitDataBag {
+    required string side = 1;
+    required int32 id = 2;
+    required int32 showid = 3;
+    required int32 pos = 4;
+    required int32 hp = 5;
+    required int32 maxhp = 6;
+    required int32 cp = 7;
+    required int32 shield = 8;
+    required float proceeding = 9;
+    repeated SkillInfoDataBag skilllist = 10;
+    optional UnitBuffStateDataBag showbufflist = 11;
+    required int32 level = 12;
+    required bool isag = 13;
+    required bool iselite = 14;
+    required int32 mask = 15;
+    required int32 weary = 16;
+    required int32 life = 17;
+}
+
+message BattleArmorGirl {
+    required ArmorGirlInfo base = 1;
+    required CombatUnitDataBag ag = 2;
+    required int32 act = 3;
+    required int32 def = 4;
+    optional int32 position = 5;
+    optional bool isDied = 6;
+}
+
+message BattleSquad {
+    required int32 id = 1;
+    repeated BattleArmorGirl armorGirls = 2;
+    required int32 supportType = 3;
+    required int32 supportEnergy = 4;
+}
+
+message SupportGirlEnergy {
+    required string side = 1;
+    required int32 energy = 2;
+    repeated SupportGirl girl = 3;
+    repeated int32 used = 4;
+}
+
+message BattleSectionInfo {
+    required int32 sectionId = 1;
+    required int32 curXy = 2;
+    repeated BattleEvtPoint points = 3;
+    required int32 power = 4;
+    required BattleSquad squad = 5;
+    repeated BattleEventReward eventRewards = 6;
+    optional BattleStore store = 7;
+    repeated int32 xys = 8;
+    required int32 agExp = 9;
+    repeated Reward rewards = 10;
+    repeated int32 historyXys = 11;
+    repeated int32 saveEventIds = 12;
+    repeated int32 hinders = 13;
+    required int32 wawe = 14;
+    required int32 allWawe = 15;
+    required int32 type = 16;
+    required bool auto = 17;
+    required AutoConfig config = 18;
+    optional int32 reviveTimes = 19;
+    repeated SupportGirlEnergy energy = 20;
+    optional string battleId = 21;
+    optional bool inBattle = 22;
+    optional int32 bonusTimes = 23;
+}
+
+message EnterSection {
+    required int32 SectionId = 1;
+    required int32 flag = 2;
+}
+
+message EnterSection_S2C {
+    required int32 errorCode = 1;
+    optional BattleSectionInfo info = 2;
+    required int32 flag = 3;
+    optional bool hasMap = 4;
+    optional int32 type1 = 5;
+    optional int32 type2 = 6;
+    optional int32 type3 = 7;
+    optional OfflineOption offline = 8;
+    repeated OfflineBattleHistory history = 9;
+    optional bool needSettle = 10;
+    optional int32 promotionId = 11;
+    optional bool usePowerItem = 12;
+    optional int32 power = 13;
+    optional int32 remainingTime = 14;
+}
+
+message UnLockPlot {
+    required int32 id = 1;
+}
+
+message UnLockPlot_S2C {
+    required int32 errorCode = 1;
+}
+
+message UnLockDictionary {
+    required int32 id = 1;
+}
+
+message UnLockDictionary_S2C {
+    required int32 errorCode = 1;
+}
+
+message Move {
+    required int32 xy = 1;
+    required int32 flag = 2;
+}
+
+message Move_S2C {
+    required int32 errorCode = 1;
+    required int32 flag = 2;
+}
+
+message MapEvent {
+    required int32 flag = 1;
+}
+
+message MapEvent_S2C {
+    required int32 errorCode = 1;
+    required int32 flag = 2;
+    optional int32 eventType = 3;
+}
+
+message BattleStart {
+    required string battleId = 1;
+}
+
+message BattleStart_S2C {
+    required int32 errorCode = 1;
+}
+
+message FightStart {
+    required int32 flag = 1;
+}
+
+message FightStart_S2C {
+    required int32 errorCode = 1;
+    required int32 flag = 2;
+    required string battleId = 3;
+}
+
+message FightEnd {
+    required int32 flag = 1;
+}
+
+message FightEnd_S2C {
+    required int32 errorCode = 1;
+    optional bool isWin = 2;
+    required int32 flag = 3;
+}
+
+message Transmit {
+    required int32 xy = 1;
+    required int32 flag = 2;
+}
+
+message Transmit_S2C {
+    required int32 errorCode = 1;
+    required int32 flag = 2;
+    optional int32 xy = 3;
+}
+
+message ChangeSide {
+    required string side = 1;
+    required int32 wave = 2;
+}
+
+message BattlePlayerInfo {
+    required string name = 1;
+    required string side = 2;
+    required int32 maxHp = 3;
+    required int32 level = 4;
+}
+
+message BattleStart_S2C_Push {
+    repeated CombatUnitDataBag combatUnitDataBag = 1;
+    required int32 round = 3;
+    required int32 battleId = 4;
+    required string side = 6;
+    required int32 type = 7;
+    repeated SupportGirlEnergy energy = 8;
+    repeated BattlePlayerInfo info = 9;
+    repeated ChangeSide changeSide = 10;
+}
+
+message BattleEnd_S2C_Push {
+    required bool isWin = 1;
+    optional BattleSquad squad = 2;
+    optional int32 power = 3;
+    repeated SupportGirlEnergy energy = 6;
+    required int32 battleId = 7;
+}
+
+message ForceEnd_S2C_Push {
+}
+
+message CombatRefreshProceedDataBag {
+    required string side = 1;
+    required int32 pos = 2;
+    required float proceedvalue = 3;
+}
+
+message CombatDeathDataBag {
+    required string side = 1;
+    required int32 pos = 2;
+}
+
+message TargetUnitDataBag {
+    required int32 DmgType = 1;
+    required int32 FinalValue = 2;
+    required int32 PosIndex = 3;
+    required int32 FinalHp = 4;
+    required string NumSide = 5;
+    required int32 FinalShield = 6;
+    required bool MainTarget = 7;
+    required int32 OrigenIndex = 8;
+}
+
+message CombatStageDataBag {
+    required int32 stageparam = 1;
+    required string actside = 2;
+    required int32 actpos = 3;
+    required int32 skillsumid = 5;
+    required int32 skillbranchid = 6;
+    repeated TargetUnitDataBag targetlist = 7;
+    repeated BuffEffectDatabag prebe = 8;
+    repeated UnitBuffStateDataBag prebs = 9;
+    repeated BuffEffectDatabag postbe = 10;
+    repeated UnitBuffStateDataBag postbs = 11;
+    repeated CombatDeathDataBag deathlist = 12;
+    repeated CombatUnitDataBag alivelist = 13;
+    required int32 battleid = 14;
+    required int32 waveindex = 15;
+    required int32 skillovid = 16;
+    required int32 supportparam = 17;
+    required int32 supportpt = 18;
+    required int32 actorcp = 19;
+}
+
+message CombatRoundDataBag {
+    required int32 roundnum = 1;
+    required int32 mainskillindex = 2;
+    repeated CombatStageDataBag fightlist = 3;
+    required bool hasresult = 4;
+    required string resultparam = 5;
+    repeated SkillInfoDataBag cdlist = 6;
+    repeated CombatUnitDataBag alivelist = 7;
+    repeated BuffEffectDatabag roundendbe = 8;
+    repeated UnitBuffStateDataBag roundendbs = 9;
+    repeated CombatDeathDataBag deathlist = 10;
+    repeated CombatUnitDataBag patchlist = 11;
+    required int32 maincp = 12;
+    required int32 battleid = 13;
+    required int32 waveindex = 14;
+    required int32 assistsup1 = 15;
+    required int32 assistsup2 = 16;
+    required string roundside = 17;
+}
+
+message CombatActionDataBag {
+    required int32 round = 1;
+    required CombatUnitDataBag currentroundactor = 2;
+    repeated CombatRefreshProceedDataBag roleproceedlist = 4;
+    repeated BuffEffectDatabag preparebelist = 6;
+    repeated UnitBuffStateDataBag preparebslist = 7;
+    required int32 skipround = 8;
+    required bool hasresult = 9;
+    required string resultparam = 10;
+    repeated CombatDeathDataBag deathlist = 11;
+    repeated CombatUnitDataBag patchlist = 13;
+    repeated SkillInfoDataBag cdlist = 14;
+    required int32 battleid = 15;
+    required int32 waveindex = 16;
+    repeated CombatUnitDataBag sideacemetery = 17;
+    repeated CombatUnitDataBag sidebcemetery = 18;
+    required int32 supportpt = 19;
+    required int32 supportready = 20;
+    required int32 sideroundnum = 21;
+    repeated CombatDiceDataBag combatdicelist = 22;
+    repeated CombatUnitDataBag reinlist = 23;
+}
+
+message CombatDiceDataBag {
+    required string side = 1;
+    required int32 diceid = 2;
+    required int32 dicecd = 3;
+}
+
+message SetAgAutoSkillC2S {
+    required int32 agUniqId = 1;
+    repeated AutoSkill autoSkill = 2;
+    optional int32 squadId = 3;
+    optional int32 autoSkillIndex = 4;
+}
+
+message SetAgAutoSkill_S2C {
+    required int32 errorCode = 1;
+}
+
+message RoundStart {
+    required int32 round = 1;
+}
+
+message RoundStart_S2C {
+    required int32 errorCode = 1;
+}
+
+message RoundStart_S2C_Push {
+    required CombatActionDataBag combatActionDataBag = 1;
+    optional int32 timeout = 2;
+}
+
+message RoundSkill {
+    required int32 agId = 1;
+    required int32 selectIndex = 2;
+    required int32 useIndex = 3;
+    required int32 round = 4;
+}
+
+message RoundSkill_S2C {
+    required int32 errorCode = 1;
+}
+
+message RoundSkill_S2C_Push {
+    required CombatRoundDataBag combatRoundDataBag = 1;
+}
+
+message RoundEnd {
+    required int32 round = 1;
+}
+
+message RoundEnd_S2C {
+    required int32 errorCode = 1;
+}
+
+message RoundEnd_S2C_Push {
+    required int32 round = 1;
+    required bool hasResult = 2;
+}

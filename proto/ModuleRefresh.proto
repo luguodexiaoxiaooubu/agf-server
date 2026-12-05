@@ -1,0 +1,20 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+enum ModuleRefreshType {
+    ModuleRefreshType_Arena = 1;
+    ModuleRefreshType_RESOURCE_SHIP = 2;
+    ModuleRefreshType_EXPEDITION_SHIP = 3;
+}
+
+message ModuleRefreshInfo {
+    optional int32 type = 1;
+    optional int32 refreshTime = 2;
+    optional int32 moduleId = 3;
+    optional int32 param = 4;
+}
+
+message ModuleRefreshPush {
+    repeated ModuleRefreshInfo refreshInfo = 1;
+}

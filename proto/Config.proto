@@ -1,0 +1,22 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+message Protocol {
+    required string userProtocol = 1;
+    required string privateProtocol = 2;
+}
+
+message Question {
+    required int32 level = 1;
+    required string surveyName = 2;
+    required string address = 3;
+}
+
+message ClientConfig {
+}
+
+message ClientConfig_S2C {
+    required Protocol protocol = 1;
+    repeated Question question = 2;
+}

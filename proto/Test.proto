@@ -1,0 +1,13 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+message PingNet {
+    required int32 param1 = 1;
+    required int32 param2 = 2;
+}
+
+message PingNet_S2C {
+    required int32 errorCode = 1;
+    required int32 result = 2;
+}

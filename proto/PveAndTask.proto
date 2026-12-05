@@ -1,0 +1,479 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "CatBallProblemData.proto";
+import "ChatAndBattle.proto";
+import "Msg.proto";
+
+// ==========================================
+// 1. 基础结构
+// ==========================================
+
+message StarInfo {
+    required int32 taskId = 1;
+    required int32 num = 2;
+}
+
+message ChestInfo {
+    required int32 chestId = 1;
+    required int32 state = 3;
+}
+
+message SectionInfo {
+    required int32 sectionId = 1;
+    required int32 state = 2;
+    repeated int32 tasks = 3;
+    repeated StarInfo stars = 4;
+    optional int32 display = 5;
+}
+
+message ChapterInfo {
+    required int32 chapterId = 1;
+    repeated SectionInfo sections = 2;
+    repeated ChestInfo chests = 3;
+    optional int32 lastSectionId = 4;
+    optional int32 isNew = 5;
+    optional int32 display = 6;
+    optional int32 lastSectionId1 = 7;
+    optional int32 lastSectionId2 = 8;
+}
+
+message ChapterList {
+}
+
+message ChapterList_S2C {
+    required int32 errorCode = 1;
+    repeated ChapterInfo info = 2;
+}
+
+message ChapterListPush_S2C {
+    repeated ChapterInfo info = 1;
+}
+
+// ==========================================
+// 2. 选关与分配战斗服 (2002)
+// ==========================================
+
+message ChoiceSection {
+    required int32 sectionId = 1;
+    required int32 squadId = 2;
+    required int32 type = 3;
+    optional int32 power = 4;
+    optional int32 pvpType = 5;
+    optional bool revenge = 6;
+    optional int32 type1 = 7;
+    optional int32 type2 = 8;
+    optional int32 type3 = 9;
+    optional bool isOfflineBattle = 10;
+    optional bool multiple_offline = 11;
+    optional int32 multiple_reward = 12;
+    optional string battleHistoryId = 13;
+    optional bool isUseCoupon = 14;
+}
+
+message ChoiceSection_S2C {
+    required int32 errorCode = 1;
+    optional string host = 2;
+    optional int32 port = 3;
+    optional int32 sectionId = 4;
+}
+
+// ==========================================
+// 3. 宝箱与周本领奖
+// ==========================================
+
+message GetChestReward {
+    required int32 chapterId = 1;
+    required int32 chestId = 2;
+}
+
+message GetChestReward_S2C {
+    required int32 errorCode = 1;
+    optional int32 chapterId = 2;
+    optional int32 chestId = 3;
+    repeated Reward rewards = 4;
+    repeated ChestInfo chests = 5;
+}
+
+message GetMopUpReward {
+}
+
+message GetMopUpReward_S2C {
+    required int32 errorCode = 1;
+    repeated Reward rewards = 2;
+}
+
+// ==========================================
+// 4. 离线挂机与挂机战报
+// ==========================================
+
+message OfflineHistory {
+    required int32 level = 1;
+    required int32 exp = 2;
+    repeated AgExp agExp = 3;
+    repeated AgExp agHeart = 4;
+    repeated AgExp supportHeart = 5;
+    repeated AgExp agAllExp = 6;
+}
+
+message OfflineReport {
+    required int32 sectionId = 4;
+    required int32 squadId = 5;
+    required int32 type = 7;
+    required int32 type1 = 8;
+    required int32 type2 = 9;
+    required int32 itemId = 10;
+    required int32 itemNum = 11;
+    required int32 itemAdd = 12;
+    required int32 time = 13;
+}
+
+message OfflineSettleAccounts {
+}
+
+message OfflineSettleAccounts_S2C {
+    required int32 errorCode = 1;
+    repeated OfflineBattleHistory history = 2;
+    optional OfflineHistory offlineHistory = 3;
+    optional OfflineReport offlineReport = 4;
+    optional int32 promotionId = 5;
+}
+
+// ==========================================
+// 5. 战斗结算 (2003)
+// ==========================================
+
+
+message SettleAccounts {
+    optional int32 sectionId = 1;
+    optional int32 type = 2;
+    optional int32 agExp = 3;
+    repeated int32 tasks = 4;
+    optional int32 heart = 5;
+    optional int32 costPower = 6;
+    optional bool isWin = 7;
+    optional int32 battleTime = 8;
+    repeated int32 useCards = 9;
+}
+
+message SettleAccounts_S2C {
+    required int32 errorCode = 1;
+    repeated ChapterInfo chapters = 2;
+    optional int32 sectionId = 3;
+    repeated AgExp agExp = 4;
+    optional int32 exp = 5;
+    repeated Reward rewards = 6;
+    repeated int32 tasks = 7;
+    repeated int32 unlockDictionary = 8;
+    repeated DemageInfo demageInfo = 9;
+    optional int32 heart = 10;
+    optional int32 type = 11;
+    optional bool isWin = 12;
+    optional int32 type1 = 13;
+    optional int32 type2 = 14;
+    repeated int32 support = 15;
+    optional int32 squadId = 16;
+    optional int32 power = 17;
+    repeated Reward promotionReward = 18;
+}
+
+message SpecialSectionSettle {
+    required int32 id = 1;
+    required int32 type1 = 2;
+    required int32 type2 = 3;
+    required int32 type3 = 4;
+}
+
+message SpecialSectionSettle_S2C {
+    optional int32 errorCode = 1;
+    repeated ChapterInfo chapters = 2;
+    optional int32 sectionId = 3;
+    optional int32 agExp = 4;
+    optional int32 exp = 5;
+    repeated Reward rewards = 6;
+    repeated int32 tasks = 7;
+    repeated int32 unlockDictionary = 8;
+    repeated DemageInfo demageInfo = 9;
+    optional int32 heart = 10;
+    optional int32 type = 11;
+    optional bool isWin = 12;
+    optional int32 type1 = 13;
+    optional int32 type2 = 14;
+    optional int32 type3 = 15;
+}
+
+message GetBattleServer {
+}
+
+message GetBattleServer_S2C {
+    required int32 errorCode = 1;
+    optional string host = 2;
+    optional int32 port = 3;
+}
+
+// ==========================================
+// 6. 声望与常规任务
+// ==========================================
+
+message Renown {
+    required int32 renownId = 1;
+    required int32 num = 2;
+    required int32 level = 3;
+    optional int32 id = 4;
+}
+
+message TaskInfo {
+    required int32 taskId = 1;
+    required int32 curSchedule = 2;
+    required int32 maxSchedule = 3;
+    required int32 state = 4;
+    required int32 time = 5;
+    required int32 type = 6;
+    optional int32 openTime = 7;
+}
+
+message TaskList {
+}
+
+message TaskList_S2C {
+    required int32 errorCode = 1;
+    repeated TaskInfo tasks = 2;
+    repeated Renown renown = 3;
+}
+
+message TaskList_S2C_Push {
+    repeated TaskInfo tasks = 1;
+    repeated Renown renown = 2;
+}
+
+message GetTaskReward {
+    repeated int32 taskId = 1;
+}
+
+message GetTaskReward_S2C {
+    required int32 errorCode = 1;
+    repeated TaskInfo task = 2;
+    repeated Reward rewards = 3;
+    repeated Renown renown = 4;
+}
+
+message RenownLevelUp {
+    required int32 renownId = 1;
+}
+
+message RenownLevelUp_S2C {
+    required int32 errorCode = 1;
+    repeated Renown renown = 2;
+}
+
+message RenownLevelUp_S2C_Push {
+    repeated Renown renown = 1;
+}
+
+// ==========================================
+// 7. PVE 10大子系统 (2005 / 2006)
+// ==========================================
+
+message BranchStory {
+}
+
+message Materia {
+    required int32 id = 1;
+    required bool clear = 2;
+    optional int32 display = 3;
+}
+
+message MateriaGroup {
+    required int32 id = 1;
+    required int32 startTime = 2;
+    required int32 endTime = 3;
+    repeated Materia materia = 4;
+}
+
+message AwakeningMateria {
+    repeated MateriaGroup materiaGroup = 1;
+    required int32 time = 2;
+}
+
+message Spire {
+    required int32 id = 1;
+    required bool clear = 2;
+    optional int32 display = 3;
+    optional bool getReward = 4;
+}
+
+message ClimbingTowers {
+    repeated Spire spires = 1;
+    required int32 time = 2;
+}
+
+message Counterfeit {
+    required int32 id = 1;
+    required bool clear = 2;
+    required int32 display = 3;
+}
+
+message CounterfeitGroup {
+    required int32 id = 1;
+    repeated Counterfeit counterfeit = 2;
+}
+
+message CounterfeitCopies {
+    repeated CounterfeitGroup counterfeitGroup = 1;
+}
+
+message Maza {
+    required int32 id = 1;
+    required int32 completion = 2;
+}
+
+message MazaGroup {
+    required int32 id = 1;
+    required int32 completion = 2;
+    repeated Maza maza = 3;
+}
+
+message RegionalExploration {
+    repeated MazaGroup mazaGroup = 1;
+    optional Maza maza = 2;
+}
+
+message EventQuest {
+    required int32 id = 1;
+    required bool clear = 2;
+    optional int32 display = 6;
+}
+
+message EventQuestGroup {
+    required int32 id = 1;
+    repeated EventQuest section = 3;
+    optional int32 remainingTime = 4;
+    optional int32 buyTime = 5;
+    optional int32 nextRefreshTime = 6;
+}
+
+message EventQuests {
+    repeated EventQuestGroup chapters = 1;
+}
+
+message WaypointLevel {
+    required int32 id = 1;
+    required bool clear = 2;
+    required int32 buffId = 3;
+    required int32 buffTarget = 4;
+    required int32 lId = 5;
+}
+
+message RecommendAG {
+    required int32 id = 1;
+    required int32 buffId = 2;
+}
+
+message WeeklyBoss {
+    repeated WaypointLevel waypointLevel = 1;
+    required int32 id = 2;
+    required int32 time = 3;
+    required int32 mopup = 5;
+    repeated RecommendAG recommendAG = 6;
+    required int32 weekRefresh = 7;
+    optional int32 maxHistoryLevel = 8;
+}
+
+message DarkAreaBean {
+    required int32 levelId = 1;
+    required int32 state = 2;
+}
+
+message DarkAreaGroupBean {
+    required int32 groupId = 1;
+    repeated DarkAreaBean darkArea = 2;
+}
+
+message ThreeColorTower {
+    required int32 id = 1;
+    optional int32 status = 2;
+}
+
+message ThreeColorTowerGroup {
+    required int32 id = 1;
+    repeated ThreeColorTower threeColorTower = 2;
+    optional int32 times = 3;
+    optional int32 refreshTime = 4;
+}
+
+message ColorTowerGroup {
+    repeated ThreeColorTowerGroup ThreeColorTowerGroup = 1;
+}
+
+message Pve {
+}
+
+message Pve_S2C {
+    required int32 errorCode = 1;
+    optional BranchStory branchStory = 2;
+    optional AwakeningMateria awakeningMateria = 3;
+    optional ClimbingTowers climbingTowers = 4;
+    optional CounterfeitCopies counterfeitCopies = 5;
+    optional RegionalExploration regionalExploration = 6;
+    optional EventQuests eventGroup = 7;
+    optional WeeklyBoss weeklyBoss = 8;
+    repeated DarkAreaGroupBean darkAreaGroup = 9;
+    optional ColorTowerGroup colorTowerGroup = 10;
+    optional CatBallProblemGroup catBallGroup = 11;
+    optional int32 multiRewardTimes = 12;
+}
+
+message Pve_S2C_Push {
+    optional BranchStory branchStory = 1;
+    optional AwakeningMateria awakeningMateria = 2;
+    optional ClimbingTowers climbingTowers = 3;
+    optional CounterfeitCopies counterfeitCopies = 4;
+    optional RegionalExploration regionalExploration = 5;
+    optional EventQuests eventGroup = 6;
+    optional WeeklyBoss weeklyBoss = 7;
+    repeated DarkAreaGroupBean darkAreaGroup = 8;
+    optional ColorTowerGroup colorTowerGroup = 9;
+    optional CatBallProblemGroup catBallGroup = 10;
+}
+
+message QuitButtle {
+}
+
+message QuitButtle_S2C {
+    required int32 errorCode = 1;
+}
+
+// ==========================================
+// 8. 爬塔扫荡与跳过战斗 (2011, 2013)
+// ==========================================
+
+message RaidSpire {
+    required int32 id = 1;
+}
+
+message RaidSpire_S2C {
+    required int32 errorCode = 1;
+    repeated Reward rewards = 2;
+    repeated int32 getRewards = 3;
+    optional int32 lastId = 4;
+}
+
+message SkipReward {
+    required int32 sectionId = 1;
+    required int32 squadId = 2;
+    required int32 type = 3;
+    required bool isUseCoupon = 4;
+    required int32 times = 5;
+    optional int32 type1 = 7;
+    optional int32 type2 = 8;
+    optional int32 type3 = 9;
+}
+
+message SkipReward_S2C {
+    required int32 errorCode = 1;
+    repeated OfflineBattleHistory history = 2;
+    optional OfflineHistory offlineHistory = 3;
+    optional OfflineReport offlineReport = 4;
+    optional int32 promotionId = 5;
+}

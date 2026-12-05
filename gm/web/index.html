@@ -1,0 +1,1569 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#121216">
+  <title>AGFNEW GM</title>
+  <link rel="stylesheet" href="styles.css?v=20261204-runtime-metrics">
+  <script src="app.js?v=20261204-runtime-metrics" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <div id="login-view" class="login-shell">
+    <div class="login-toolbar">
+      <button id="login-theme-toggle" class="button button-quiet button-icon" type="button" data-theme-toggle aria-label="切换浅色模式" title="切换浅色/深色模式">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+        </svg>
+        <span data-theme-label>浅色</span>
+      </button>
+    </div>
+
+    <main class="login-card" aria-labelledby="login-title">
+      <div class="login-header">
+        <div class="login-brand" aria-hidden="true">
+          <span>AGF</span>
+        </div>
+        <div>
+          <p class="eyebrow">LOCAL CONSOLE <span id="login-version-badge" class="version-badge mono" hidden></span></p>
+          <h1 id="login-title">AGFNEW GM</h1>
+        </div>
+      </div>
+      <p id="login-copy" class="login-copy">本机 GM 后台。凭据不会写入浏览器存储。</p>
+
+      <form id="login-form" class="stack" novalidate>
+        <label id="password-label" for="password-input">GM 密码</label>
+        <div id="password-field" class="secret-field">
+          <input id="password-input" name="password" type="password" autocomplete="current-password" spellcheck="false" aria-describedby="password-requirements" required>
+          <button id="toggle-password-button" class="button button-quiet" type="button" aria-pressed="false">显示</button>
+        </div>
+        <label id="confirm-password-label" for="confirm-password-input" hidden>确认密码</label>
+        <div id="confirm-password-field" class="secret-field" hidden>
+          <input id="confirm-password-input" name="confirmPassword" type="password" autocomplete="new-password" spellcheck="false" required>
+          <button id="toggle-confirm-password-button" class="button button-quiet" type="button" aria-pressed="false">显示</button>
+        </div>
+        <p id="password-requirements" class="field-hint" hidden>至少 8 个 Unicode 字符，最多 256 UTF-8 字节。</p>
+        <button id="login-button" class="button button-primary button-wide" type="submit">登录控制台</button>
+        <p id="login-feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <p class="login-note">仅限 <code>127.0.0.1:40090</code> 回环访问。首次打开会先设置 GM 密码。</p>
+    </main>
+  </div>
+
+  <div id="app-view" class="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">AGF</span>
+        <div>
+          <strong>AGFNEW</strong>
+          <span>GM 控制台</span>
+        </div>
+      </div>
+
+      <nav class="page-nav" aria-label="后台页面">
+        <button class="nav-button is-active" type="button" data-page="overview" aria-current="page">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="2"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="2"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="2"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="2"></rect>
+          </svg>
+          <span class="nav-label">总览与运维</span>
+          <span class="nav-label-short" aria-hidden="true">总览</span>
+          <kbd class="nav-kbd" aria-hidden="true">1</kbd>
+        </button>
+        <button class="nav-button" type="button" data-page="players">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="nav-label">玩家</span>
+          <span class="nav-label-short" aria-hidden="true">玩家</span>
+          <kbd class="nav-kbd" aria-hidden="true">2</kbd>
+        </button>
+        <button class="nav-button" type="button" data-page="equip-grant">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2l3 5.5L21 9l-4.5 4.2L17.6 19 12 16.2 6.4 19l1.1-5.8L3 9l6-1.5z"></path>
+          </svg>
+          <span class="nav-label">装备发放</span>
+          <span class="nav-label-short" aria-hidden="true">装备</span>
+          <kbd class="nav-kbd" aria-hidden="true">3</kbd>
+        </button>
+        <button class="nav-button" type="button" data-page="mail">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span class="nav-label">邮件与补偿</span>
+          <span class="nav-label-short" aria-hidden="true">邮件</span>
+          <kbd class="nav-kbd" aria-hidden="true">4</kbd>
+        </button>
+        <button class="nav-button" type="button" data-page="operations">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2.5"></rect>
+            <path d="M16 2v4M8 2v4M3 10h18"></path>
+            <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path>
+          </svg>
+          <span class="nav-label">卡池与活动</span>
+          <span class="nav-label-short" aria-hidden="true">活动</span>
+          <kbd class="nav-kbd" aria-hidden="true">5</kbd>
+        </button>
+        <button class="nav-button" type="button" data-page="events">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          <span class="nav-label">日志与审计</span>
+          <span class="nav-label-short" aria-hidden="true">日志</span>
+          <kbd class="nav-kbd" aria-hidden="true">6</kbd>
+        </button>
+      </nav>
+
+      <div class="sidebar-shortcut-hint" aria-hidden="true">
+        <span>快捷键</span>
+        <div><kbd>1-6</kbd> 切页 · <kbd>Ctrl+K</kbd> 搜索 · <kbd>R</kbd> 刷新</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="loopback-label">TCP :40007 · HTTP :40080</span>
+        <span class="loopback-label">GM 127.0.0.1:40090</span>
+        <button id="logout-button" class="button button-sidebar" type="button">退出会话</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-title-group">
+          <div class="topbar-title-row sr-only">
+            <p id="page-kicker" class="eyebrow">运行</p>
+          </div>
+          <h1 id="page-title" tabindex="-1">总览与运维</h1>
+          <span id="server-version-badge" class="status-pill version-badge mono" title="服务端构建版本">dev</span>
+          <p id="page-subtitle" class="topbar-subtitle sr-only">每 5 秒读取服务端快照，仅在当前页面可见时轮询。</p>
+        </div>
+
+        <div id="global-target-bar" class="global-target-bar" aria-label="全局目标锁定栏">
+          <button id="global-target-chip" class="target-lock-chip" type="button" title="点击切换到玩家目录或锁定玩家">
+            <span class="target-lock-dot" aria-hidden="true"></span>
+            <span id="global-target-text">未锁定 UID</span>
+          </button>
+          <div id="global-quick-search-wrap" class="global-quick-search-wrap">
+            <label class="sr-only" for="global-quick-search">快速检索玩家或道具 (Ctrl+K)</label>
+            <input id="global-quick-search" type="search" placeholder="检索 UID / 道具… Ctrl+K" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="save-transfer-quick-button" class="button button-primary button-small" type="button">存档迁移</button>
+          <button id="save-transfer-cancel-pick" class="button button-quiet button-small" type="button" hidden>取消</button>
+          <span id="session-state" class="status-pill status-positive status-with-dot sr-only">会话已连接</span>
+          <button id="overlay-alpha-toggle" class="button button-quiet button-small overlay-only-control" type="button" aria-pressed="false" title="切换悬浮窗透视透明度">透视</button>
+          <button id="overlay-collapse-toggle" class="button button-quiet button-small overlay-only-control" type="button" aria-expanded="true" title="折叠或展开悬浮窗主体">收起</button>
+          <button id="receipt-drawer-toggle" class="button button-quiet button-small" type="button" aria-expanded="false" title="展开/折叠执行回执流">回执 <span id="receipt-badge-count" class="mono">0</span></button>
+          <button id="theme-toggle-button" class="button button-quiet button-icon" type="button" data-theme-toggle aria-label="切换浅色模式" title="切换浅色/深色模式">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+            </svg>
+            <span data-theme-label>浅色</span>
+          </button>
+          <button id="refresh-page-button" class="button button-quiet" type="button">刷新页面</button>
+        </div>
+      </header>
+
+      <nav id="overlay-micro-tabs" class="overlay-micro-tabs" aria-label="悬浮窗快捷模块">
+        <button class="nav-button micro-tab-btn is-active" type="button" data-page="overview" aria-current="page">总览</button>
+        <button class="nav-button micro-tab-btn" type="button" data-page="players">玩家</button>
+        <button class="nav-button micro-tab-btn" type="button" data-page="equip-grant">发装</button>
+        <button class="nav-button micro-tab-btn" type="button" data-page="mail">邮件</button>
+        <button class="nav-button micro-tab-btn" type="button" data-page="operations">排期</button>
+        <button class="nav-button micro-tab-btn" type="button" data-page="events">日志</button>
+      </nav>
+
+      <main id="main-content" class="main-content">
+        <section class="page-panel" data-page-panel="overview" aria-labelledby="overview-heading">
+          <h2 id="overview-heading" class="sr-only">运行概况</h2>
+
+          <div class="compact-strip overview-status-strip">
+            <div class="runtime-meta-pills">
+              <span class="meta-pill">运行时长 <strong id="metric-uptime" class="mono">—</strong></span>
+              <span class="meta-pill">服务端时间 <strong id="overview-server-time" class="mono">—</strong></span>
+            </div>
+            <div class="section-actions">
+              <span id="overview-updated" class="muted-text">尚未读取</span>
+              <button id="refresh-overview-button" class="button button-quiet button-small" type="button">刷新指标</button>
+            </div>
+          </div>
+
+          <div class="metric-grid metric-grid-primary" aria-label="实时核心指标">
+            <article class="metric-card">
+              <div class="metric-card-top">
+                <span>玩家总数</span>
+                <span class="metric-icon metric-icon-accent" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  </svg>
+                </span>
+              </div>
+              <strong id="metric-player-count">—</strong>
+            </article>
+            <article class="metric-card">
+              <div class="metric-card-top">
+                <span>在线人数</span>
+                <span class="metric-icon metric-icon-positive" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v4l2.5 2.5"></path>
+                  </svg>
+                </span>
+              </div>
+              <strong id="metric-online-count">—</strong>
+              <div id="spark-online" class="metric-sparkline" aria-hidden="true"></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-card-top">
+                <span>活跃战斗</span>
+                <span class="metric-icon metric-icon-warning" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                </span>
+              </div>
+              <strong id="metric-active-battles">—</strong>
+            </article>
+            <article class="metric-card">
+              <div class="metric-card-top">
+                <span>Go 堆内存</span>
+                <span class="metric-icon metric-icon-info" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                    <rect x="9" y="9" width="6" height="6"></rect>
+                    <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+                  </svg>
+                </span>
+              </div>
+              <strong id="metric-heap-bytes">—</strong>
+              <div id="spark-heap" class="metric-sparkline" aria-hidden="true"></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-card-top">
+                <span>协程数</span>
+                <span class="metric-icon metric-icon-neutral" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <strong id="metric-goroutines">—</strong>
+              <div id="spark-goroutines" class="metric-sparkline" aria-hidden="true"></div>
+            </article>
+          </div>
+
+          <div class="metric-grid metric-grid-time" aria-label="持久化与备份时间">
+            <article class="metric-card metric-card-time">
+              <div class="metric-card-top">
+                <span>上次刷盘</span>
+                <span class="metric-icon metric-icon-accent" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                    <polyline points="7 3 7 8 15 8"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <strong id="metric-last-save">—</strong>
+            </article>
+            <article class="metric-card metric-card-time">
+              <div class="metric-card-top">
+                <span>上次在线备份</span>
+                <span class="metric-icon metric-icon-info" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </span>
+              </div>
+              <strong id="metric-last-backup">—</strong>
+            </article>
+          </div>
+
+          <div class="overview-lower-grid">
+            <section class="panel" aria-labelledby="quick-ops-heading">
+              <div class="panel-heading">
+                <div>
+                  <h2 id="quick-ops-heading">高频操作</h2>
+                  <p>操作会立即提交到服务端，并记录到审计流。</p>
+                </div>
+              </div>
+              <div class="operation-grid">
+                <button id="save-button" class="operation-button" type="button">
+                  <span class="operation-button-head">
+                    <span class="operation-icon metric-icon-accent" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                      </svg>
+                    </span>
+                    <span class="operation-title">立即刷盘</span>
+                  </span>
+                  <span class="operation-copy">请求服务端将当前状态持久化。</span>
+                </button>
+                <button id="backup-button" class="operation-button" type="button">
+                  <span class="operation-button-head">
+                    <span class="operation-icon metric-icon-info" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                      </svg>
+                    </span>
+                    <span class="operation-title">在线备份</span>
+                  </span>
+                  <span class="operation-copy">创建一致性备份，不中断当前服务。</span>
+                </button>
+              </div>
+              <p id="ops-feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+            </section>
+
+            <section id="overview-recent-events-panel" class="panel" aria-labelledby="overview-recent-heading">
+              <div class="panel-heading">
+                <div>
+                  <h2 id="overview-recent-heading">最近 GM 审计与事件</h2>
+                  <p>展示服务端最近记录的 8 条事件。</p>
+                </div>
+                <button id="overview-open-events-button" class="button button-quiet button-small" type="button">查看完整日志 →</button>
+              </div>
+              <div id="overview-recent-events-list" class="recent-events-list"></div>
+              <div id="overview-recent-events-empty" class="empty-state compact">暂无近期事件。执行刷盘、发奖或客户端请求后将自动记录。</div>
+            </section>
+          </div>
+
+          <section id="runtime-metrics-panel" class="panel runtime-metrics-panel" aria-labelledby="runtime-metrics-heading">
+            <div class="panel-heading">
+              <div>
+                <h2 id="runtime-metrics-heading">运行监控</h2>
+                <p>Go 内存与 GC、网关吞吐、慢包告警及热点协议 P95 耗时。</p>
+              </div>
+              <span id="runtime-metrics-meta" class="muted-text mono">—</span>
+            </div>
+
+            <div class="runtime-kpi-grid" aria-label="运行时监控摘要">
+              <article class="runtime-kpi-card">
+                <span class="runtime-kpi-label">堆内存 / GOMEMLIMIT</span>
+                <strong id="rt-mem-summary" class="mono">—</strong>
+                <span id="rt-mem-detail" class="muted-text mono">—</span>
+              </article>
+              <article class="runtime-kpi-card">
+                <span class="runtime-kpi-label">GC 周期 / 停顿</span>
+                <strong id="rt-gc-summary" class="mono">—</strong>
+                <span id="rt-gc-detail" class="muted-text mono">—</span>
+              </article>
+              <article class="runtime-kpi-card">
+                <span class="runtime-kpi-label">HTTP 请求 / 慢包 / 限流</span>
+                <strong id="rt-http-summary" class="mono">—</strong>
+                <span id="rt-http-detail" class="muted-text mono">—</span>
+              </article>
+              <article class="runtime-kpi-card">
+                <span class="runtime-kpi-label">TCP 请求 / 慢包 / 连接</span>
+                <strong id="rt-tcp-summary" class="mono">—</strong>
+                <span id="rt-tcp-detail" class="muted-text mono">—</span>
+              </article>
+            </div>
+
+            <div id="rt-extra-strip" class="runtime-extra-strip" hidden></div>
+
+            <div class="table-scroll runtime-cmd-table-scroll" tabindex="0" aria-label="慢包与热点协议统计表">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">通道</th>
+                    <th scope="col">CmdID</th>
+                    <th scope="col">调用数</th>
+                    <th scope="col">错误</th>
+                    <th scope="col">慢包</th>
+                    <th scope="col">均耗 (ms)</th>
+                    <th scope="col">P95 (ms)</th>
+                    <th scope="col">最大 (ms)</th>
+                  </tr>
+                </thead>
+                <tbody id="rt-top-cmds-body"></tbody>
+              </table>
+            </div>
+            <div id="rt-top-cmds-empty" class="empty-state compact">暂无协议调用统计。</div>
+          </section>
+        </section>
+
+        <section class="page-panel" data-page-panel="players" aria-labelledby="players-heading" hidden>
+          <h2 id="players-heading" class="sr-only">玩家目录</h2>
+
+          <div class="player-layout">
+            <section class="panel player-search-panel" aria-labelledby="player-search-heading">
+              <div class="panel-heading compact player-list-head">
+                <h2 id="player-search-heading">玩家列表</h2>
+                <span id="player-directory-total" class="player-directory-count">—</span>
+              </div>
+              <form id="player-search-form" class="player-search-controls" role="search" novalidate>
+                <label class="sr-only" for="player-query">UID / 昵称 / 登录账号</label>
+                <input id="player-query" name="q" type="search" placeholder="筛选 UID / 昵称 / 登录账号" autocomplete="off">
+                <button id="player-search-button" class="button button-primary" type="submit">搜索</button>
+                <button id="player-clear-filter-button" class="button button-quiet" type="button">清空</button>
+              </form>
+              <p id="player-search-feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+              <div class="player-directory-results">
+                <div id="player-results" class="result-list" aria-live="polite" aria-busy="false"></div>
+                <div id="player-results-empty" class="empty-state compact">正在载入玩家目录…</div>
+              </div>
+              <div class="player-directory-footer">
+                <span id="player-page-status" class="muted-text" role="status" aria-live="polite">正在载入玩家目录…</span>
+                <div class="player-pagination" role="group" aria-label="玩家列表分页">
+                  <button id="player-prev-button" class="button button-quiet button-small" type="button" disabled>上一页</button>
+                  <button id="player-next-button" class="button button-quiet button-small" type="button" disabled>下一页</button>
+                </div>
+              </div>
+            </section>
+
+            <div class="player-detail-column">
+              <section id="player-detail-empty" class="panel player-detail-placeholder" aria-label="尚未选择玩家">
+                <div class="placeholder-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M19 8v6M16 11h6"></path>
+                  </svg>
+                </div>
+                <h3>选择一位玩家以查看完整快照</h3>
+                <p>从左侧玩家列表点击任意账号，即可浏览其货币、背包资产、战姬编队、卡池保底与章节进度，并一键跳转定向发奖或单人发信。</p>
+              </section>
+
+              <article id="player-detail" class="panel player-detail" aria-labelledby="player-detail-heading" hidden>
+                <div class="player-summary">
+                  <div class="player-summary-top">
+                    <div class="player-summary-main">
+                      <h2 id="player-detail-heading">玩家资料</h2>
+                      <p id="player-identity" class="player-identity"></p>
+                    </div>
+                    <div class="player-quick-actions">
+                      <button id="player-copy-uid-button" class="button button-quiet button-xs" type="button">
+                        <svg class="btn-glyph" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <rect x="5" y="5" width="8" height="9" rx="1"></rect>
+                          <path d="M3 11V3h8"></path>
+                        </svg>
+                        <span>复制 UID</span>
+                      </button>
+                      <button id="player-copy-account-button" class="button button-quiet button-xs" type="button">
+                        <svg class="btn-glyph" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <rect x="5" y="5" width="8" height="9" rx="1"></rect>
+                          <path d="M3 11V3h8"></path>
+                        </svg>
+                        <span>复制账号</span>
+                      </button>
+                      <button id="player-jump-reward-button" class="button button-quiet button-xs" type="button">
+                        <svg class="btn-glyph" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <path d="M2 6h12v7H2zM8 6v7M2 6l6-3 6 3"></path>
+                        </svg>
+                        <span>定向发奖</span>
+                      </button>
+                      <button id="player-jump-equip-button" class="button button-quiet button-xs" type="button">
+                        <svg class="btn-glyph" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <path d="M8 2l4.5 2.5v4.2c0 2.7-1.9 4.7-4.5 5.3-2.6-.6-4.5-2.6-4.5-5.3V4.5z"></path>
+                        </svg>
+                        <span>装备发放</span>
+                      </button>
+                      <button id="player-jump-mail-button" class="button button-quiet button-xs" type="button">
+                        <svg class="btn-glyph" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <rect x="2" y="3.5" width="12" height="9" rx="1"></rect>
+                          <path d="M2.5 4l5.5 4.2L13.5 4"></path>
+                        </svg>
+                        <span>发邮件</span>
+                      </button>
+                      <button id="player-open-transfer-button" class="button button-quiet button-xs" type="button">
+                        <svg class="btn-glyph" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <path d="M5 3v8M5 3 2.8 5.2M5 3l2.2 2.2M11 13V5M11 13l-2.2-2.2M11 13l2.2-2.2"></path>
+                        </svg>
+                        <span>存档迁移</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="player-key-stats" aria-label="核心资产">
+                    <div class="player-stat-card player-stat-currency">
+                      <span class="player-stat-icon" data-currency-icon="1001" data-currency-quality="5"></span>
+                      <div class="player-stat-body"><span>金币</span><strong id="player-gold">—</strong></div>
+                    </div>
+                    <div class="player-stat-card player-stat-currency">
+                      <span class="player-stat-icon" data-currency-icon="1002" data-currency-quality="4"></span>
+                      <div class="player-stat-body"><span>钻石</span><strong id="player-diamond">—</strong></div>
+                    </div>
+                    <div class="player-stat-card player-stat-currency">
+                      <span class="player-stat-icon" data-currency-icon="1003" data-currency-quality="5"></span>
+                      <div class="player-stat-body"><span>付费钻</span><strong id="player-vdiamond">—</strong></div>
+                    </div>
+                    <div class="player-stat-card player-stat-currency">
+                      <span class="player-stat-icon" data-currency-icon="1009" data-currency-quality="3"></span>
+                      <div class="player-stat-body"><span>能源</span><strong id="player-energy">—</strong></div>
+                    </div>
+                    <div class="player-stat-card">
+                      <span class="player-stat-glyph metric-icon-warning" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                      </span>
+                      <div class="player-stat-body"><span>战力</span><strong id="player-power">—</strong></div>
+                    </div>
+                    <div class="player-stat-card">
+                      <span class="player-stat-glyph metric-icon-info" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+                          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                        </svg>
+                      </span>
+                      <div class="player-stat-body"><span>邮件</span><strong id="player-mail-count">—</strong></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="player-detail-toolbar">
+                  <div class="detail-tab-bar" role="tablist" aria-label="玩家数据分区">
+                    <button class="detail-tab is-active" type="button" role="tab" aria-selected="true" data-player-tab="items">背包资产</button>
+                    <button class="detail-tab" type="button" role="tab" aria-selected="false" data-player-tab="girls">战姬编队</button>
+                    <button class="detail-tab" type="button" role="tab" aria-selected="false" data-player-tab="gacha">卡池保底</button>
+                    <button class="detail-tab" type="button" role="tab" aria-selected="false" data-player-tab="chapters">章节进度</button>
+                    <button class="detail-tab" type="button" role="tab" aria-selected="false" data-player-tab="all">全部视图</button>
+                  </div>
+                  <div class="detail-inline-search">
+                    <label class="sr-only" for="player-detail-filter">筛选当前玩家表格</label>
+                    <input id="player-detail-filter" type="search" placeholder="按中文名 / ID / GUID / 状态筛选…" autocomplete="off">
+                  </div>
+                </div>
+
+                <div id="player-detail-sections" class="detail-sections">
+                  <section class="subpanel" data-player-section="items" aria-labelledby="player-items-heading">
+                    <div class="subpanel-heading">
+                      <h3 id="player-items-heading">背包资产</h3>
+                      <span id="player-items-count" class="muted-text">0 项</span>
+                    </div>
+                    <div class="table-scroll subpanel-table-scroll" tabindex="0" aria-label="背包资产表">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th scope="col"><button class="sort-header" type="button" data-sort-table="items" data-sort-key="id">物品 <span>↕</span></button></th>
+                            <th scope="col"><button class="sort-header" type="button" data-sort-table="items" data-sort-key="count">数量 <span>↕</span></button></th>
+                            <th scope="col">快捷</th>
+                          </tr>
+                        </thead>
+                        <tbody id="player-items-body"></tbody>
+                      </table>
+                    </div>
+                    <div id="player-items-empty" class="empty-state compact">暂无背包数据。</div>
+                  </section>
+
+                  <section class="subpanel" data-player-section="girls" aria-labelledby="player-girls-heading">
+                    <div class="subpanel-heading">
+                      <h3 id="player-girls-heading">战姬编队</h3>
+                      <span id="player-girls-count" class="muted-text">0 名</span>
+                    </div>
+                    <div class="table-scroll subpanel-table-scroll" tabindex="0" aria-label="战姬表">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th scope="col"><button class="sort-header" type="button" data-sort-table="girls" data-sort-key="tableId">战姬 <span>↕</span></button></th>
+                            <th scope="col"><button class="sort-header" type="button" data-sort-table="girls" data-sort-key="guid">GUID <span>↕</span></button></th>
+                            <th scope="col"><button class="sort-header" type="button" data-sort-table="girls" data-sort-key="level">等级 <span>↕</span></button></th>
+                            <th scope="col"><button class="sort-header" type="button" data-sort-table="girls" data-sort-key="star">星级 <span>↕</span></button></th>
+                          </tr>
+                        </thead>
+                        <tbody id="player-girls-body"></tbody>
+                      </table>
+                    </div>
+                    <div id="player-girls-empty" class="empty-state compact">暂无战姬数据。</div>
+                  </section>
+
+                  <section class="subpanel" data-player-section="gacha" aria-labelledby="player-gacha-heading">
+                    <div class="subpanel-heading">
+                      <h3 id="player-gacha-heading">卡池保底</h3>
+                      <span id="player-gacha-count" class="muted-text">0 个卡池</span>
+                    </div>
+                    <div class="table-scroll subpanel-table-scroll" tabindex="0" aria-label="卡池保底表">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th scope="col"><button class="sort-header" type="button" data-sort-table="gacha" data-sort-key="poolId">卡池 <span>↕</span></button></th>
+                            <th scope="col"><button class="sort-header" type="button" data-sort-table="gacha" data-sort-key="draws">已抽 <span>↕</span></button></th>
+                            <th scope="col"><button class="sort-header" type="button" data-sort-table="gacha" data-sort-key="pity">保底 <span>↕</span></button></th>
+                          </tr>
+                        </thead>
+                        <tbody id="player-gacha-body"></tbody>
+                      </table>
+                    </div>
+                    <div id="player-gacha-empty" class="empty-state compact">暂无卡池保底数据。</div>
+                  </section>
+
+                  <section class="subpanel" data-player-section="chapters" aria-labelledby="player-chapters-heading">
+                    <div class="subpanel-heading">
+                      <h3 id="player-chapters-heading">章节进度</h3>
+                      <span id="player-chapters-count" class="muted-text">0 章</span>
+                    </div>
+                    <div class="table-scroll subpanel-table-scroll" tabindex="0" aria-label="章节进度表">
+                      <table>
+                        <thead><tr><th scope="col">章节</th><th scope="col">状态</th></tr></thead>
+                        <tbody id="player-chapters-body"></tbody>
+                      </table>
+                    </div>
+                    <div id="player-chapters-empty" class="empty-state compact">暂无章节进度数据。</div>
+                  </section>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <section id="reward-panel" class="panel reward-panel" aria-labelledby="reward-heading">
+            <div class="panel-heading">
+              <div>
+                <h2 id="reward-heading" tabindex="-1">定向发奖</h2>
+                <p>选择分类、搜索中文名或直接输入编号，将奖励发给当前玩家。</p>
+              </div>
+              <span id="reward-target" class="target-chip">尚未选择玩家</span>
+            </div>
+
+            <form id="reward-form" class="form-grid" novalidate>
+              <div class="field-span-2">
+                <div class="label-with-presets">
+                  <label for="reward-item-search">发放内容</label>
+                  <div class="quick-chips">
+                    <button id="reward-reuse-last-button" class="chip-button" type="button" hidden>复用上次发放</button>
+                    <button id="reward-save-preset-button" class="chip-button" type="button">存为常用包</button>
+                  </div>
+                </div>
+                <div id="reward-preset-chips" class="preset-bar" hidden></div>
+                <div id="reward-item-catalog" class="catalog-browser">
+                  <div class="catalog-search">
+                    <input id="reward-item-search" type="search" placeholder="留空可浏览，也可输入中文名或编号" autocomplete="off" enterkeyhint="search" aria-controls="reward-item-results" aria-expanded="true">
+                    <button id="reward-item-search-button" class="button button-quiet" type="button">浏览</button>
+                  </div>
+                  <details class="catalog-extra" open>
+                    <summary>筛选与编号添加</summary>
+                    <div class="catalog-extra-body">
+                      <div class="direct-add-bar" role="group" aria-label="按编号直加道具">
+                        <span class="field-hint">编号直加：</span>
+                        <input id="reward-direct-id" type="number" min="1" step="1" inputmode="numeric" placeholder="道具 / 角色 / 装备 ID">
+                        <input id="reward-direct-count" type="number" min="1" step="1" inputmode="numeric" value="1" aria-label="直加数量">
+                        <button id="reward-direct-add-button" class="button button-quiet button-small" type="button">加入清单</button>
+                      </div>
+                      <div id="reward-item-categories" class="catalog-categories" role="tablist" aria-label="奖励分类"></div>
+                      <div id="reward-item-facets" class="catalog-facets"></div>
+                    </div>
+                  </details>
+                  <div class="catalog-browser-results">
+                    <div class="catalog-browser-heading">
+                      <span id="reward-item-browser-status" class="muted-text">等待读取目录</span>
+                    </div>
+                    <div id="reward-item-results" class="catalog-results" role="region" tabindex="-1" aria-label="奖励目录结果" aria-live="polite" aria-expanded="true"></div>
+                    <div class="catalog-pagination">
+                      <button id="reward-item-prev" class="button button-quiet button-small" type="button" data-page-step="previous" aria-label="上一页" disabled><span>上一页</span></button>
+                      <span id="reward-item-page-status" class="muted-text">第 1 页</span>
+                      <button id="reward-item-next" class="button button-quiet button-small" type="button" data-page-step="next" aria-label="下一页" disabled><span>下一页</span></button>
+                      <button id="reward-item-review-button" class="button button-quiet button-small catalog-mobile-control catalog-toolbar-action" type="button" aria-controls="reward-item-review" disabled>已选 0</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="reward-item-review" class="catalog-selection" role="group" tabindex="-1" aria-label="已选奖励">
+                  <button id="reward-item-continue" class="button button-quiet button-small catalog-mobile-control catalog-continue-button" type="button">继续选物品</button>
+                  <div id="reward-items-selected" class="selected-items"></div>
+                </div>
+              </div>
+
+              <div class="field-span-2">
+                <div class="label-with-presets">
+                  <label for="reward-reason">发奖原因</label>
+                  <div class="quick-chips" role="group" aria-label="常用发奖原因">
+                    <button class="chip-button" type="button" data-fill-target="reward-reason" data-fill-value="测试发奖">测试发奖</button>
+                    <button class="chip-button" type="button" data-fill-target="reward-reason" data-fill-value="开发调试">开发调试</button>
+                    <button class="chip-button" type="button" data-fill-target="reward-reason" data-fill-value="问题补偿">问题补偿</button>
+                    <button class="chip-button" type="button" data-fill-target="reward-reason" data-fill-value="活动补发">活动补发</button>
+                  </div>
+                </div>
+                <textarea id="reward-reason" rows="3" maxlength="500" placeholder="写明本次发奖依据或事故单号" required></textarea>
+              </div>
+
+              <div class="form-actions field-span-2">
+                <p id="reward-feedback" class="feedback form-feedback" role="status" aria-live="polite" hidden></p>
+                <button id="reward-submit-button" class="button button-primary" type="submit" disabled>发放奖励</button>
+              </div>
+              <div id="reward-pending" class="pending-request field-span-2" hidden>
+                <span id="reward-pending-text"></span>
+                <button id="retry-reward-button" class="button button-quiet" type="button">重试上次请求</button>
+              </div>
+            </form>
+          </section>
+        </section>
+
+        <section class="page-panel" data-page-panel="equip-grant" aria-labelledby="equip-grant-heading" hidden>
+          <h2 id="equip-grant-heading" class="sr-only">装备发放</h2>
+
+          <section class="panel equip-target-panel" aria-labelledby="equip-target-heading">
+            <div class="equip-target-bar">
+              <div class="equip-target-info">
+                <span class="eyebrow">目标玩家</span>
+                <div class="equip-target-row">
+                  <h3 id="equip-target-heading">收件玩家</h3>
+                  <span id="equip-target-chip" class="target-chip">尚未选择玩家</span>
+                </div>
+              </div>
+              <form id="equip-player-search-form" class="equip-player-search" role="search" novalidate>
+                <label class="sr-only" for="equip-player-query">搜索并切换玩家 UID 或昵称</label>
+                <input id="equip-player-query" type="search" placeholder="输入 UID 或昵称切换玩家" autocomplete="off">
+                <button id="equip-player-search-button" class="button button-quiet button-small" type="submit">切换查找</button>
+              </form>
+            </div>
+            <div id="equip-player-results" class="equip-player-chips" aria-live="polite"></div>
+          </section>
+
+          <div class="equip-grant-layout">
+            <section class="panel equip-catalog-panel" aria-labelledby="equip-catalog-heading">
+              <div class="panel-heading compact">
+                <div>
+                  <h2 id="equip-catalog-heading">独立装备库</h2>
+                  <p id="equip-catalog-status" class="muted-text">等待加载装备配表…</p>
+                </div>
+                <div class="section-actions">
+                  <button id="equip-jump-form-btn" class="button button-quiet button-small mobile-only-control catalog-toolbar-action" type="button">去定制</button>
+                  <button id="equip-template-reset" class="button button-quiet button-small" type="button">清空筛选</button>
+                </div>
+              </div>
+
+              <div class="equip-filter-stack">
+                <div class="catalog-search">
+                  <label class="sr-only" for="equip-template-search">搜索具体装备名、套装名或 ID</label>
+                  <input id="equip-template-search" type="search" placeholder="搜索具体装备名 / 套装名 / showId / 模板 ID…" autocomplete="off">
+                </div>
+                <div id="equip-slot-pills" class="equip-slot-pills" role="group" aria-label="按装备部位筛选"></div>
+                <div class="equip-facet-grid">
+                  <label class="catalog-facet-field" for="equip-star-filter">
+                    <span>星级</span>
+                    <select id="equip-star-filter">
+                      <option value="">全部星级</option>
+                    </select>
+                  </label>
+                  <label class="catalog-facet-field" for="equip-quality-filter">
+                    <span>品质</span>
+                    <select id="equip-quality-filter">
+                      <option value="">全部品质</option>
+                    </select>
+                  </label>
+                  <label class="catalog-facet-field" for="equip-suit-filter">
+                    <span>套装</span>
+                    <select id="equip-suit-filter">
+                      <option value="">全部套装</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="equip-template-scroll">
+                <div id="equip-template-results" class="equip-template-list" role="region" aria-label="独立装备列表" aria-live="polite"></div>
+              </div>
+              <div class="catalog-pagination">
+                <button id="equip-template-prev" class="button button-quiet button-small" type="button" data-page-step="previous" aria-label="上一页" disabled><span>上一页</span></button>
+                <span id="equip-template-page-status" class="muted-text">第 1 页</span>
+                <button id="equip-template-next" class="button button-quiet button-small" type="button" data-page-step="next" aria-label="下一页" disabled><span>下一页</span></button>
+              </div>
+            </section>
+
+            <div class="equip-editor-column">
+              <section class="panel equip-preview-panel" aria-labelledby="equip-preview-heading">
+                <div class="panel-heading compact">
+                  <div>
+                    <h2 id="equip-preview-heading">实时装备属性预览</h2>
+                    <p>展示与游戏内装备详情面板一致的数值口径。</p>
+                  </div>
+                </div>
+
+                <div id="equip-preview-empty" class="empty-state compact">请从左侧选择一件具体装备以开始定制。</div>
+
+                <article id="equip-preview-card" class="equip-preview-card" hidden>
+                  <div class="equip-preview-hero">
+                    <div id="equip-preview-icon" class="equip-preview-icon-wrap"></div>
+                    <div class="equip-preview-hero-body">
+                      <div class="equip-preview-head">
+                        <div class="equip-preview-badges">
+                          <span id="equip-preview-quality" class="equip-quality-badge">—</span>
+                          <span id="equip-preview-stars" class="equip-stars-badge">—</span>
+                          <span id="equip-preview-level" class="equip-level-badge mono">+0</span>
+                          <span id="equip-preview-lock-tag" class="equip-lock-tag" hidden>已锁定</span>
+                        </div>
+                        <code id="equip-preview-id" class="catalog-id-badge mono">#—</code>
+                      </div>
+                      <h3 id="equip-preview-name" class="equip-preview-title">—</h3>
+                      <p id="equip-preview-meta" class="equip-preview-meta">—</p>
+                    </div>
+                  </div>
+                  <div id="equip-preview-suit" class="equip-preview-suit">—</div>
+                  <div class="equip-preview-main">
+                    <span id="equip-preview-main-name">—</span>
+                    <strong id="equip-preview-main-value" class="mono">—</strong>
+                  </div>
+                  <div id="equip-preview-subs" class="equip-preview-subs"></div>
+                </article>
+              </section>
+
+              <section class="panel equip-form-panel" aria-labelledby="equip-form-heading">
+                <div class="panel-heading compact">
+                  <div>
+                    <h2 id="equip-form-heading" tabindex="-1">装备参数定制</h2>
+                    <p id="equip-selected-summary" class="muted-text">尚未选择具体装备</p>
+                  </div>
+                  <button id="equip-jump-catalog-btn" class="button button-quiet button-small mobile-only-control" type="button">返回装备列表</button>
+                </div>
+
+                <form id="equip-grant-form" class="equip-form" novalidate>
+                  <div id="equip-suit-field" class="equip-form-block" hidden>
+                    <label for="equip-suit-select">所属套装系列（可快捷切换同模板其他套装）</label>
+                    <select id="equip-suit-select"></select>
+                  </div>
+
+                  <div class="equip-basic-grid">
+                    <div class="equip-level-control">
+                      <div class="label-with-presets">
+                        <label for="equip-level-input">强化等级 (+0 ~ +15)</label>
+                        <div class="quick-chips" role="group" aria-label="快捷强化等级">
+                          <button class="chip-button" type="button" data-equip-level="0">+0</button>
+                          <button class="chip-button" type="button" data-equip-level="3">+3</button>
+                          <button class="chip-button" type="button" data-equip-level="6">+6</button>
+                          <button class="chip-button" type="button" data-equip-level="10">+10</button>
+                          <button class="chip-button" type="button" data-equip-level="12">+12</button>
+                          <button class="chip-button" type="button" data-equip-level="15">+15</button>
+                        </div>
+                      </div>
+                      <div class="equip-slider-row">
+                        <input id="equip-level-range" type="range" min="0" max="15" step="1" value="0" aria-label="强化等级滑块">
+                        <input id="equip-level-input" type="number" min="0" max="15" step="1" value="0" inputmode="numeric">
+                      </div>
+                    </div>
+
+                    <div>
+                      <label for="equip-count-input">发放数量 (1 ~ 20)</label>
+                      <input id="equip-count-input" type="number" min="1" max="20" step="1" value="1" inputmode="numeric">
+                      <span class="field-hint">每件生成独立 EquipUID</span>
+                    </div>
+
+                    <div class="equip-lock-option">
+                      <label class="equip-checkbox-label" for="equip-locked-checkbox">
+                        <input id="equip-locked-checkbox" type="checkbox">
+                        <span>
+                          <strong>默认锁定 (isLock)</strong>
+                          <small>防止玩家误分解</small>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="equip-form-block">
+                    <div class="equip-block-head">
+                      <label class="equip-checkbox-label" for="equip-main-auto">
+                        <input id="equip-main-auto" type="checkbox" checked>
+                        <span><strong>按配表自动计算主属性</strong></span>
+                      </label>
+                      <span id="equip-main-hint" class="field-hint">按部位配表与强化等级自动计算</span>
+                    </div>
+
+                    <div id="equip-main-custom-fields" class="equip-main-grid">
+                      <div>
+                        <label for="equip-main-type">主属性类型</label>
+                        <select id="equip-main-type"></select>
+                      </div>
+                      <div>
+                        <div class="label-with-presets">
+                          <label for="equip-main-value">主属性数值</label>
+                          <button id="equip-main-fill-std" class="chip-button" type="button">填入标准值</button>
+                        </div>
+                        <div class="equip-value-input-wrap">
+                          <input id="equip-main-value" type="number" step="0.1" min="0.1" inputmode="decimal" placeholder="自动或输入展示值">
+                          <span id="equip-main-unit" class="equip-unit-badge">—</span>
+                        </div>
+                        <span id="equip-main-raw-hint" class="field-hint mono">—</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="equip-form-block">
+                    <div class="equip-block-head">
+                      <div>
+                        <strong>副属性词条数 (0 ~ 4 条)</strong>
+                        <span class="field-hint">支持按词条数高 roll 生成或完全手工定制数值</span>
+                      </div>
+                      <div id="equip-sub-count-group" class="equip-subcount-pills" role="group" aria-label="选择副词条数量">
+                        <button class="chip-button" type="button" data-sub-count="0">0 条</button>
+                        <button class="chip-button" type="button" data-sub-count="1">1 条</button>
+                        <button class="chip-button" type="button" data-sub-count="2">2 条</button>
+                        <button class="chip-button" type="button" data-sub-count="3">3 条</button>
+                        <button class="chip-button is-active" type="button" data-sub-count="4">4 条</button>
+                      </div>
+                    </div>
+
+                    <div class="equip-preset-actions">
+                      <button id="equip-sub-roll-high" class="button button-quiet button-small" type="button">随机生成高 roll</button>
+                      <button id="equip-preset-dps" class="chip-button" type="button">极品输出 4 词条</button>
+                      <button id="equip-preset-speed" class="chip-button" type="button">极品高速 4 词条</button>
+                      <button id="equip-preset-tank" class="chip-button" type="button">极品坦度 4 词条</button>
+                    </div>
+
+                    <div id="equip-sub-rows" class="equip-sub-rows"></div>
+                    <p id="equip-sub-validation-hint" class="feedback" role="status" aria-live="polite" hidden></p>
+                  </div>
+
+                  <div class="equip-form-block">
+                    <div class="label-with-presets">
+                      <label for="equip-reason">发装原因</label>
+                      <div class="quick-chips" role="group" aria-label="常用发装原因">
+                        <button class="chip-button" type="button" data-fill-target="equip-reason" data-fill-value="测试配装">测试配装</button>
+                        <button class="chip-button" type="button" data-fill-target="equip-reason" data-fill-value="开发调试">开发调试</button>
+                        <button class="chip-button" type="button" data-fill-target="equip-reason" data-fill-value="问题补偿">问题补偿</button>
+                        <button class="chip-button" type="button" data-fill-target="equip-reason" data-fill-value="毕业测试装">毕业测试装</button>
+                      </div>
+                    </div>
+                    <input id="equip-reason" type="text" maxlength="256" autocomplete="off" placeholder="写明本次定制发装依据" required>
+                  </div>
+
+                  <div class="form-actions">
+                    <p id="equip-feedback" class="feedback form-feedback" role="status" aria-live="polite" hidden></p>
+                    <button id="equip-submit-button" class="button button-primary" type="submit" disabled>发放定制装备</button>
+                  </div>
+                  <div id="equip-pending" class="pending-request" hidden>
+                    <span id="equip-pending-text"></span>
+                    <button id="retry-equip-button" class="button button-quiet" type="button">重试上次请求</button>
+                  </div>
+                </form>
+
+                <div id="equip-result-card" class="equip-result-card" hidden>
+                  <div class="equip-result-head">
+                    <strong>发放回执</strong>
+                    <span id="equip-result-summary" class="muted-text"></span>
+                  </div>
+                  <div id="equip-result-list" class="equip-result-list"></div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="page-panel" data-page-panel="mail" aria-labelledby="mail-heading" hidden>
+          <h2 id="mail-heading" class="sr-only">邮件与补偿</h2>
+
+          <section class="panel">
+            <div class="mail-catalog-shortcut">
+              <button id="mail-jump-catalog-button" class="button button-quiet button-small" type="button" aria-controls="mail-item-catalog">选附件</button>
+            </div>
+            <form id="mail-form" class="form-grid" novalidate>
+              <fieldset class="field-span-2 target-switch">
+                <legend>发送范围</legend>
+                <label class="radio-card">
+                  <input id="mail-target-single" name="mail-target" type="radio" value="single" checked>
+                  <span><strong>单人玩家</strong><small>向指定 UID 发送</small></span>
+                </label>
+                <label class="radio-card">
+                  <input id="mail-target-all" name="mail-target" type="radio" value="all">
+                  <span><strong>全服补偿</strong><small>需二次确认，影响全部玩家</small></span>
+                </label>
+              </fieldset>
+
+              <div id="mail-uid-field">
+                <div class="label-with-presets">
+                  <label for="mail-uid">目标 UID</label>
+                  <button id="mail-fill-selected-uid" class="chip-button" type="button" hidden>填入当前玩家</button>
+                </div>
+                <input id="mail-uid" type="number" min="1" max="2147483647" step="1" inputmode="numeric" placeholder="输入玩家 UID">
+              </div>
+
+              <div>
+                <label for="mail-expires-days">有效期（天）</label>
+                <input id="mail-expires-days" type="number" min="1" step="1" inputmode="numeric" value="30" required>
+                <span class="field-hint">邮件在指定天数后过期，默认 30 天。</span>
+              </div>
+
+              <div class="field-span-2">
+                <label for="mail-title">邮件标题</label>
+                <input id="mail-title" type="text" maxlength="100" autocomplete="off" placeholder="例如：维护补偿" required>
+              </div>
+
+              <div class="field-span-2">
+                <label for="mail-body">邮件正文</label>
+                <textarea id="mail-body" rows="5" maxlength="4000" placeholder="写明补偿内容与说明" required></textarea>
+              </div>
+
+              <div class="field-span-2">
+                <div class="label-with-presets">
+                  <label for="mail-item-search">附件道具</label>
+                  <button id="mail-save-preset-button" class="chip-button" type="button">存为常用包</button>
+                </div>
+                <div id="mail-preset-chips" class="preset-bar" hidden></div>
+                <div id="mail-item-catalog" class="catalog-browser" role="group" tabindex="-1" aria-label="邮件附件目录">
+                  <div class="catalog-search">
+                    <input id="mail-item-search" type="search" placeholder="留空可浏览，也可输入中文名或编号" autocomplete="off" enterkeyhint="search" aria-controls="mail-item-results" aria-expanded="true">
+                    <button id="mail-item-search-button" class="button button-quiet" type="button">浏览</button>
+                  </div>
+                  <details class="catalog-extra" open>
+                    <summary>筛选与编号添加</summary>
+                    <div class="catalog-extra-body">
+                      <div class="direct-add-bar" role="group" aria-label="按编号直加附件">
+                        <span class="field-hint">编号直加：</span>
+                        <input id="mail-direct-id" type="number" min="1" step="1" inputmode="numeric" placeholder="附件道具 ID">
+                        <input id="mail-direct-count" type="number" min="1" step="1" inputmode="numeric" value="1" aria-label="直加数量">
+                        <button id="mail-direct-add-button" class="button button-quiet button-small" type="button">加入附件</button>
+                      </div>
+                      <div id="mail-item-categories" class="catalog-categories" role="tablist" aria-label="邮件附件分类"></div>
+                      <div id="mail-item-facets" class="catalog-facets"></div>
+                    </div>
+                  </details>
+                  <div class="catalog-browser-results">
+                    <div class="catalog-browser-heading">
+                      <span id="mail-item-browser-status" class="muted-text">等待读取目录</span>
+                    </div>
+                    <div id="mail-item-results" class="catalog-results" role="region" tabindex="-1" aria-label="邮件附件目录结果" aria-live="polite" aria-expanded="true"></div>
+                    <div class="catalog-pagination">
+                      <button id="mail-item-prev" class="button button-quiet button-small" type="button" data-page-step="previous" aria-label="上一页" disabled><span>上一页</span></button>
+                      <span id="mail-item-page-status" class="muted-text">第 1 页</span>
+                      <button id="mail-item-next" class="button button-quiet button-small" type="button" data-page-step="next" aria-label="下一页" disabled><span>下一页</span></button>
+                      <button id="mail-item-review-button" class="button button-quiet button-small catalog-mobile-control catalog-toolbar-action" type="button" aria-controls="mail-item-review" disabled>已选 0</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="mail-item-review" class="catalog-selection" role="group" tabindex="-1" aria-label="已选附件">
+                  <button id="mail-item-continue" class="button button-quiet button-small catalog-mobile-control catalog-continue-button" type="button">继续选物品</button>
+                  <div id="mail-items-selected" class="selected-items"></div>
+                </div>
+              </div>
+
+              <div class="field-span-2">
+                <div class="label-with-presets">
+                  <label for="mail-reason">操作原因</label>
+                  <div class="quick-chips" role="group" aria-label="常用操作原因">
+                    <button class="chip-button" type="button" data-fill-target="mail-reason" data-fill-value="维护补偿">维护补偿</button>
+                    <button class="chip-button" type="button" data-fill-target="mail-reason" data-fill-value="问题补偿">问题补偿</button>
+                    <button class="chip-button" type="button" data-fill-target="mail-reason" data-fill-value="测试发信">测试发信</button>
+                    <button class="chip-button" type="button" data-fill-target="mail-reason" data-fill-value="活动奖励">活动奖励</button>
+                  </div>
+                </div>
+                <input id="mail-reason" type="text" maxlength="500" autocomplete="off" placeholder="写明补偿依据或事故单号" required>
+              </div>
+
+              <div class="form-actions field-span-2">
+                <p id="mail-feedback" class="feedback form-feedback" role="status" aria-live="polite" hidden></p>
+                <button id="mail-submit-button" class="button button-primary" type="submit">准备发送</button>
+              </div>
+              <div id="mail-pending" class="pending-request field-span-2" hidden>
+                <span id="mail-pending-text"></span>
+                <button id="retry-mail-button" class="button button-quiet" type="button">重试上次请求</button>
+              </div>
+            </form>
+          </section>
+        </section>
+
+        <section class="page-panel" data-page-panel="operations" aria-labelledby="operations-heading" hidden>
+          <h2 id="operations-heading" class="sr-only">卡池与活动</h2>
+
+          <div class="compact-strip operations-status-strip">
+            <div class="runtime-meta-pills">
+              <span id="operations-authority-state" class="status-pill status-neutral">等待读取</span>
+              <span class="meta-pill">服务端时钟（北京）<strong id="operations-server-clock" class="mono">—</strong></span>
+            </div>
+            <div class="section-actions operations-refresh">
+              <span id="operations-updated" class="muted-text">尚未读取</span>
+              <button id="close-all-pools-button" class="button button-danger button-small" type="button">一键关闭全部卡池</button>
+              <button id="refresh-operations-button" class="button button-quiet button-small" type="button">刷新排期</button>
+            </div>
+          </div>
+
+          <p id="operations-feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+
+          <section class="panel operations-panel" aria-label="运营开关控制台">
+            <div class="operations-toolbar">
+              <div class="operations-view-switch" role="tablist" aria-label="运营对象">
+                <button id="operations-view-pools" class="operations-view-button is-active" type="button" role="tab" aria-selected="true" aria-controls="operations-list-panel" data-operations-view="pools">
+                  <span>卡池</span>
+                  <strong id="pools-count">0</strong>
+                </button>
+                <button id="operations-view-activities" class="operations-view-button" type="button" role="tab" aria-selected="false" aria-controls="operations-list-panel" data-operations-view="activities">
+                  <span>活动</span>
+                  <strong id="activities-count">0</strong>
+                </button>
+                <button id="operations-view-worldBosses" class="operations-view-button" type="button" role="tab" aria-selected="false" aria-controls="operations-list-panel" data-operations-view="worldBosses">
+                  <span>总力挑战</span>
+                  <strong id="worldbosses-count">0</strong>
+                </button>
+                <button id="operations-view-fleetPlan" class="operations-view-button" type="button" role="tab" aria-selected="false" aria-controls="fleetplan-console" data-operations-view="fleetPlan">
+                  <span>舰队计划与补给</span>
+                  <strong id="fleetplan-count">0</strong>
+                </button>
+              </div>
+
+              <div class="operations-match-bar" aria-live="polite">
+                <span id="operations-match-count">共 0 项</span>
+                <span id="operations-filter-summary" class="muted-text">全部状态</span>
+              </div>
+
+              <div id="operations-status-pills" class="operations-status-pills" role="group" aria-label="按有效状态快速筛选"></div>
+
+              <div class="operations-filters">
+                <label class="operations-filter operations-search-filter" for="operations-search">
+                  <span>搜索</span>
+                  <input id="operations-search" type="search" placeholder="名称、ID 或 UP 角色名" autocomplete="off">
+                </label>
+                <label class="operations-filter" for="operations-status-filter">
+                  <span>有效状态</span>
+                  <select id="operations-status-filter">
+                    <option value="all">全部状态</option>
+                    <option value="open">当前开放</option>
+                    <option value="upcoming">未来开始</option>
+                    <option value="ended">已结束</option>
+                    <option value="disabled">GM 已关闭</option>
+                    <option value="inconsistent">待核对</option>
+                  </select>
+                </label>
+                <label class="operations-filter" for="operations-sort">
+                  <span>排序</span>
+                  <select id="operations-sort">
+                    <option value="status">开放优先（推荐）</option>
+                    <option value="id">按 ID 升序</option>
+                    <option value="end">按结束时间最近</option>
+                  </select>
+                </label>
+                <button id="operations-clear-filters" class="button button-quiet operations-clear" type="button">清空筛选</button>
+              </div>
+            </div>
+
+            <div id="worldboss-active-banner" class="worldboss-active-banner" hidden>
+              <div class="worldboss-active-meta">
+                <span id="worldboss-active-badge" class="status-pill status-neutral">默认自动轮换</span>
+                <span class="meta-pill">当前赛季 <strong id="worldboss-active-season" class="mono">—</strong></span>
+                <span class="meta-pill">当前 Boss <strong id="worldboss-active-boss" class="mono">—</strong></span>
+                <span class="meta-pill">生效窗口 <strong id="worldboss-active-window" class="mono">—</strong></span>
+              </div>
+              <div class="worldboss-active-actions">
+                <button id="worldboss-restore-auto-button" class="button button-quiet button-small" type="button">恢复默认自动轮换</button>
+              </div>
+            </div>
+
+            <div id="operations-list-panel" role="tabpanel" aria-labelledby="operations-view-pools">
+              <div class="table-scroll operations-table-scroll" tabindex="0" aria-label="卡池与活动 GM 排期表">
+                <table class="wide-table operations-table">
+                  <thead id="operations-table-head"></thead>
+                  <tbody id="operations-body"></tbody>
+                </table>
+              </div>
+              <div id="operations-empty" class="empty-state">暂无符合筛选条件的项目。</div>
+            </div>
+
+            <div id="fleetplan-console" class="fleetplan-console" role="tabpanel" aria-labelledby="operations-view-fleetPlan" hidden>
+              <div class="worldboss-active-banner fleetplan-active-banner">
+                <div class="worldboss-active-meta">
+                  <span id="fleetplan-plan-badge" class="status-pill status-neutral">等待读取</span>
+                  <span class="meta-pill">当前舰队计划 <strong id="fleetplan-active-plan" class="mono">—</strong></span>
+                  <span class="meta-pill">计划奖励货币 <strong id="fleetplan-active-reward" class="mono">—</strong></span>
+                  <span class="meta-pill">生效窗口 <strong id="fleetplan-active-window" class="mono">—</strong></span>
+                </div>
+                <div class="worldboss-active-meta">
+                  <span id="fleetplan-supply-badge" class="status-pill status-neutral">自动跟随</span>
+                  <span class="meta-pill">限时补给(63000021) <strong id="fleetplan-active-supply" class="mono">—</strong></span>
+                  <span id="fleetplan-match-badge" class="status-pill status-neutral">待核对</span>
+                </div>
+                <div class="worldboss-active-actions">
+                  <button id="fleetplan-sync-supply-button" class="button button-primary button-small" type="button">补给同步为自动跟随</button>
+                  <button id="fleetplan-restore-auto-button" class="button button-quiet button-small" type="button">全部恢复默认</button>
+                  <button id="fleetplan-close-plan-button" class="button button-danger button-small" type="button">关闭舰队计划</button>
+                </div>
+              </div>
+
+              <p id="fleetplan-warning-banner" class="feedback feedback-warn" role="alert" hidden></p>
+
+              <div class="fleetplan-section">
+                <div class="fleetplan-section-head">
+                  <div>
+                    <h3>限时补给商店（63000021）期数选择</h3>
+                    <p class="muted-text">支持设为“自动跟随当前舰队计划奖励货币”，或独立切换至 1703–1710 任意一期限时补给货架（3004 实时推送在线玩家）。</p>
+                  </div>
+                  <div class="fleetplan-supply-controls">
+                    <label class="fleetplan-inline-field" for="fleetplan-supply-select">
+                      <span>补给期数</span>
+                      <select id="fleetplan-supply-select"></select>
+                    </label>
+                    <button id="fleetplan-supply-apply-button" class="button button-primary button-small" type="button">保存限时补给设置</button>
+                  </div>
+                </div>
+                <div id="fleetplan-supply-grid" class="fleetplan-supply-grid"></div>
+              </div>
+
+              <div class="fleetplan-section">
+                <div class="fleetplan-section-head">
+                  <div>
+                    <h3>舰队计划期数（27 期）</h3>
+                    <p class="muted-text">选择要开放的舰队计划期数（可留空时间直接立即长期开放；310000 实时推送在线玩家）。历史期 20221001–20231017 在原表中共用 7011–7013 档位，等级奖励实际产出 1709。</p>
+                  </div>
+                  <div class="fleetplan-plan-controls">
+                    <label class="fleetplan-inline-field" for="fleetplan-start-input">
+                      <span>开始（北京，可选）</span>
+                      <input id="fleetplan-start-input" type="datetime-local" step="1">
+                    </label>
+                    <label class="fleetplan-inline-field" for="fleetplan-end-input">
+                      <span>结束（北京，可选）</span>
+                      <input id="fleetplan-end-input" type="datetime-local" step="1">
+                    </label>
+                    <label class="fleetplan-checkbox-field" for="fleetplan-sync-on-switch">
+                      <input id="fleetplan-sync-on-switch" type="checkbox" checked>
+                      <span>切期时限时补给自动跟随</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="fleetplan-filter-bar">
+                  <label class="operations-filter operations-search-filter" for="fleetplan-search-input">
+                    <span>筛选期数</span>
+                    <input id="fleetplan-search-input" type="search" placeholder="期数 ID、特别奖励名、货币 ID（如 1709 / 1710）" autocomplete="off">
+                  </label>
+                  <label class="operations-filter" for="fleetplan-tier-filter">
+                    <span>奖励货币档</span>
+                    <select id="fleetplan-tier-filter">
+                      <option value="all">全部 27 期</option>
+                      <option value="matched">顶栏与奖励完全一致（20231018–20231026）</option>
+                      <option value="1709">产出 1709 计划资料η（7011–7013）</option>
+                      <option value="1710">产出 1710 计划资料θ（7014–7016）</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="table-scroll operations-table-scroll" tabindex="0" aria-label="舰队计划期数表">
+                  <table class="wide-table operations-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">期数 / 主题</th>
+                        <th scope="col">档位 ID</th>
+                        <th scope="col">等级实际发奖货币</th>
+                        <th scope="col">客户端顶栏货币</th>
+                        <th scope="col">状态</th>
+                        <th scope="col">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fleetplan-plans-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="page-panel" data-page-panel="events" aria-labelledby="events-heading" hidden>
+          <h2 id="events-heading" class="sr-only">日志与审计</h2>
+
+          <div class="compact-strip events-status-strip">
+            <div id="event-level-pills" class="event-level-pills" role="group" aria-label="日志级别快捷筛选">
+              <button class="status-filter-pill is-active" type="button" data-event-level="">全部级别</button>
+              <button class="status-filter-pill" type="button" data-event-level="debug">DEBUG</button>
+              <button class="status-filter-pill" type="button" data-event-level="info">INFO</button>
+              <button class="status-filter-pill" type="button" data-event-level="warn">WARN</button>
+              <button class="status-filter-pill" type="button" data-event-level="error">ERROR</button>
+            </div>
+            <span id="event-connection-state" class="status-pill status-neutral status-with-dot">尚未连接</span>
+          </div>
+
+          <section class="panel filter-panel" aria-labelledby="event-filter-heading">
+            <div class="panel-heading compact">
+              <h2 id="event-filter-heading">精确筛选</h2>
+            </div>
+            <form id="event-filter-form" class="filter-grid" novalidate>
+              <div>
+                <label for="event-uid-filter">UID</label>
+                <input id="event-uid-filter" type="number" min="0" max="2147483647" step="1" inputmode="numeric" placeholder="全部（可点表中 UID 填入）">
+              </div>
+              <div>
+                <label for="event-cmd-filter">协议号</label>
+                <input id="event-cmd-filter" type="number" min="0" step="1" inputmode="numeric" placeholder="全部（可点表中协议号填入）">
+              </div>
+              <div>
+                <label for="event-level-filter">级别</label>
+                <input id="event-level-filter" type="text" list="event-level-options" autocomplete="off" spellcheck="false" placeholder="全部">
+                <datalist id="event-level-options">
+                  <option value="debug"></option>
+                  <option value="info"></option>
+                  <option value="warn"></option>
+                  <option value="error"></option>
+                </datalist>
+              </div>
+              <div>
+                <label for="event-keyword-filter">本地关键词</label>
+                <input id="event-keyword-filter" type="search" autocomplete="off" placeholder="即时过滤已收日志">
+              </div>
+              <div class="filter-actions">
+                <button id="event-filter-button" class="button button-primary" type="submit">应用筛选</button>
+                <button id="event-filter-clear" class="button button-quiet" type="button">清空</button>
+              </div>
+            </form>
+            <p id="events-feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+          </section>
+
+          <section class="panel event-panel" aria-labelledby="event-table-heading">
+            <div class="panel-heading">
+              <div>
+                <h2 id="event-table-heading">实时事件</h2>
+                <p>最多保留当前会话最近 500 条事件；点击任意行可展开完整内容与复制。</p>
+              </div>
+              <div class="event-toolbar-actions">
+                <span id="events-count" class="muted-text">0 条</span>
+                <button id="event-pause-button" class="button button-quiet button-small" type="button" aria-pressed="false">暂停滚动</button>
+                <button id="event-export-button" class="button button-quiet button-small" type="button">导出日志</button>
+                <button id="event-clear-button" class="button button-quiet button-small" type="button">清空显示</button>
+              </div>
+            </div>
+            <div class="table-scroll event-scroll" tabindex="0" aria-label="实时日志与审计表">
+              <table class="events-table">
+                <thead>
+                  <tr>
+                    <th scope="col">时间</th>
+                    <th scope="col">级别</th>
+                    <th scope="col">动作</th>
+                    <th scope="col">UID</th>
+                    <th scope="col">协议号</th>
+                    <th scope="col">内容</th>
+                  </tr>
+                </thead>
+                <tbody id="events-body"></tbody>
+              </table>
+            </div>
+            <div id="events-empty" class="empty-state">尚无实时事件。连接成功后，新事件会自动显示。</div>
+          </section>
+        </section>
+      </main>
+
+      <aside id="receipt-drawer" class="receipt-drawer is-collapsed" aria-label="接口执行回执流">
+        <div id="receipt-drawer-header" class="receipt-drawer-header">
+          <div class="receipt-drawer-title">
+            <strong>执行回执流</strong>
+            <span id="receipt-count" class="muted-text mono">0 条</span>
+          </div>
+          <div class="receipt-drawer-actions">
+            <button id="receipt-clear-button" class="button button-quiet button-xs" type="button">清空</button>
+            <button id="receipt-close-button" class="button button-quiet button-xs" type="button">收起</button>
+          </div>
+        </div>
+        <div id="receipt-list" class="receipt-list">
+          <div id="receipt-empty" class="receipt-empty">尚未记录接口请求。每次发奖、改排期或查询均会记录状态码、耗时与可复制回执。</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <dialog id="operation-schedule-dialog" class="confirm-dialog operation-schedule-dialog" aria-labelledby="operation-schedule-dialog-title">
+    <form id="operation-schedule-form" class="dialog-content" method="dialog" novalidate>
+      <p class="eyebrow">GM 排期</p>
+      <h2 id="operation-schedule-dialog-title">设置卡池排期</h2>
+      <p id="operation-schedule-target" class="dialog-warning"></p>
+
+      <label class="operation-enable-option" for="operation-schedule-enabled">
+        <input id="operation-schedule-enabled" type="checkbox">
+        <span>
+          <strong>启用此排期</strong>
+          <small>停用后保留开始和结束时间，但不会按该排期开放。</small>
+        </span>
+      </label>
+
+      <div class="operation-schedule-fields">
+        <div>
+          <label for="operation-schedule-start">开始时间（北京时间）</label>
+          <input id="operation-schedule-start" type="datetime-local" step="1" min="1970-01-01T08:00:00" max="2038-01-19T11:14:07">
+          <span class="field-hint">留空表示立即开始。</span>
+        </div>
+        <div>
+          <label for="operation-schedule-end">结束时间（北京时间）</label>
+          <input id="operation-schedule-end" type="datetime-local" step="1" min="1970-01-01T08:00:00" max="2038-01-19T11:14:07">
+          <span class="field-hint">留空表示不限结束，最晚可设置至北京时间2038年1月19日11:14:07。</span>
+        </div>
+      </div>
+
+      <div class="schedule-duration-presets" role="group" aria-label="快捷排期时长">
+        <span class="field-hint">快捷填时：</span>
+        <button class="chip-button" type="button" data-schedule-preset="now">立即开始</button>
+        <button class="chip-button" type="button" data-schedule-preset="3d">从现在 +3 天</button>
+        <button class="chip-button" type="button" data-schedule-preset="7d">从现在 +7 天</button>
+        <button class="chip-button" type="button" data-schedule-preset="14d">从现在 +14 天</button>
+        <button class="chip-button" type="button" data-schedule-preset="30d">从现在 +30 天</button>
+      </div>
+
+      <div>
+        <label for="operation-schedule-reason">操作备注（可选）</label>
+        <input id="operation-schedule-reason" type="text" autocomplete="off" placeholder="例如：周末活动延后下线">
+        <span id="operation-schedule-reason-meta" class="field-hint">0/256 UTF-8 字节</span>
+      </div>
+
+      <p id="operation-schedule-feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+      <div id="operation-schedule-quick-actions" class="operation-dialog-quick-actions">
+        <button id="operation-schedule-open-forever" class="button button-quiet" type="button">常开（清空双边界）</button>
+        <button id="operation-schedule-disable" class="button button-quiet" type="button">关闭（保留当前时间）</button>
+      </div>
+      <div class="dialog-actions">
+        <button id="operation-schedule-cancel" class="button button-quiet" type="button">取消</button>
+        <button id="operation-schedule-save" class="button button-primary" type="button">保存排期</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="all-mail-dialog" class="confirm-dialog" aria-labelledby="all-mail-dialog-title">
+    <form id="all-mail-dialog-form" method="dialog" class="dialog-content">
+      <p class="eyebrow danger-text">高风险操作</p>
+      <h2 id="all-mail-dialog-title">确认全服发信</h2>
+      <p class="dialog-warning">此操作会向全部玩家发送邮件。请核对标题、正文和附件，并输入确认词。</p>
+      <dl class="confirm-summary">
+        <div><dt>邮件标题</dt><dd id="confirm-mail-title">—</dd></div>
+        <div><dt>附件数量</dt><dd id="confirm-mail-items">—</dd></div>
+        <div><dt>有效期</dt><dd id="confirm-mail-expires">—</dd></div>
+        <div><dt>操作原因</dt><dd id="confirm-mail-reason">—</dd></div>
+      </dl>
+      <label for="all-mail-confirm-input">输入 <code>全服发信</code> 以继续</label>
+      <input id="all-mail-confirm-input" type="text" autocomplete="off" spellcheck="false" enterkeyhint="done">
+      <p id="all-mail-confirm-feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+      <div class="dialog-actions">
+        <button id="all-mail-cancel-button" class="button button-quiet" type="button">取消</button>
+        <button id="all-mail-confirm-button" class="button button-danger" type="button" disabled>确认全服发送</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="preset-save-dialog" class="confirm-dialog preset-save-dialog" aria-labelledby="preset-save-dialog-title">
+    <form id="preset-save-form" class="dialog-content" method="dialog" novalidate>
+      <p class="eyebrow">常用包预设</p>
+      <h2 id="preset-save-dialog-title">存为常用包</h2>
+      <p id="preset-save-note" class="preset-dialog-note">仅保存在当前浏览器，最多保存 8 组；输入已有名称可覆盖。</p>
+      <div class="preset-preview-section">
+        <div class="preset-preview-header">
+          <span>将要保存的条目</span>
+          <span id="preset-save-count" class="muted-text mono">0 项</span>
+        </div>
+        <ul id="preset-save-summary" class="preset-preview-list" aria-label="将要保存的条目预览"></ul>
+      </div>
+      <div class="preset-name-field">
+        <label for="preset-save-name-input">常用包名称</label>
+        <input id="preset-save-name-input" type="text" maxlength="24" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="例如：测试启动包（最多 24 字）" required>
+      </div>
+      <p id="preset-save-feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+      <div class="dialog-actions">
+        <button id="preset-save-cancel" class="button button-quiet" type="button">取消</button>
+        <button id="preset-save-confirm" class="button button-primary" type="submit">保存常用包</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="save-transfer-dialog" class="confirm-dialog save-transfer-dialog" aria-labelledby="save-transfer-dialog-title" aria-describedby="save-transfer-target" data-save-transfer-mode="export">
+    <div class="dialog-content save-transfer-dialog-body">
+      <div class="save-transfer-header">
+        <div class="save-transfer-heading">
+          <h2 id="save-transfer-dialog-title">存档迁移</h2>
+          <p id="save-transfer-target" class="muted-text mono">尚未选择玩家</p>
+        </div>
+        <button id="save-transfer-close-top" class="button button-quiet button-small" type="button" autofocus>关闭</button>
+      </div>
+
+      <div class="save-transfer-modes" role="group" aria-label="存档迁移方式">
+        <button class="button button-quiet" type="button" data-save-transfer-tab="export" aria-pressed="true" aria-controls="save-transfer-export-panel">导出存档</button>
+        <button class="button button-quiet" type="button" data-save-transfer-tab="import" aria-pressed="false" aria-controls="save-transfer-import-panel">导入存档</button>
+      </div>
+
+      <div id="save-transfer-content" class="save-transfer-grid">
+        <section id="save-transfer-export-panel" class="save-transfer-card" aria-labelledby="save-transfer-export-heading">
+          <div class="save-transfer-card-head">
+            <h3 id="save-transfer-export-heading">导出存档</h3>
+            <span id="save-transfer-export-hint" class="field-hint">在另一台设备粘贴存档码，或导入下载的文件。</span>
+          </div>
+
+          <div class="save-transfer-actions">
+            <button id="save-transfer-export-btn" class="button button-primary" type="button">生成存档码</button>
+            <button id="save-transfer-download-btn" class="button button-quiet" type="button">下载文件</button>
+          </div>
+
+          <p id="save-transfer-export-feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+
+          <div id="save-transfer-export-result" class="save-transfer-result" hidden>
+            <div class="save-transfer-result-actions">
+              <button id="save-transfer-copy-btn" class="button button-primary button-small" type="button">复制存档码</button>
+            </div>
+            <div id="save-transfer-export-stats" class="save-transfer-stats"></div>
+            <label class="sr-only" for="save-transfer-export-code">生成的存档码</label>
+            <textarea id="save-transfer-export-code" class="save-transfer-code-box mono" rows="5" readonly spellcheck="false"></textarea>
+          </div>
+        </section>
+
+        <section id="save-transfer-import-panel" class="save-transfer-card" aria-label="导入存档">
+          <div class="save-transfer-card-head">
+            <h3>导入存档</h3>
+          </div>
+
+          <div class="save-transfer-field">
+            <label for="save-transfer-import-code">粘贴存档码</label>
+            <textarea id="save-transfer-import-code" class="save-transfer-code-box mono" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="粘贴存档码（AGF2:…）"></textarea>
+          </div>
+
+          <div class="save-transfer-import-actions">
+            <input id="save-transfer-import-file" type="file" accept=".agfsave,application/octet-stream" hidden>
+            <button id="save-transfer-choose-file" class="button button-quiet" type="button" aria-label="选择 .agfsave 文件">选择文件</button>
+            <button id="save-transfer-preview-btn" class="button button-primary" type="button">预览存档</button>
+          </div>
+          <div id="save-transfer-file-selection" class="save-transfer-file-selection" hidden>
+            <span id="save-transfer-import-file-name" class="field-hint"></span>
+            <button id="save-transfer-import-file-clear" class="button button-quiet button-small" type="button">清除文件</button>
+          </div>
+
+          <p id="save-transfer-import-feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+
+          <div id="save-transfer-preview-box" class="save-transfer-preview-box" hidden>
+            <dl class="confirm-summary">
+              <div><dt>源存档 UID</dt><dd id="save-transfer-preview-uid" class="mono">—</dd></div>
+              <div><dt>源指挥官昵称</dt><dd id="save-transfer-preview-nickname">—</dd></div>
+              <div><dt>等级 / 载体</dt><dd id="save-transfer-preview-level" class="mono">—</dd></div>
+              <div><dt>战姬 / 装备</dt><dd id="save-transfer-preview-counts" class="mono">—</dd></div>
+              <div><dt>背包 / 模块</dt><dd id="save-transfer-preview-modules" class="mono">—</dd></div>
+              <div><dt>关键货币</dt><dd id="save-transfer-preview-assets" class="mono">—</dd></div>
+            </dl>
+            <div id="save-transfer-preview-warnings" class="save-transfer-warnings" hidden></div>
+            <p id="save-transfer-import-warning" class="dialog-warning">高风险提示：将覆盖当前选中玩家的游戏数据，系统会自动先备份原存档（保留当前账号登录凭据与 UID）。</p>
+            <div class="save-transfer-field">
+              <label for="save-transfer-import-reason">操作备注（写入 GM 审计日志）</label>
+              <input id="save-transfer-import-reason" type="text" maxlength="256" autocomplete="off" value="GM 存档迁移导入" placeholder="例如：跨服玩家迁移 / 异常档恢复">
+            </div>
+            <label class="operation-enable-option" for="save-transfer-import-confirm-check">
+              <input id="save-transfer-import-confirm-check" type="checkbox">
+              <span>
+                <strong>我已核对源存档摘要，确认覆盖当前玩家数据</strong>
+                <small>覆盖后建议让目标玩家重新登录客户端以刷新全部缓存。</small>
+              </span>
+            </label>
+            <div class="dialog-actions">
+              <button id="save-transfer-import-submit-btn" class="button button-danger" type="button" disabled>确认导入覆盖</button>
+            </div>
+          </div>
+
+          <div id="save-transfer-import-result" class="save-transfer-import-result" hidden></div>
+        </section>
+      </div>
+
+      <div class="dialog-actions save-transfer-bottom-actions">
+        <button id="save-transfer-close-bottom" class="button button-quiet" type="button">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-relevant="additions"></div>
+
+  <noscript>
+    <div class="noscript-message">此控制台需要启用 JavaScript。</div>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,143 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "ChatAndBattle.proto";
+import "Msg.proto";
+import "PlayerAndMall.proto";
+
+message CatBallProblemGroup {
+    required int32 id = 1;
+    optional int32 curProblemId = 2;
+    optional int32 winCount = 3;
+    repeated CatBallProblemInfo catBallProblemList = 4;
+    repeated int32 selectAGIdInfoList = 5;
+    repeated LevelAgIdInfo levelAgIdInfoList = 6;
+    repeated int32 usedAgIdList = 7;
+    optional Problem problem = 8;
+    required int32 challengeNum = 9;
+}
+
+message LevelAgIdInfo {
+    required int32 levelId = 1;
+    repeated int32 agIdList = 2;
+    optional int32 state = 3;
+}
+
+message CatBallProblemInfo {
+    required int32 id = 1;
+    required bool isUnlock = 5;
+    required bool canSkip = 6;
+}
+
+message GetCurProblem {
+    required int32 groupId = 1;
+    required int32 problemId = 2;
+}
+
+message GetCurProblem_S2C {
+    optional Problem problem = 1;
+    required int32 errorCode = 2;
+}
+
+message Problem {
+    required int32 groupId = 1;
+    required int32 problemId = 2;
+    required int32 curLevelId = 3;
+    repeated EquipAGInfo levelAGBeans = 4;
+    repeated EquipAGInfo playerSelectAgBaens = 5;
+}
+
+message EquipAGInfo {
+    required int32 equipId = 1;
+    optional int32 catBallId = 2;
+    optional int32 CatBallLevel = 3;
+    required int32 levelId = 4;
+    optional int32 weaponId = 5;
+    optional int32 levelUnlockId = 6;
+    required int32 strengthId = 7;
+    required ArmorGirlInfo agInfo = 8;
+    repeated int32 equipIdList = 9;
+}
+
+message CatBallAGFormation {
+    required int32 position = 1;
+    required int32 equipId = 2;
+    required int32 strengthId = 3;
+}
+
+message GetCatEquipAG {
+    required int32 equipId = 1;
+    required int32 strengthId = 2;
+}
+
+message GetCatEquipAG_S2C {
+    required int32 equipId = 1;
+    required int32 errorCode = 2;
+    required ArmorGirlInfo agInfo = 3;
+}
+
+message SaveCatBallEquipAG {
+    required int32 agId = 1;
+    required int32 equipId = 2;
+    required int32 strengthId = 3;
+}
+
+message SaveCatBallEquipAG_S2C {
+    required int32 equipId = 1;
+    required ArmorGirlInfo agInfo = 2;
+    required int32 errorCode = 3;
+}
+
+message ExtraBuy {
+    required int32 groupId = 1;
+}
+
+message ExtraBuy_S2C {
+    optional int32 groupId = 1;
+    optional CatBallProblemGroup newGroupIndo = 2;
+    required int32 errorCode = 3;
+}
+
+message CatBallChoiceSection {
+    required int32 groupId = 1;
+    required int32 problemId = 2;
+    required int32 levelId = 3;
+    repeated CatBallAGFormation agList = 4;
+}
+
+message CatBallSettleAccounts {
+    optional bool isQuit = 1;
+}
+
+message CatBallSettleAccounts_S2C {
+    required int32 errorCode = 1;
+    optional int32 coinCount = 2;
+    repeated Reward reward = 3;
+    repeated DemageInfo demageInfo = 4;
+    optional bool isWin = 5;
+    optional CatBallProblemGroup newGroupIndo = 6;
+    optional bool isQuit = 7;
+    optional int32 showId = 8;
+}
+
+message GetWinCountReward {
+}
+
+message GetWinCountReward_S2C {
+    required int32 errorCode = 1;
+    repeated Reward rewards = 2;
+    optional int32 winCount = 3;
+}
+
+message CatBallSkipCouponSettle {
+    required int32 groupId = 1;
+    required int32 problemId = 2;
+}
+
+message CatBallSkipCouponSettle_S2C {
+    required int32 errorCode = 1;
+    repeated Reward rewards = 2;
+    optional int32 winCount = 3;
+    optional CatBallProblemGroup newGroupIndo = 6;
+}

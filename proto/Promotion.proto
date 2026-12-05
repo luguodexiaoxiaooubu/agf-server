@@ -1,0 +1,128 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "PlayerAndMall.proto";
+
+enum PromotionType {
+    PromotionType_OTHER = 0;
+    PromotionType_TIMED_ACTIVITY = 1;
+    PromotionType_CHAPTER_OPEN = 2;
+    PromotionType_HOME = 3;
+    PromotionType_CHAPTER_DROP = 4;
+    PromotionType_CHAPTER_EXP = 5;
+    PromotionType_PUBLICIZE = 6;
+    PromotionType_SIGN = 7;
+    PromotionType_CHAPTER_GOLD = 8;
+    PromotionType_STORE = 9;
+    PromotionType_CHAPTER_TECH = 10;
+    PromotionType_CHAPTER_EQUIP = 11;
+    PromotionType_GUILD_BOSS = 12;
+    PromotionType_SECTION_POWER = 13;
+    PromotionType_JIGSAW_GAME = 14;
+    PromotionType_PICK_CARD = 15;
+    PromotionType_NINE_TASK = 16;
+    PromotionType_CumulativeRecharge = 17;
+    PromotionType_ReturnEvent = 18;
+    PromotionType_CumulativeConsume = 19;
+    PromotionType_Cardview = 20;
+    PromotionType_CumulativeRechargeExtra = 21;
+    PromotionType_MONTH_CARD = 22;
+    PromotionType_FASHION_VISIBLE = 50;
+    PromotionType_SCORE_ACTIVITY = 51;
+    PromotionType_ACTIVITY_TASK = 52;
+    PromotionType_BATTLE_PASS = 53;
+}
+
+message PromotionInfo {
+    optional int32 id = 1;
+    optional int32 open = 2;
+    optional int32 startTime = 3;
+    optional int32 endTime = 4;
+    optional PromotionType template = 5;
+    optional string rewardParam = 6;
+    optional string params = 7;
+    optional int32 sort = 8;
+    optional string uiParams = 9;
+    optional string bannerImage = 10;
+    optional string showTime = 11;
+    optional string banner = 12;
+    optional string coin = 13;
+}
+
+message PromotionInfoPush {
+    repeated PromotionInfo promotionConfig = 1;
+    repeated string cdnUrl = 2;
+    optional int32 cdnVersion = 3;
+}
+
+message GetPromotionInfo {
+    repeated PromotionInfo promotions = 1;
+}
+
+message GetPromotionInfo_S2C {
+    optional int32 errorCode = 1;
+    repeated PromotionInfo promotion = 2;
+}
+
+message SignInfo {
+    optional int32 id = 1;
+    repeated REWARD rewards = 2;
+}
+
+message SignPromotion {
+    optional int32 id = 1;
+    optional int32 day = 2;
+}
+
+message SignPromotionPush {
+    repeated SignPromotion signs = 1;
+    repeated SignInfo signInfos = 2;
+}
+
+message Card {
+    optional int32 position = 1;
+    optional int32 rewardId = 2;
+    optional int32 count = 3;
+    optional int32 type = 4;
+}
+
+message CardGroup {
+    optional int32 groupId = 1;
+    repeated Card card = 2;
+    optional int32 type = 3;
+    optional int32 status = 4;
+    optional bool lastPick = 5;
+}
+
+message CardPromotion {
+    optional int32 id = 1;
+    repeated CardGroup group = 2;
+}
+
+message PickCardPush {
+    repeated CardPromotion cardPromotion = 3;
+}
+
+message PickCard {
+    optional int32 groupId = 1;
+    optional int32 position = 2;
+}
+
+message PickCard_S2C {
+    optional int32 errorCode = 1;
+    optional CardPromotion promotion = 2;
+    repeated REWARD rewards = 3;
+    optional bool bigReward = 4;
+    optional bool reset = 5;
+}
+
+message PromotionCurrency {
+    optional int32 id = 1;
+    optional int32 promotionId = 2;
+    optional int32 balance = 3;
+}
+
+message PromotionCurrencyPush {
+    repeated PromotionCurrency currency = 1;
+}

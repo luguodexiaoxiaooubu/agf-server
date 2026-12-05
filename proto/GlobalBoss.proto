@@ -1,0 +1,95 @@
+syntax = "proto2";
+package agproto;
+option go_package = "server/pb;pb";
+
+import "PlayerAndMall.proto";
+
+message GlobalBossStepReward {
+    required int32 id = 1;
+    required int32 type = 2;
+    repeated int32 param = 3;
+    required int32 reward = 4;
+    required int32 state = 5;
+}
+
+message GlobalBossInfo {
+    required int32 bossId = 1;
+    required int32 state = 2;
+    required int32 promotionId = 3;
+    required float currentHP = 4;
+    required int32 currentModeId = 5;
+    required int32 bossCount = 6;
+    required int32 startTime = 7;
+    required int32 endTime = 8;
+    repeated GlobalBossStepReward stepReward = 9;
+    repeated int32 plotIds = 10;
+}
+
+message BattleCount {
+    required int32 count = 1;
+    required int32 time = 2;
+    required string updateTime = 3;
+    optional int32 id = 4;
+}
+
+message GlobalBossGroupInfo {
+    required int32 groupId = 1;
+    repeated GlobalBossInfo bossInfos = 2;
+    optional int32 ownRank = 3;
+    optional int32 ownScore = 4;
+    required BattleCount battleCount = 5;
+}
+
+message GlobalBossMain {
+    required int32 promotionId = 1;
+}
+
+message GlobalBossMain_S2C {
+    required int32 errorCode = 1;
+    optional int32 promotionId = 2;
+    repeated GlobalBossGroupInfo groupInfo = 3;
+}
+
+// GlobalBossRankInfo disambiguates Go symbol RankInfo (wire format identical)
+message GlobalBossRankInfo {
+    required int32 rank = 1;
+    required int32 score = 2;
+    required ChatInfo playerInfo = 3;
+}
+
+message GlobalBossRankList {
+    required int32 groupId = 1;
+}
+
+message GlobalBossRankList_S2C {
+    required int32 errorCode = 1;
+    repeated GlobalBossRankInfo rankList = 2;
+    optional int32 ownScore = 3;
+    optional int32 ownRank = 4;
+    optional string rankRewards = 5;
+}
+
+message GlobalBossSettleAccounts {
+    optional bool isQuit = 1;
+}
+
+message GlobalBossSettleAccounts_S2C {
+    required int32 errorCode = 1;
+    optional int32 promotionId = 2;
+    repeated GlobalBossGroupInfo groupInfo = 3;
+    repeated REWARD reward = 4;
+    optional int32 hurt = 5;
+    optional bool isQuit = 6;
+}
+
+message GetGlobalBossStepReward {
+    required int32 bossId = 1;
+    repeated int32 stepIds = 2;
+}
+
+message GetGlobalBossStepReward_S2C {
+    required int32 errorCode = 1;
+    optional int32 bossId = 2;
+    repeated int32 stepIds = 3;
+    repeated REWARD reward = 4;
+}
